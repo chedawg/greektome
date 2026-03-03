@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { greekLetters } from "@/data/greekLetters";
 import { DomainTag, FormulaBlock, AudioButton } from "@/components/LetterDetail";
 
@@ -17,14 +18,15 @@ export default function LetterPage() {
     );
   }
 
-  // Find prev/next for navigation
   const idx = greekLetters.findIndex((l) => l.slug === slug);
   const prev = idx > 0 ? greekLetters[idx - 1] : null;
   const next = idx < greekLetters.length - 1 ? greekLetters[idx + 1] : null;
 
+  const section = "rounded-xl border border-border bg-card p-6 card-glow mb-6";
+
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-2xl px-4 py-10">
+      <div className="mx-auto max-w-3xl px-4 py-10">
         {/* Navigation */}
         <div className="flex items-center justify-between mb-8">
           <Link to="/alphabet" className="text-sm text-muted-foreground hover:text-primary transition-colors">
@@ -45,13 +47,32 @@ export default function LetterPage() {
         </div>
 
         {/* Hero card */}
-        <div className="rounded-xl border border-border bg-card p-8 card-glow mb-8 animate-fade-in-up">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="rounded-xl border border-border bg-card p-8 card-glow mb-8"
+        >
           <div className="text-center mb-6">
-            <div className="font-glyph text-7xl text-glyph mb-2">{letter.upperChar}</div>
-            <div className="font-glyph text-5xl text-glyph-muted mb-1">{letter.lowerChar}</div>
+            <div className="flex items-center justify-center gap-6 mb-2">
+              <div>
+                <div className="font-glyph text-7xl text-glyph">{letter.upperChar}</div>
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Upper</div>
+              </div>
+              <div>
+                <div className="font-glyph text-5xl text-glyph-muted">{letter.lowerChar}</div>
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Lower</div>
+              </div>
+              {letter.cursiveForm && (
+                <div>
+                  <div className="text-5xl text-primary/70">{letter.cursiveForm}</div>
+                  <div className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">Italic</div>
+                </div>
+              )}
+            </div>
             {letter.variants && (
-              <div className="text-sm text-muted-foreground mt-1">
-                Variants: {letter.variants}
+              <div className="text-sm text-muted-foreground mt-2">
+                Variants: <span className="font-glyph">{letter.variants}</span>
               </div>
             )}
           </div>
@@ -76,11 +97,71 @@ export default function LetterPage() {
               <DomainTag key={tag} tag={tag} />
             ))}
           </div>
-        </div>
+        </motion.div>
+
+        {/* Description */}
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05, duration: 0.4 }}
+          className={section}
+        >
+          <h2 className="text-lg font-semibold text-foreground mb-3">Overview</h2>
+          <p className="text-sm text-secondary-foreground leading-relaxed">{letter.description}</p>
+
+          {letter.confusionWarning && (
+            <div className="mt-4 rounded-lg bg-destructive/10 border border-destructive/20 px-4 py-3">
+              <p className="text-xs font-medium text-destructive">⚠ Confusion Warning</p>
+              <p className="text-xs text-secondary-foreground mt-1">{letter.confusionWarning}</p>
+            </div>
+          )}
+
+          {letter.historicalNote && (
+            <div className="mt-4 rounded-lg bg-primary/5 border border-primary/10 px-4 py-3">
+              <p className="text-xs font-medium text-primary">📜 Historical Note</p>
+              <p className="text-xs text-secondary-foreground mt-1">{letter.historicalNote}</p>
+            </div>
+          )}
+        </motion.section>
+
+        {/* Latin equivalents */}
+        {letter.latinEquivalents.length > 0 && (
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.4 }}
+            className={section}
+          >
+            <h2 className="text-lg font-semibold text-foreground mb-4">Latin Equivalents</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {letter.latinEquivalents.map((lat) => (
+                <div key={lat.char} className="rounded-lg bg-secondary/40 border border-border p-4">
+                  <div className="flex items-baseline gap-3 mb-3">
+                    <span className="font-glyph text-3xl text-glyph">{lat.char}</span>
+                    <span className="text-sm text-muted-foreground">{lat.name}</span>
+                  </div>
+                  <ul className="space-y-1.5">
+                    {lat.stemUses.map((use) => (
+                      <li key={use} className="flex items-start gap-2 text-xs text-secondary-foreground">
+                        <span className="text-primary mt-0.5">›</span>
+                        {use}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
 
         {/* Typical uses */}
-        <section className="rounded-xl border border-border bg-card p-6 card-glow mb-6 animate-fade-in-up" style={{ animationDelay: "100ms" }}>
-          <h2 className="text-lg font-semibold text-foreground mb-4">Typical Uses</h2>
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.4 }}
+          className={section}
+        >
+          <h2 className="text-lg font-semibold text-foreground mb-4">Typical Uses in STEM</h2>
           <ul className="space-y-2">
             {letter.typicalUses.map((use) => (
               <li key={use} className="flex items-start gap-2 text-sm text-secondary-foreground">
@@ -89,17 +170,54 @@ export default function LetterPage() {
               </li>
             ))}
           </ul>
-        </section>
+        </motion.section>
+
+        {/* Equation breakdowns */}
+        {letter.equationBreakdowns.length > 0 && (
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.4 }}
+            className={section}
+          >
+            <h2 className="text-lg font-semibold text-foreground mb-4">Equation Breakdown</h2>
+            <div className="space-y-6">
+              {letter.equationBreakdowns.map((eq, i) => (
+                <div key={i}>
+                  <div className="bg-formula rounded-lg px-4 py-3 font-glyph text-base mb-3 text-center">
+                    {eq.equation}
+                  </div>
+                  <p className="text-sm text-secondary-foreground mb-3">{eq.description}</p>
+                  <div className="space-y-2 rounded-lg bg-secondary/30 border border-border p-4">
+                    {eq.symbols.map((sym) => (
+                      <div key={sym.symbol} className="flex items-start gap-3 text-xs">
+                        <span className="font-glyph text-sm text-primary min-w-[3rem] text-right shrink-0">
+                          {sym.symbol}
+                        </span>
+                        <span className="text-secondary-foreground">{sym.meaning}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+        )}
 
         {/* Formula examples */}
-        <section className="rounded-xl border border-border bg-card p-6 card-glow animate-fade-in-up" style={{ animationDelay: "200ms" }}>
-          <h2 className="text-lg font-semibold text-foreground mb-4">Example Formulas</h2>
-          <div className="grid gap-3">
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.4 }}
+          className={section}
+        >
+          <h2 className="text-lg font-semibold text-foreground mb-4">Formula Gallery</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
             {letter.formulaExamples.map((formula) => (
               <FormulaBlock key={formula} formula={formula} />
             ))}
           </div>
-        </section>
+        </motion.section>
       </div>
     </main>
   );
