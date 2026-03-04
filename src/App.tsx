@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import AlphabetPage from "./pages/AlphabetPage";
 import LetterPage from "./pages/LetterPage";
+import SymbolsPage from "./pages/SymbolsPage";
+import SymbolPage from "./pages/SymbolPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +22,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/alphabet" element={<AlphabetPage />} />
           <Route path="/letter/:slug" element={<LetterPage />} />
+          <Route path="/symbols" element={<SymbolsPage />} />
+          <Route path="/symbol/:slug" element={<SymbolPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
