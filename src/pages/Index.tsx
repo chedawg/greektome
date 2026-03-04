@@ -95,7 +95,7 @@ const Index = () => {
             transition={{ duration: 0.6 }}
             className="font-glyph text-7xl md:text-8xl text-primary/30 mb-6 animate-glow-pulse select-none tracking-widest"
           >
-            α β γ δ ε ζ
+            α β γ ∂ ∫ ∑
           </motion.div>
 
           <motion.h1
@@ -104,8 +104,8 @@ const Index = () => {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-5 tracking-tight leading-tight"
           >
-            The Greek Alphabet
-            <span className="block text-primary mt-1">Decoded for STEM</span>
+            Every Symbol in STEM
+            <span className="block text-primary mt-1">Decoded & Explained</span>
           </motion.h1>
 
           <motion.p
@@ -114,8 +114,8 @@ const Index = () => {
             transition={{ delay: 0.35, duration: 0.5 }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            Stop pretending you know how to pronounce <span className="font-glyph text-primary">ξ</span>. 
-            Master all 24 letters — their sounds, meanings, and real STEM uses.
+            From <span className="font-glyph text-primary">α</span> to <span className="font-glyph text-primary">∞</span> — 
+            Greek letters, math operators, and logic symbols with pronunciations, history, and real STEM equations.
           </motion.p>
 
           <motion.div
@@ -128,14 +128,14 @@ const Index = () => {
               to="/alphabet"
               className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 active:scale-95"
             >
-              Browse all 24 letters →
+              Greek Alphabet →
             </Link>
-            <a
-              href="#fun-facts"
+            <Link
+              to="/symbols"
               className="inline-flex items-center justify-center rounded-full border border-border px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
             >
-              Fun facts ↓
-            </a>
+              Math Symbols →
+            </Link>
           </motion.div>
 
           {/* Live counter */}
@@ -146,9 +146,10 @@ const Index = () => {
             className="mt-14 flex justify-center gap-8 md:gap-12"
           >
             {[
-              { num: "24", label: "Letters" },
-              { num: "2,700+", label: "Years old" },
-              { num: "∞", label: "STEM uses" },
+              { num: "24", label: "Greek Letters" },
+              { num: "70+", label: "Math Symbols" },
+              { num: "2,700+", label: "Years of History" },
+              { num: "∞", label: "STEM Uses" },
             ].map((s) => (
               <div key={s.label} className="text-center">
                 <div className="text-3xl md:text-4xl font-bold text-primary font-glyph">{s.num}</div>
