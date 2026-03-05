@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&family=Noto+Sans+Math&family=Noto+Sans+Symbols+2&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -76,8 +76,16 @@
     font-family: 'DM Sans', system-ui, sans-serif;
   }
 
+  /* Primary math/symbol font — uses Noto Sans Math for full Unicode coverage,
+     falls back through symbol fonts to ensure every glyph renders */
   .font-glyph {
-    font-family: 'Space Mono', 'Noto Sans Symbols 2', serif;
+    font-family: 'Noto Sans Math', 'Noto Sans Symbols 2', 'STIX Two Math', 'Cambria Math', 'DejaVu Math TeX Gyre', 'Asana Math', 'Latin Modern Math', 'Space Mono', 'Segoe UI Symbol', 'Apple Symbols', serif;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+  }
+
+  /* Monospace variant for LaTeX/code contexts */
+  .font-mono-glyph {
+    font-family: 'Space Mono', 'Noto Sans Math', monospace;
   }
 }
 
@@ -103,5 +111,9 @@
   .bg-formula {
     background-color: hsl(var(--formula-bg));
     color: hsl(var(--formula-text));
+  }
+
+  .symbol-hero {
+    text-shadow: 0 0 40px hsl(var(--card-glow) / 0.2);
   }
 }
