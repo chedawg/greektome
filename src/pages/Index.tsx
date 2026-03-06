@@ -1,34 +1,45 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { greekLetters } from "@/data/greekLetters";
+import { mathSymbols, symbolCategories } from "@/data/mathSymbols";
 import { useState, useEffect, useCallback } from "react";
 
+// ═══════ DATA ═══════
+
+const heroGlyphs = ["∫", "∂", "∇", "Σ", "∞", "√", "π", "∀", "⊕", "≡"];
+
 const funFacts = [
-  { icon: "🧮", fact: "The word 'alphabet' comes from the first two Greek letters: alpha (α) + beta (β)." },
-  { icon: "🔬", fact: "Every physics equation you've ever seen probably uses at least one Greek letter." },
-  { icon: "🏛️", fact: "The Greek alphabet has been in continuous use since about 750 BC — over 2,700 years!" },
-  { icon: "🧬", fact: "DNA's double helix was first described using α-helix and β-sheet — both Greek letters." },
-  { icon: "🌌", fact: "Stars in constellations are named α, β, γ... with α being the brightest." },
-  { icon: "📐", fact: "Pi (π) was first used for the circle ratio by Welsh mathematician William Jones in 1706." },
-  { icon: "⚡", fact: "Ohm (Ω) is both a Greek letter AND an SI unit — the only letter to double as a unit symbol." },
-  { icon: "🎲", fact: "Sigma (Σ) for summation was introduced by Euler in 1755." },
+  { icon: "🧮", fact: "The word 'algorithm' comes from the name of Persian mathematician al-Khwārizmī (~820 AD)." },
+  { icon: "∞", fact: "Georg Cantor proved there are different sizes of infinity — ℵ₀ is the smallest infinite cardinal." },
+  { icon: "∂", fact: "Partial derivatives were first notated with ∂ by Legendre in 1786, then popularized by Jacobi." },
+  { icon: "π", fact: "Pi (π) was first used for the circle ratio by Welsh mathematician William Jones in 1706." },
+  { icon: "∫", fact: "Leibniz invented the integral sign ∫ in 1675 — it's an elongated S for 'summa'." },
+  { icon: "√", fact: "The radical sign √ was introduced by Christoph Rudolff in 1525 in his algebra textbook." },
+  { icon: "≈", fact: "The ≈ symbol was introduced by Alfred Greenhill in 1892 to denote approximate equality." },
+  { icon: "∅", fact: "The empty set symbol ∅ was introduced by André Weil and the Bourbaki group in 1939." },
+  { icon: "∇", fact: "The nabla operator ∇ was named by Peter Guthrie Tait after an ancient Assyrian harp." },
+  { icon: "⊕", fact: "Direct sum ⊕ is used across algebra, quantum computing, and digital logic (XOR)." },
 ];
 
-const domainQuotes: { domain: string; quote: string; letters: string[] }[] = [
-  { domain: "Physics", quote: "F = ma, E = mc², ω = 2πf — Greek letters are the language of the universe.", letters: ["ω", "π", "λ", "γ", "Ψ"] },
-  { domain: "Statistics", quote: "From μ to σ to χ² — you can't do stats without Greek.", letters: ["μ", "σ", "α", "β", "χ"] },
-  { domain: "Engineering", quote: "Stress (σ), strain (ε), torque (τ) — engineers think in Greek.", letters: ["σ", "ε", "τ", "ζ", "κ"] },
-  { domain: "Math", quote: "Limits use ε-δ, sums use Σ, products use Π — pure math is pure Greek.", letters: ["ε", "δ", "Σ", "Π", "θ"] },
+const iconicEquations = [
+  { eq: "E = mc²", name: "Mass-Energy Equivalence", author: "Einstein, 1905", symbols: ["E", "m", "c"] },
+  { eq: "∇ · E = ρ/ε₀", name: "Gauss's Law", author: "Maxwell, 1865", symbols: ["∇", "E", "ρ", "ε"] },
+  { eq: "eiπ + 1 = 0", name: "Euler's Identity", author: "Euler, 1748", symbols: ["e", "i", "π"] },
+  { eq: "∂u/∂t = α∇²u", name: "Heat Equation", author: "Fourier, 1822", symbols: ["∂", "∇", "α"] },
+  { eq: "F = −∇V", name: "Force from Potential", author: "Lagrange, 1788", symbols: ["∇", "F", "V"] },
+  { eq: "∮ B · dl = μ₀I", name: "Ampère's Law", author: "Ampère, 1826", symbols: ["∮", "μ", "I"] },
 ];
 
-const quickPronunciations = [
-  { letter: "χ", name: "Chi", wrong: "CHEE", right: "KYE" },
-  { letter: "ξ", name: "Xi", wrong: "ZEE", right: "ZYE / KSYE" },
-  { letter: "φ", name: "Phi", wrong: "FEE", right: "FYE" },
-  { letter: "ψ", name: "Psi", wrong: "PSEE", right: "SIGH" },
-  { letter: "η", name: "Eta", wrong: "AY-tuh", right: "EE-tuh" },
-  { letter: "θ", name: "Theta", wrong: "THEE-tuh", right: "THAY-tuh" },
+const domainShowcase = [
+  { domain: "Calculus & Analysis", icon: "∫", description: "Derivatives, integrals, and limits — the language of change.", symbols: ["∂", "∫", "∇", "∞", "∆"], link: "/symbols" },
+  { domain: "Logic & Proofs", icon: "∀", description: "Quantifiers, connectives, and the foundations of reasoning.", symbols: ["∀", "∃", "∧", "∨", "∴"], link: "/symbols" },
+  { domain: "Set Theory", icon: "∈", description: "Membership, unions, intersections — the bedrock of modern math.", symbols: ["∈", "∪", "∩", "⊂", "∅"], link: "/symbols" },
+  { domain: "Greek Alphabet", icon: "α", description: "24 letters powering every equation in physics, stats, and engineering.", symbols: ["α", "β", "γ", "δ", "Σ"], link: "/alphabet" },
 ];
+
+const featuredSymbols = mathSymbols.filter(s =>
+  ["partial-derivative", "integral", "nabla", "for-all", "infinity", "square-root", "summation", "element-of"].includes(s.slug)
+);
 
 const container = {
   hidden: {},
@@ -48,37 +59,30 @@ function useRotatingIndex(length: number, interval: number) {
   return i;
 }
 
+// ═══════ COMPONENT ═══════
+
 const Index = () => {
-  const featured = greekLetters.filter((l) =>
-    ["theta", "lambda", "sigma", "delta", "mu", "omega"].includes(l.slug)
-  );
-
   const factIndex = useRotatingIndex(funFacts.length, 5000);
-  const [revealedCards, setRevealedCards] = useState<Set<number>>(new Set());
+  const eqIndex = useRotatingIndex(iconicEquations.length, 4000);
 
-  const toggleReveal = useCallback((i: number) => {
-    setRevealedCards((prev) => {
-      const next = new Set(prev);
-      next.has(i) ? next.delete(i) : next.add(i);
-      return next;
-    });
-  }, []);
+  const featuredGreek = greekLetters.filter((l) =>
+    ["theta", "lambda", "sigma", "delta", "pi", "omega"].includes(l.slug)
+  );
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
       {/* ═══════ HERO ═══════ */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/8 via-primary/3 to-transparent" />
-        {/* Floating background glyphs */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          {["Σ", "Δ", "Ω", "π", "λ", "θ", "Ψ", "φ"].map((g, i) => (
+          {heroGlyphs.map((g, i) => (
             <motion.span
               key={g}
               className="absolute font-glyph text-primary/[0.04]"
               style={{
-                fontSize: `${60 + i * 20}px`,
-                left: `${10 + i * 11}%`,
-                top: `${15 + (i % 3) * 25}%`,
+                fontSize: `${60 + i * 18}px`,
+                left: `${5 + i * 9.5}%`,
+                top: `${10 + (i % 4) * 22}%`,
               }}
               animate={{ y: [0, -14, 0], rotate: [0, i % 2 === 0 ? 5 : -5, 0] }}
               transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
@@ -93,9 +97,9 @@ const Index = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            className="font-glyph text-7xl md:text-8xl text-primary/30 mb-6 animate-glow-pulse select-none tracking-widest"
+            className="font-glyph text-6xl md:text-7xl text-primary/30 mb-6 animate-glow-pulse select-none tracking-[0.15em]"
           >
-            α β γ ∂ ∫ ∑
+            ∂ ∫ ∇ Σ ∞ √ ∀ ≡
           </motion.div>
 
           <motion.h1
@@ -104,8 +108,8 @@ const Index = () => {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-5 tracking-tight leading-tight"
           >
-            Every Symbol in STEM
-            <span className="block text-primary mt-1">Decoded & Explained</span>
+            Every Symbol in
+            <span className="block text-primary mt-1">Mathematics & Science</span>
           </motion.h1>
 
           <motion.p
@@ -114,8 +118,8 @@ const Index = () => {
             transition={{ delay: 0.35, duration: 0.5 }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            From <span className="font-glyph text-primary">α</span> to <span className="font-glyph text-primary">∞</span> — 
-            Greek letters, math operators, and logic symbols with pronunciations, history, and real STEM equations.
+            {mathSymbols.length}+ math symbols, 24 Greek letters, and the iconic equations that shaped human knowledge — 
+            with pronunciations, history, and real-world breakdowns.
           </motion.p>
 
           <motion.div
@@ -125,20 +129,20 @@ const Index = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Link
-              to="/alphabet"
+              to="/symbols"
               className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 active:scale-95"
+            >
+              Explore Math Symbols →
+            </Link>
+            <Link
+              to="/alphabet"
+              className="inline-flex items-center justify-center rounded-full border border-border px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
             >
               Greek Alphabet →
             </Link>
-            <Link
-              to="/symbols"
-              className="inline-flex items-center justify-center rounded-full border border-border px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
-            >
-              Math Symbols →
-            </Link>
           </motion.div>
 
-          {/* Live counter */}
+          {/* Stats */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -146,9 +150,9 @@ const Index = () => {
             className="mt-14 flex justify-center gap-8 md:gap-12"
           >
             {[
+              { num: `${mathSymbols.length}+`, label: "Math Symbols" },
               { num: "24", label: "Greek Letters" },
-              { num: "70+", label: "Math Symbols" },
-              { num: "2,700+", label: "Years of History" },
+              { num: String(symbolCategories.length), label: "Categories" },
               { num: "∞", label: "STEM Uses" },
             ].map((s) => (
               <div key={s.label} className="text-center">
@@ -160,20 +164,19 @@ const Index = () => {
         </div>
       </div>
 
-      {/* ═══════ ROTATING FUN FACT BANNER ═══════ */}
-      <div id="fun-facts" className="border-y border-border bg-secondary/30 scroll-mt-8">
+      {/* ═══════ ROTATING FACT BANNER ═══════ */}
+      <div className="border-y border-border bg-secondary/30">
         <div className="mx-auto max-w-4xl px-4 py-6 flex items-center justify-center gap-4 min-h-[72px]">
           <motion.span
             key={factIndex}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="text-2xl"
+            className="text-2xl font-glyph"
           >
             {funFacts[factIndex].icon}
           </motion.span>
           <motion.p
-            key={`fact-${factIndex}`}
+            key={`f-${factIndex}`}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             className="text-sm md:text-base text-foreground/90 font-medium"
@@ -183,53 +186,68 @@ const Index = () => {
         </div>
       </div>
 
-      {/* ═══════ FEATURED LETTERS ═══════ */}
+      {/* ═══════ ICONIC EQUATIONS CAROUSEL ═══════ */}
       <section className="mx-auto max-w-5xl px-4 py-20">
-        <div className="text-center mb-10">
+        <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-            Most Encountered Letters
+            Equations That Changed the World
           </h2>
-          <p className="text-muted-foreground">These six show up <em>everywhere</em> in STEM courses.</p>
+          <p className="text-muted-foreground">
+            The most important formulas in human history — and the symbols that make them work.
+          </p>
         </div>
 
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4"
-        >
-          {featured.map((letter) => (
-            <motion.div key={letter.slug} variants={item}>
-              <Link
-                to={`/letter/${letter.slug}`}
-                className="group block rounded-xl border border-border bg-card p-5 text-center transition-all duration-300 hover:border-primary/50 card-glow hover:card-glow-hover"
-              >
-                <div className="font-glyph text-4xl text-glyph mb-1 group-hover:scale-110 transition-transform duration-300">
-                  {letter.upperChar}
-                </div>
-                <div className="font-glyph text-xl text-glyph-muted mb-1">
-                  {letter.lowerChar}
-                </div>
-                <div className="text-sm font-medium text-foreground capitalize">{letter.nameEn}</div>
-                <div className="text-[10px] text-muted-foreground mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                  {letter.phoneticHint}
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
+        <div className="relative rounded-2xl border border-border bg-card p-8 md:p-12 min-h-[200px] overflow-hidden">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+            <span className="font-glyph text-[8rem] text-primary/[0.03]">
+              {iconicEquations[eqIndex].symbols[0]}
+            </span>
+          </div>
+          <motion.div
+            key={eqIndex}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="relative z-10 text-center"
+          >
+            <div className="font-glyph text-4xl md:text-5xl text-primary mb-4 tracking-wide">
+              {iconicEquations[eqIndex].eq}
+            </div>
+            <div className="text-lg font-semibold text-foreground mb-1">
+              {iconicEquations[eqIndex].name}
+            </div>
+            <div className="text-sm text-muted-foreground">
+              {iconicEquations[eqIndex].author}
+            </div>
+            <div className="flex justify-center gap-3 mt-4">
+              {iconicEquations[eqIndex].symbols.map((s) => (
+                <span key={s} className="font-glyph text-xl text-primary/60 bg-primary/5 rounded-lg px-3 py-1">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+          {/* Dots indicator */}
+          <div className="flex justify-center gap-2 mt-8">
+            {iconicEquations.map((_, i) => (
+              <div
+                key={i}
+                className={`w-2 h-2 rounded-full transition-all ${i === eqIndex ? "bg-primary w-6" : "bg-muted-foreground/30"}`}
+              />
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* ═══════ PRONUNCIATION GOTCHAS ═══════ */}
+      {/* ═══════ DOMAIN CARDS ═══════ */}
       <section className="bg-secondary/20 border-y border-border">
         <div className="mx-auto max-w-5xl px-4 py-20">
-          <div className="text-center mb-10">
+          <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-              🗣️ Pronunciation Traps
+              Browse by Domain
             </h2>
             <p className="text-muted-foreground">
-              Letters most people say wrong. Tap to reveal the correct pronunciation.
+              Every branch of mathematics has its own symbolic language. Dive in.
             </p>
           </div>
 
@@ -238,56 +256,41 @@ const Index = () => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="grid grid-cols-2 md:grid-cols-3 gap-4"
+            className="grid sm:grid-cols-2 gap-6"
           >
-            {quickPronunciations.map((p, i) => {
-              const revealed = revealedCards.has(i);
-              return (
-                <motion.button
-                  key={p.name}
-                  variants={item}
-                  onClick={() => toggleReveal(i)}
-                  className={`rounded-xl border p-5 text-left transition-all duration-300 cursor-pointer ${
-                    revealed
-                      ? "border-primary/50 bg-primary/5"
-                      : "border-border bg-card hover:border-primary/30"
-                  }`}
+            {domainShowcase.map((d) => (
+              <motion.div key={d.domain} variants={item}>
+                <Link
+                  to={d.link}
+                  className="group block rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/50 card-glow hover:card-glow-hover"
                 >
-                  <div className="flex items-baseline gap-3 mb-3">
-                    <span className="font-glyph text-3xl text-glyph">{p.letter}</span>
-                    <span className="text-sm font-medium text-foreground">{p.name}</span>
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="font-glyph text-3xl text-primary">{d.icon}</span>
+                    <h3 className="text-lg font-bold text-foreground">{d.domain}</h3>
                   </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-destructive/80 font-medium">✗</span>
-                      <span className="text-sm text-muted-foreground line-through">{p.wrong}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-primary font-medium">✓</span>
-                      <span
-                        className={`text-sm font-semibold transition-all duration-300 ${
-                          revealed ? "text-primary" : "text-transparent bg-muted rounded px-2"
-                        }`}
-                      >
-                        {revealed ? p.right : "tap to reveal"}
+                  <p className="text-sm text-muted-foreground mb-4">{d.description}</p>
+                  <div className="flex gap-3">
+                    {d.symbols.map((s) => (
+                      <span key={s} className="font-glyph text-2xl text-primary/50 group-hover:text-primary/80 transition-colors">
+                        {s}
                       </span>
-                    </div>
+                    ))}
                   </div>
-                </motion.button>
-              );
-            })}
+                </Link>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
 
-      {/* ═══════ DOMAIN SHOWCASE ═══════ */}
+      {/* ═══════ FEATURED SYMBOLS ═══════ */}
       <section className="mx-auto max-w-5xl px-4 py-20">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-            Greek Letters by Field
+            Essential Symbols
           </h2>
           <p className="text-muted-foreground">
-            Every discipline has its favorites. Here are the heavy hitters.
+            The most encountered operators and notations across STEM.
           </p>
         </div>
 
@@ -295,33 +298,75 @@ const Index = () => {
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-6"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-2 sm:grid-cols-4 gap-4"
         >
-          {domainQuotes.map((d) => (
-            <motion.div
-              key={d.domain}
-              variants={item}
-              className="rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/30"
-            >
-              <h3 className="text-lg font-bold text-foreground mb-2">{d.domain}</h3>
-              <p className="text-sm text-muted-foreground mb-4 italic">"{d.quote}"</p>
-              <div className="flex gap-3">
-                {d.letters.map((l) => (
-                  <span
-                    key={l}
-                    className="font-glyph text-2xl text-primary/70 hover:text-primary transition-colors"
-                  >
-                    {l}
-                  </span>
-                ))}
-              </div>
+          {featuredSymbols.map((sym) => (
+            <motion.div key={sym.slug} variants={item}>
+              <Link
+                to={`/symbol/${sym.slug}`}
+                className="group block rounded-xl border border-border bg-card p-5 text-center transition-all duration-300 hover:border-primary/50 card-glow hover:card-glow-hover"
+              >
+                <div className="font-glyph text-4xl text-glyph mb-2 group-hover:scale-110 transition-transform duration-300">
+                  {sym.char}
+                </div>
+                <div className="text-sm font-medium text-foreground">{sym.name}</div>
+                <div className="text-[10px] text-muted-foreground mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  {sym.latexCode?.split(" ")[0]}
+                </div>
+              </Link>
             </motion.div>
           ))}
         </motion.div>
       </section>
 
-      {/* ═══════ FULL ALPHABET TEASER ═══════ */}
+      {/* ═══════ GREEK LETTERS TEASER ═══════ */}
+      <section className="border-t border-border bg-secondary/20">
+        <div className="mx-auto max-w-5xl px-4 py-20">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+              The Greek Alphabet
+            </h2>
+            <p className="text-muted-foreground">
+              24 letters that power every equation in physics, statistics, and engineering.
+            </p>
+          </div>
+
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="grid grid-cols-3 sm:grid-cols-6 gap-4 mb-10"
+          >
+            {featuredGreek.map((letter) => (
+              <motion.div key={letter.slug} variants={item}>
+                <Link
+                  to={`/letter/${letter.slug}`}
+                  className="group block rounded-xl border border-border bg-card p-4 text-center transition-all duration-300 hover:border-primary/50 card-glow hover:card-glow-hover"
+                >
+                  <div className="font-glyph text-3xl text-glyph mb-1 group-hover:scale-110 transition-transform duration-300">
+                    {letter.upperChar}
+                  </div>
+                  <div className="font-glyph text-lg text-glyph-muted">{letter.lowerChar}</div>
+                  <div className="text-xs font-medium text-foreground capitalize mt-1">{letter.nameEn}</div>
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <div className="text-center">
+            <Link
+              to="/alphabet"
+              className="inline-flex items-center rounded-full border border-border px-6 py-2.5 text-sm font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
+            >
+              View all 24 letters →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════ FULL CATALOGUE CTA ═══════ */}
       <section className="border-t border-border bg-gradient-to-b from-secondary/20 to-transparent">
         <div className="mx-auto max-w-5xl px-4 py-20 text-center">
           <motion.div
@@ -329,20 +374,20 @@ const Index = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <div className="font-glyph text-3xl md:text-4xl text-primary/20 mb-6 tracking-[0.3em] select-none leading-relaxed">
-              {greekLetters.map((l) => l.lowerChar).join(" ")}
+            <div className="font-glyph text-2xl md:text-3xl text-primary/20 mb-6 tracking-[0.2em] select-none leading-relaxed">
+              ∂ ∫ ∇ ∑ ∏ ∀ ∃ ∈ ∪ ∩ ⊂ ⊕ ≡ ≈ ∞ √
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              All 24 Letters, One Place
+              {mathSymbols.length}+ Symbols. One Reference.
             </h2>
             <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-              Pronunciations, formulas, domain tags, and real-world usage — everything a STEM student needs.
+              Search, filter, and explore every mathematical operator, relation, and notation — with LaTeX codes, history, and equation breakdowns.
             </p>
             <Link
-              to="/alphabet"
+              to="/symbols"
               className="inline-flex items-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 active:scale-95"
             >
-              Explore the full alphabet →
+              Browse the full catalogue →
             </Link>
           </motion.div>
         </div>
@@ -352,11 +397,11 @@ const Index = () => {
       <footer className="border-t border-border bg-card/50">
         <div className="mx-auto max-w-5xl px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-glyph text-xl text-primary">αβγ</span>
-            <span className="text-sm font-medium text-foreground">Greek for STEM</span>
+            <span className="font-glyph text-xl text-primary">∂∫∇</span>
+            <span className="text-sm font-medium text-foreground">STEM Symbols</span>
           </div>
           <p className="text-xs text-muted-foreground">
-            Made for students who are tired of mispronouncing ψ in lecture.
+            The complete reference for every symbol in mathematics and science.
           </p>
         </div>
       </footer>
