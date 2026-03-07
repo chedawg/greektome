@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { greekLetters } from "@/data/greekLetters";
 import { mathSymbols, symbolCategories } from "@/data/mathSymbols";
 import { useState, useEffect, useCallback } from "react";
+import UnifiedSearch from "@/components/UnifiedSearch";
 
 // ═══════ DATA ═══════
 
@@ -122,10 +123,20 @@ const Index = () => {
             with pronunciations, history, and real-world breakdowns.
           </motion.p>
 
+          {/* Unified Search */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.4 }}
+            transition={{ delay: 0.45, duration: 0.4 }}
+            className="mb-8"
+          >
+            <UnifiedSearch />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55, duration: 0.4 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Link
@@ -133,6 +144,12 @@ const Index = () => {
               className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 active:scale-95"
             >
               Explore Math Symbols →
+            </Link>
+            <Link
+              to="/quiz"
+              className="inline-flex items-center justify-center rounded-full border border-primary/50 bg-primary/5 px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-primary/10 hover:border-primary/70"
+            >
+              🧠 Symbol Quiz →
             </Link>
             <Link
               to="/alphabet"
