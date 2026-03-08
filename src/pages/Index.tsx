@@ -7,6 +7,8 @@ import UnifiedSearch from "@/components/UnifiedSearch";
 import MatrixRain from "@/components/MatrixRain";
 import BrandTicker from "@/components/BrandTicker";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
+import { useFavorites } from "@/hooks/useFavorites";
 import { useI18n } from "@/i18n/I18nContext";
 
 // ═══════ DATA ═══════
