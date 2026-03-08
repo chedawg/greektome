@@ -801,6 +801,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "P(θ)", meaning: "Prior: initial belief about parameters" },
           { symbol: "P(D)", meaning: "Evidence: total probability of data (normalizer)" }
         ]
+      },
+      {
+        equation: "Θ = ∂V/∂t (options time decay)",
+        description: "In options pricing, Theta measures how much an option's value decreases per day as expiration approaches — the 'time decay' Greek.",
+        symbols: [
+          { symbol: "Θ", meaning: "Theta — rate of time decay ($/day)" },
+          { symbol: "V", meaning: "Option value (premium)" },
+          { symbol: "t", meaning: "Time to expiration" },
+          { symbol: "∂V/∂t", meaning: "Partial derivative: how V changes as time passes, all else equal" }
+        ]
       }
     ],
     stemUsageTable: [
