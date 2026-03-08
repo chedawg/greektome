@@ -43,7 +43,10 @@ export type SymbolCategory =
   | "Proof & Semantics"
   | "Dots & Misc"
   | "Arithmetic"
-  | "Constants";
+  | "Constants"
+  | "Algebra & Number Theory"
+  | "Discrete Math"
+  | "Category Theory";
 
 export const symbolCategories: SymbolCategory[] = [
   "Calculus & Analysis",
