@@ -193,7 +193,7 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
             <KaTeX
               math={eq.latex}
               display={true}
-              className="text-primary [&_.katex]:text-5xl md:[&_.katex]:text-7xl lg:[&_.katex]:text-8xl [&_.katex-html]:text-primary"
+              className="text-primary [&_.katex]:text-6xl md:[&_.katex]:text-8xl lg:[&_.katex]:text-9xl [&_.katex-html]:text-primary"
             />
           </motion.div>
         </AnimatePresence>
