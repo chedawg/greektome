@@ -763,12 +763,20 @@ export const latinLetters: LatinLetter[] = [
       { domain: "Geometry", meaning: "Length", example: "l = 2πr (circumference)" },
       { domain: "Physics", meaning: "Inductance (uppercase)", example: "V = L(dI/dt)" },
     ],
-    equations: [{
-      equation: "L = T − V",
-      name: "Lagrangian",
-      description: "Kinetic energy minus potential energy, foundational in analytical mechanics.",
-      symbols: [{ symbol: "L", meaning: "Lagrangian" }, { symbol: "T", meaning: "Kinetic energy" }, { symbol: "V", meaning: "Potential energy" }],
-    }],
+    equations: [
+      {
+        equation: "L = T − V",
+        name: "Lagrangian",
+        description: "Kinetic energy minus potential energy, foundational in analytical mechanics.",
+        symbols: [{ symbol: "L", meaning: "Lagrangian" }, { symbol: "T", meaning: "Kinetic energy" }, { symbol: "V", meaning: "Potential energy" }],
+      },
+      {
+        equation: "d/dt(∂L/∂q̇) − ∂L/∂q = 0",
+        name: "Euler-Lagrange Equation",
+        description: "The fundamental equation of variational calculus, governing the dynamics of mechanical systems.",
+        symbols: [{ symbol: "L", meaning: "Lagrangian" }, { symbol: "q", meaning: "Generalized coordinate" }, { symbol: "q̇", meaning: "Time derivative of q" }],
+      },
+    ],
     codes: {
       upper: makeCodeRef("L", { latex: "L", mathJax: "L", lean: "L", ascii: "L" }),
       lower: makeCodeRef("l", { latex: "l", mathJax: "l", lean: "l", ascii: "l" }),
