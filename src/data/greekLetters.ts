@@ -320,6 +320,18 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "t", meaning: "Integration variable" },
           { symbol: "n−1", meaning: "Exponent (shifts by 1 from factorial convention)" }
         ]
+      },
+      {
+        equation: "γ = Cₚ/Cᵥ → v_sound = √(γRT/M)",
+        description: "The heat capacity ratio determines the speed of sound in an ideal gas — connecting thermodynamics to acoustics.",
+        symbols: [
+          { symbol: "γ", meaning: "Heat capacity ratio (adiabatic index) — 1.4 for diatomic gases like air" },
+          { symbol: "Cₚ", meaning: "Heat capacity at constant pressure" },
+          { symbol: "Cᵥ", meaning: "Heat capacity at constant volume" },
+          { symbol: "R", meaning: "Universal gas constant (8.314 J/(mol·K))" },
+          { symbol: "M", meaning: "Molar mass of the gas (kg/mol)" },
+          { symbol: "T", meaning: "Absolute temperature (K)" }
+        ]
       }
     ],
     stemUsageTable: [
