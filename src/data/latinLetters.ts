@@ -120,7 +120,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("x", { latex: "x", mathJax: "x", lean: "x", ascii: "x", htmlEntity: "&#120;" }),
     },
     relatedSymbols: ["y-variable", "z-variable"],
-    history: [{ person: "René Descartes", year: 1637, context: "Established the convention of using x, y, z for unknowns and a, b, c for knowns in La Géométrie." }],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Established the convention of using x, y, z for unknowns and a, b, c for knowns in La Géométrie." },
+      { person: "al-Khwārizmī", year: "~820", context: "Used the Arabic word 'shay' (شيء, 'thing') for the unknown quantity in his algebra treatise, which was later transliterated to 'xay' in Spanish." },
+      { person: "François Viète", year: 1591, context: "Pioneered systematic use of letters for unknowns in In artem analyticam isagoge, using vowels for unknowns — paving the way for Descartes' x." },
+      { person: "Rafael Bombelli", year: 1572, context: "Used placeholder symbols for unknowns in L'Algebra, bridging medieval 'cosa' notation toward modern algebraic symbolism." },
+    ],
   },
   {
     slug: "y-variable",
