@@ -197,7 +197,6 @@ const iconicEquations: IconicEquation[] = [
     significance: "Reformulates all of mechanics through energy rather than force — the gateway to quantum field theory and the Standard Model.",
   },
 ];
-];
 
 // Domain showcase uses i18n keys - resolved in component
 const domainShowcaseData = [
