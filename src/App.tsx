@@ -31,6 +31,7 @@ const App = () => (
           <Route path="/latin" element={<LatinPage />} />
           <Route path="/latin/:slug" element={<LatinDetailPage />} />
           <Route path="/quiz" element={<QuizPage />} />
+          <Route path="/timeline" element={<TimelinePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
