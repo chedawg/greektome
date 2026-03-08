@@ -1291,7 +1291,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Karl Pearson", year: 1900, context: "Used ∼ to denote distributional identity in his statistical work." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "X ∼ N(μ, σ²)",
+        name: "Normal Distribution",
+        description: "X follows a normal (Gaussian) distribution with mean μ and variance σ². The most important distribution in statistics, central to the Central Limit Theorem.",
+        symbols: [
+          { symbol: "∼", meaning: "Is distributed as" },
+          { symbol: "N(μ, σ²)", meaning: "Normal distribution with mean μ and variance σ²" },
+        ],
+      },
+    ],
     latexCode: "\\sim",
   },
   {
