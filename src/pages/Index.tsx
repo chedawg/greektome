@@ -395,10 +395,10 @@ const Index = () => {
         <div className="mx-auto max-w-5xl px-4 py-20">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-              The Greek Alphabet
+              {t("sections.greekTitle")}
             </h2>
             <p className="text-muted-foreground">
-              24 letters that power every equation in physics, statistics, and engineering.
+              {t("sections.greekSubtitle")}
             </p>
           </div>
 
