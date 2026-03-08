@@ -2385,8 +2385,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Proving lines intersect"],
     relatedSymbols: ["parallel"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Euclid's parallel postulate gave rise to the concept of non-parallel lines in Elements, Book I." },
+    ],
+    equations: [
+      {
+        equation: "l₁ ∦ l₂ ⟹ ∃P : P ∈ l₁ ∧ P ∈ l₂",
+        name: "Non-Parallel Lines Intersect (in Euclidean geometry)",
+        description: "If two lines in a plane are not parallel, they must intersect at some point P.",
+        symbols: [
+          { symbol: "∦", meaning: "Not parallel to" },
+          { symbol: "∃P", meaning: "There exists a point P" },
+        ],
+      },
+    ],
     latexCode: "\\nparallel",
   },
   {
