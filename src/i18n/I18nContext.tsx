@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback, ReactNode, useEffect } from "react";
 
-export type Locale = "en" | "es" | "fr" | "de" | "zh";
+export type Locale = "en" | "es" | "fr" | "de" | "zh" | "it" | "ko" | "ja" | "hi";
 
 export interface LocaleInfo {
   code: Locale;
