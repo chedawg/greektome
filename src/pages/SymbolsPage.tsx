@@ -92,6 +92,12 @@ export default function SymbolsPage() {
             />
             <div className="flex gap-2">
               <button
+                onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${showFavoritesOnly ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}
+              >
+                ★ {favorites.length}
+              </button>
+              <button
                 onClick={() => setViewMode("grid")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${viewMode === "grid" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}
               >
