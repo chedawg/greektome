@@ -779,7 +779,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Giuseppe Peano", year: 1889, context: "Introduced ∈ (from ε for 'est') in Arithmetices principia, nova methodo exposita." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "x ∈ A ∩ B ⟺ x ∈ A ∧ x ∈ B",
+        name: "Intersection–Membership Equivalence",
+        description: "An element belongs to the intersection of two sets if and only if it belongs to both. This bridges set theory and logic.",
+        symbols: [
+          { symbol: "∈", meaning: "Is an element of" },
+          { symbol: "∩", meaning: "Intersection" },
+          { symbol: "⟺", meaning: "If and only if" },
+        ],
+      },
+    ],
     latexCode: "\\in",
     htmlEntity: "&isin;",
   },
