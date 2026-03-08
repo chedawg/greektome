@@ -2556,8 +2556,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "CS"],
     typicalUses: ["f(x) ≔ x² + 1 — f is defined as x²+1", "Assignment in pseudocode"],
     relatedSymbols: ["identical-to", "not-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1889, context: "Early definition-style notation appeared in Peano's logical formalism." },
+    ],
+    equations: [
+      {
+        equation: "f(x) ≔ x² + 2x + 1",
+        name: "Function Definition",
+        description: "The function f is defined as the expression on the right. ≔ makes clear this is a definition, not a derived equality.",
+        symbols: [
+          { symbol: "≔", meaning: "Is defined as" },
+          { symbol: "f(x)", meaning: "Function of x being defined" },
+        ],
+      },
+    ],
     latexCode: "\\coloneqq",
   },
   {
