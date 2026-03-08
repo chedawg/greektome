@@ -36,12 +36,13 @@ const iconicEquations = [
   { eq: "∮ B · dl = μ₀I", name: "Ampère's Law", author: "Ampère, 1826", symbols: ["∮", "μ", "I"] },
 ];
 
-const domainShowcase = [
-  { domain: "Calculus & Analysis", icon: "∫", description: "Derivatives, integrals, and limits — the language of change.", symbols: ["∂", "∫", "∇", "∞", "∆"], link: "/symbols" },
-  { domain: "Logic & Proofs", icon: "∀", description: "Quantifiers, connectives, and the foundations of reasoning.", symbols: ["∀", "∃", "∧", "∨", "∴"], link: "/symbols" },
-  { domain: "Set Theory", icon: "∈", description: "Membership, unions, intersections — the bedrock of modern math.", symbols: ["∈", "∪", "∩", "⊂", "∅"], link: "/symbols" },
-  { domain: "Latin Alphabet", icon: "x", description: "26 letters with dozens of meanings each — from x for unknowns to c for the speed of light.", symbols: ["x", "e", "F", "π", "i"], link: "/latin" },
-  { domain: "Greek Alphabet", icon: "α", description: "24 letters powering every equation in physics, stats, and engineering.", symbols: ["α", "β", "γ", "δ", "Σ"], link: "/alphabet" },
+// Domain showcase uses i18n keys - resolved in component
+const domainShowcaseData = [
+  { domainKey: "domains.calculusAnalysis", descKey: "domains.calculusDesc", icon: "∫", symbols: ["∂", "∫", "∇", "∞", "∆"], link: "/symbols" },
+  { domainKey: "domains.logicProofs", descKey: "domains.logicDesc", icon: "∀", symbols: ["∀", "∃", "∧", "∨", "∴"], link: "/symbols" },
+  { domainKey: "domains.setTheory", descKey: "domains.setDesc", icon: "∈", symbols: ["∈", "∪", "∩", "⊂", "∅"], link: "/symbols" },
+  { domainKey: "domains.latinAlphabet", descKey: "domains.latinDesc", icon: "x", symbols: ["x", "e", "F", "π", "i"], link: "/latin" },
+  { domainKey: "domains.greekAlphabet", descKey: "domains.greekDesc", icon: "α", symbols: ["α", "β", "γ", "δ", "Σ"], link: "/alphabet" },
 ];
 
 const featuredSymbols = mathSymbols.filter(s =>
@@ -287,17 +288,17 @@ const Index = () => {
             viewport={{ once: true }}
             className="grid sm:grid-cols-2 gap-6"
           >
-            {domainShowcase.map((d) => (
-              <motion.div key={d.domain} variants={item}>
+            {domainShowcaseData.map((d) => (
+              <motion.div key={d.domainKey} variants={item}>
                 <Link
                   to={d.link}
                   className="group block rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/50 card-glow hover:card-glow-hover"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <span className="font-glyph text-3xl text-primary">{d.icon}</span>
-                    <h3 className="text-lg font-bold text-foreground">{d.domain}</h3>
+                    <h3 className="text-lg font-bold text-foreground">{t(d.domainKey)}</h3>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-4">{d.description}</p>
+                  <p className="text-sm text-muted-foreground mb-4">{t(d.descKey)}</p>
                   <div className="flex gap-3">
                     {d.symbols.map((s) => (
                       <span key={s} className="font-glyph text-2xl text-primary/50 group-hover:text-primary/80 transition-colors">

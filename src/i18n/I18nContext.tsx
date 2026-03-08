@@ -111,8 +111,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   );
 }
 
+const fallbackI18n: I18nContextType = {
+  locale: "en",
+  setLocale: () => {},
+  t: (key: string) => key,
+};
+
 export function useI18n() {
   const ctx = useContext(I18nContext);
-  if (!ctx) throw new Error("useI18n must be used inside I18nProvider");
+  // Return fallback during HMR context mismatches instead of crashing
+  if (!ctx) return fallbackI18n;
   return ctx;
 }
