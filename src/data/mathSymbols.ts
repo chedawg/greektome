@@ -2029,8 +2029,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Linear Algebra"],
     typicalUses: ["Matrix notation", "Continuing a vertical list"],
     relatedSymbols: ["horizontal-ellipsis", "diagonal-ellipsis-up"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Arthur Cayley", year: 1858, context: "Pioneered matrix notation in A Memoir on the Theory of Matrices, where vertical ellipsis became essential." },
+    ],
+    equations: [
+      {
+        equation: "A = [a₁₁  ⋯  a₁ₙ; ⋮  ⋱  ⋮; aₘ₁  ⋯  aₘₙ]",
+        name: "General Matrix Notation",
+        description: "Vertical, horizontal, and diagonal ellipses work together to represent an m×n matrix compactly.",
+        symbols: [
+          { symbol: "⋮", meaning: "Vertical continuation of entries" },
+          { symbol: "⋯", meaning: "Horizontal continuation" },
+          { symbol: "⋱", meaning: "Diagonal continuation" },
+        ],
+      },
+    ],
     latexCode: "\\vdots",
   },
   {
