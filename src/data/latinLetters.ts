@@ -788,20 +788,6 @@ export const latinLetters: LatinLetter[] = [
       { person: "Emmy Noether", year: 1918, context: "Used the Lagrangian L in her celebrated theorem connecting symmetries to conservation laws." },
       { person: "Pierre-Simon Laplace", year: 1799, context: "Defined the Laplace operator (∇²) and Laplace transform ℒ{f}, extending L into analysis and differential equations." },
     ],
-    equations: [
-      {
-        equation: "L = T − V",
-        name: "Lagrangian",
-        description: "Kinetic energy minus potential energy, foundational in analytical mechanics.",
-        symbols: [{ symbol: "L", meaning: "Lagrangian" }, { symbol: "T", meaning: "Kinetic energy" }, { symbol: "V", meaning: "Potential energy" }],
-      },
-      {
-        equation: "d/dt(∂L/∂q̇) − ∂L/∂q = 0",
-        name: "Euler-Lagrange Equation",
-        description: "The fundamental equation of variational calculus, governing the dynamics of mechanical systems.",
-        symbols: [{ symbol: "L", meaning: "Lagrangian" }, { symbol: "q", meaning: "Generalized coordinate" }, { symbol: "q̇", meaning: "Time derivative of q" }],
-      },
-    ],
     confusionWarning: "Lowercase l is easily confused with 1 (one) and I (uppercase i) in many fonts. Some styles use ℓ (script l) to disambiguate.",
     variants: ["ℓ (script l)"],
   },
