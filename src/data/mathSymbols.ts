@@ -1491,7 +1491,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Paul Halmos", year: 1950, context: "Introduced the filled square (∎) to mark the end of proofs in his textbook Measure Theory." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "Assume ¬P. … Contradiction. ∎",
+        name: "Proof by Contradiction Structure",
+        description: "A classic proof technique: assume the negation of what you want to prove, derive a contradiction, and conclude with the tombstone symbol.",
+        symbols: [
+          { symbol: "∎", meaning: "End of proof (Q.E.D.)" },
+          { symbol: "¬P", meaning: "Negation of proposition P" },
+        ],
+      },
+    ],
     latexCode: "\\blacksquare",
   },
   {
