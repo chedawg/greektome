@@ -12,6 +12,9 @@ export default function SymbolPage() {
   const { slug } = useParams<{ slug: string }>();
   const symbol = getSymbolBySlug(slug ?? "");
 
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const { addItem } = useClipboardTray();
+
   if (!symbol) {
     return (
       <main className="min-h-screen bg-background flex items-center justify-center">
