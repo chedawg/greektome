@@ -323,7 +323,6 @@ const CategoryBar = ({ name, count, maxCount, index }: { name: string; count: nu
 
 const Index = () => {
   const factIndex = useRotatingIndex(funFacts.length, 5000);
-  const eqIndex = useRotatingIndex(iconicEquations.length, 4000);
   const quoteIndex = useRotatingIndex(QUOTE_COUNT, 10000);
   const { t } = useI18n();
 
