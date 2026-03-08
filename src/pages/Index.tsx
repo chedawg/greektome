@@ -584,46 +584,7 @@ const Index = () => {
           </p>
         </div>
 
-        <div className="relative rounded-2xl border border-border bg-card p-8 md:p-12 min-h-[200px] overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-            <span className="font-glyph text-[8rem] text-primary/[0.03]">
-              {iconicEquations[eqIndex].symbols[0]}
-            </span>
-          </div>
-          <motion.div
-            key={eqIndex}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="relative z-10 text-center"
-          >
-            <div className="font-glyph text-4xl md:text-5xl text-primary mb-4 tracking-wide">
-              {iconicEquations[eqIndex].eq}
-            </div>
-            <div className="text-lg font-semibold text-foreground mb-1">
-              {iconicEquations[eqIndex].name}
-            </div>
-            <div className="text-sm text-muted-foreground">
-              {iconicEquations[eqIndex].author}
-            </div>
-            <div className="flex justify-center gap-3 mt-4">
-              {iconicEquations[eqIndex].symbols.map((s) => (
-                <span key={s} className="font-glyph text-xl text-primary/60 bg-primary/5 rounded-lg px-3 py-1">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-          {/* Dots indicator */}
-          <div className="flex justify-center gap-2 mt-8">
-            {iconicEquations.map((_, i) => (
-              <div
-                key={i}
-                className={`w-2 h-2 rounded-full transition-all ${i === eqIndex ? "bg-primary w-6" : "bg-muted-foreground/30"}`}
-              />
-            ))}
-          </div>
-        </div>
+        <EquationTickerCarousel equations={iconicEquations} interval={7000} />
       </section>
 
       {/* ═══════ DOMAIN CARDS ═══════ */}
