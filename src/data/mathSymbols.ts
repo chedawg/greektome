@@ -1959,8 +1959,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Number Theory"],
     typicalUses: ["5 ∤ 7 — 5 does not divide 7"],
     relatedSymbols: ["divides"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Carl Friedrich Gauss", year: 1801, context: "Non-divisibility as a concept follows directly from Gauss's formalization of divisibility in number theory." },
+    ],
+    equations: [
+      {
+        equation: "a ∤ b ⟺ ¬∃k ∈ ℤ : b = ka",
+        name: "Definition of Non-Divisibility",
+        description: "a does not divide b means there is no integer k such that b equals k times a.",
+        symbols: [
+          { symbol: "∤", meaning: "Does not divide" },
+          { symbol: "¬∃", meaning: "There does not exist" },
+        ],
+      },
+    ],
     latexCode: "\\nmid",
   },
 
