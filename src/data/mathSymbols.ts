@@ -58,6 +58,9 @@ export const symbolCategories: SymbolCategory[] = [
   "Proof & Semantics",
   "Arithmetic",
   "Constants",
+  "Algebra & Number Theory",
+  "Discrete Math",
+  "Category Theory",
   "Dots & Misc",
 ];
 
