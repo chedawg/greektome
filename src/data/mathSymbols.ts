@@ -1987,8 +1987,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Disproof of containment"],
     relatedSymbols: ["subset-of"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Schröder", year: 1890, context: "Negation of subset followed naturally from the introduction of ⊂ in his logic of algebra." },
+    ],
+    equations: [
+      {
+        equation: "A ⊄ B ⟺ ∃x : x ∈ A ∧ x ∉ B",
+        name: "Witness for Non-Subset",
+        description: "A is not a subset of B if and only if there exists an element in A that is not in B.",
+        symbols: [
+          { symbol: "⊄", meaning: "Is not a subset of" },
+          { symbol: "∃", meaning: "There exists" },
+        ],
+      },
+    ],
     latexCode: "\\not\\subset",
   },
   {
