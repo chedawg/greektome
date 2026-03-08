@@ -408,9 +408,12 @@ export const latinLetters: LatinLetter[] = [
     },
     relatedSymbols: ["infinity", "pi-constant"],
     history: [
-      { person: "Leonhard Euler", year: 1736, context: "Adopted e as the base of natural logarithm in Mechanica." },
-      { person: "Jacob Bernoulli", year: 1683, context: "Discovered the constant through compound interest calculations." },
+      { person: "Jacob Bernoulli", year: 1683, context: "Discovered the constant e ≈ 2.718 through compound interest calculations: lim(1 + 1/n)ⁿ." },
+      { person: "Leonhard Euler", year: 1736, context: "Adopted the letter e (possibly from 'exponential') as the base of natural logarithms in Mechanica." },
+      { person: "Charles Hermite", year: 1873, context: "Proved that e is transcendental — it cannot be the root of any polynomial with rational coefficients." },
+      { person: "Benjamin Peirce", year: 1882, context: "Called Euler's identity e^(iπ) + 1 = 0 'the most remarkable formula in mathematics' in a Harvard lecture." },
     ],
+    confusionWarning: "Lowercase e for Euler's number vs uppercase E for energy, expected value, or electric field. In engineering, e sometimes denotes the electron charge.",
   },
   {
     slug: "i-imaginary",
@@ -457,22 +460,32 @@ export const latinLetters: LatinLetter[] = [
       { domain: "Analysis", meaning: "Appears in integrals", example: "∫₋∞^∞ e^(−x²) dx = √π" },
       { domain: "Physics", meaning: "Ubiquitous constant", example: "T = 2π√(L/g)" },
     ],
-    equations: [{
-      equation: "A = πr²",
-      name: "Circle Area",
-      description: "Area of a circle with radius r.",
-      symbols: [{ symbol: "π", meaning: "Pi ≈ 3.14159…" }, { symbol: "r", meaning: "Radius" }],
-    }],
+    equations: [
+      {
+        equation: "A = πr²",
+        name: "Circle Area",
+        description: "Area of a circle with radius r.",
+        symbols: [{ symbol: "π", meaning: "Pi ≈ 3.14159…" }, { symbol: "r", meaning: "Radius" }],
+      },
+      {
+        equation: "∫₋∞^∞ e^(−x²) dx = √π",
+        name: "Gaussian Integral",
+        description: "The integral of the Gaussian function, fundamental to probability and statistics.",
+        symbols: [{ symbol: "π", meaning: "Pi" }, { symbol: "e", meaning: "Euler's number" }, { symbol: "x", meaning: "Variable of integration" }],
+      },
+    ],
     codes: {
       upper: makeCodeRef("Π", { latex: "\\Pi", mathJax: "\\Pi", lean: "Real.pi", ascii: "Pi", htmlEntity: "&Pi;" }),
       lower: makeCodeRef("π", { latex: "\\pi", mathJax: "\\pi", lean: "Real.pi", ascii: "pi", htmlEntity: "&pi;" }),
     },
     relatedSymbols: ["e-constant", "infinity"],
     history: [
-      { person: "William Jones", year: 1706, context: "First used π for the circle ratio." },
-      { person: "Leonhard Euler", year: 1736, context: "Popularized π notation." },
-      { person: "Archimedes", year: "~250 BC", context: "Approximated π between 3 10/71 and 3 1/7." },
+      { person: "Archimedes", year: "~250 BC", context: "Approximated π between 3 10/71 and 3 1/7 using inscribed and circumscribed 96-gons." },
+      { person: "William Jones", year: 1706, context: "First used the Greek letter π for the circle ratio in Synopsis Palmariorum Matheseos." },
+      { person: "Leonhard Euler", year: 1736, context: "Popularized π notation globally through his influential textbooks, making it the universal standard." },
+      { person: "Ferdinand von Lindemann", year: 1882, context: "Proved π is transcendental, settling the ancient problem of squaring the circle as impossible." },
     ],
+    confusionWarning: "Uppercase Π denotes a product (∏), while lowercase π is the circle constant. In number theory, π(x) counts primes up to x.",
   },
 
   // ═══ FUNCTIONS & OPERATORS ═══
@@ -676,18 +689,32 @@ export const latinLetters: LatinLetter[] = [
       { domain: "Geometry", meaning: "Height", example: "A = ½bh" },
       { domain: "Physics", meaning: "Hamiltonian (uppercase, calligraphic)", example: "H|ψ⟩ = E|ψ⟩" },
     ],
-    equations: [{
-      equation: "E = hf",
-      name: "Planck-Einstein Relation",
-      description: "Energy of a photon equals Planck's constant times frequency.",
-      symbols: [{ symbol: "h", meaning: "Planck's constant" }, { symbol: "f", meaning: "Frequency" }, { symbol: "E", meaning: "Energy" }],
-    }],
+    equations: [
+      {
+        equation: "E = hf",
+        name: "Planck-Einstein Relation",
+        description: "Energy of a photon equals Planck's constant times frequency.",
+        symbols: [{ symbol: "h", meaning: "Planck's constant" }, { symbol: "f", meaning: "Frequency" }, { symbol: "E", meaning: "Energy" }],
+      },
+      {
+        equation: "ΔxΔp ≥ ℏ/2",
+        name: "Heisenberg Uncertainty Principle",
+        description: "The product of uncertainties in position and momentum has a fundamental lower bound.",
+        symbols: [{ symbol: "ℏ", meaning: "Reduced Planck constant h/(2π)" }, { symbol: "Δx", meaning: "Position uncertainty" }, { symbol: "Δp", meaning: "Momentum uncertainty" }],
+      },
+    ],
     codes: {
       upper: makeCodeRef("H", { latex: "H", mathJax: "H", lean: "H", ascii: "H" }),
       lower: makeCodeRef("h", { latex: "h", mathJax: "h", lean: "h", ascii: "h" }),
     },
     relatedSymbols: ["e-constant"],
-    history: [{ person: "Max Planck", year: 1900, context: "Introduced h to explain blackbody radiation, launching quantum theory." }],
+    history: [
+      { person: "Max Planck", year: 1900, context: "Introduced h (from German 'Hilfsgrößse', auxiliary quantity) to explain blackbody radiation, launching quantum theory." },
+      { person: "Albert Einstein", year: 1905, context: "Used E = hf to explain the photoelectric effect, proving light comes in discrete quanta and cementing h in physics." },
+      { person: "Niels Bohr", year: 1913, context: "Used h in his atomic model, quantizing angular momentum as multiples of ℏ = h/(2π)." },
+      { person: "Paul Dirac", year: 1930, context: "Introduced the reduced Planck constant ℏ ('h-bar') for convenience in quantum mechanics, now ubiquitous." },
+    ],
+    confusionWarning: "Lowercase h can be confused with ℏ (h-bar). In physics contexts, h is the full Planck constant while ℏ = h/(2π) is the reduced form.",
     variants: ["ℏ (h-bar, reduced Planck constant)"],
   },
   {
@@ -714,7 +741,14 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("d", { latex: "d", mathJax: "d", lean: "d", ascii: "d" }),
     },
     relatedSymbols: ["partial-derivative"],
-    history: [{ person: "Gottfried Wilhelm Leibniz", year: 1675, context: "Introduced d for differentials in calculus notation." }],
+    history: [
+      { person: "Gottfried Wilhelm Leibniz", year: 1675, context: "Introduced d for differentials in calculus notation, writing dy/dx for the derivative." },
+      { person: "Augustin-Louis Cauchy", year: 1823, context: "Formalized limits and continuity using differentials d in Résumé des leçons, making dx rigorous." },
+      { person: "Élie Cartan", year: 1899, context: "Extended d to exterior derivatives of differential forms, creating the framework for modern differential geometry." },
+      { person: "Gerolamo Cardano", year: 1545, context: "Computed the discriminant D = b² − 4ac to classify roots of cubic equations in Ars Magna." },
+    ],
+    confusionWarning: "Lowercase d is used for both the differential operator (dx) and partial derivatives use ∂. Don't confuse d/dx (ordinary) with ∂/∂x (partial).",
+    variants: ["∂ (partial derivative)", "δ (variation)"],
   },
   {
     slug: "l-variable",
@@ -729,18 +763,31 @@ export const latinLetters: LatinLetter[] = [
       { domain: "Geometry", meaning: "Length", example: "l = 2πr (circumference)" },
       { domain: "Physics", meaning: "Inductance (uppercase)", example: "V = L(dI/dt)" },
     ],
-    equations: [{
-      equation: "L = T − V",
-      name: "Lagrangian",
-      description: "Kinetic energy minus potential energy, foundational in analytical mechanics.",
-      symbols: [{ symbol: "L", meaning: "Lagrangian" }, { symbol: "T", meaning: "Kinetic energy" }, { symbol: "V", meaning: "Potential energy" }],
-    }],
+    equations: [
+      {
+        equation: "L = T − V",
+        name: "Lagrangian",
+        description: "Kinetic energy minus potential energy, foundational in analytical mechanics.",
+        symbols: [{ symbol: "L", meaning: "Lagrangian" }, { symbol: "T", meaning: "Kinetic energy" }, { symbol: "V", meaning: "Potential energy" }],
+      },
+      {
+        equation: "d/dt(∂L/∂q̇) − ∂L/∂q = 0",
+        name: "Euler-Lagrange Equation",
+        description: "The fundamental equation of variational calculus, governing the dynamics of mechanical systems.",
+        symbols: [{ symbol: "L", meaning: "Lagrangian" }, { symbol: "q", meaning: "Generalized coordinate" }, { symbol: "q̇", meaning: "Time derivative of q" }],
+      },
+    ],
     codes: {
       upper: makeCodeRef("L", { latex: "L", mathJax: "L", lean: "L", ascii: "L" }),
       lower: makeCodeRef("l", { latex: "l", mathJax: "l", lean: "l", ascii: "l" }),
     },
     relatedSymbols: [],
-    history: [{ person: "Joseph-Louis Lagrange", year: 1788, context: "Formulated Lagrangian mechanics in Mécanique analytique." }],
+    history: [
+      { person: "Joseph-Louis Lagrange", year: 1788, context: "Formulated Lagrangian mechanics (L = T − V) in Mécanique analytique, the foundation of modern theoretical physics." },
+      { person: "Michael Faraday", year: 1831, context: "Discovered electromagnetic induction; L was later adopted for inductance (from Lenz's law) in his honor." },
+      { person: "Emmy Noether", year: 1918, context: "Used the Lagrangian L in her celebrated theorem connecting symmetries to conservation laws." },
+      { person: "Pierre-Simon Laplace", year: 1799, context: "Defined the Laplace operator (∇²) and Laplace transform ℒ{f}, extending L into analysis and differential equations." },
+    ],
     confusionWarning: "Lowercase l is easily confused with 1 (one) and I (uppercase i) in many fonts. Some styles use ℓ (script l) to disambiguate.",
     variants: ["ℓ (script l)"],
   },
@@ -757,18 +804,32 @@ export const latinLetters: LatinLetter[] = [
       { domain: "Statistics", meaning: "Sample standard deviation", example: "s = √(Σ(xᵢ−x̄)²/(n−1))" },
       { domain: "Set Theory", meaning: "A set (uppercase)", example: "S = {1, 2, 3}" },
     ],
-    equations: [{
-      equation: "dS ≥ δQ/T",
-      name: "Clausius Inequality",
-      description: "Entropy change is at least the heat transferred divided by temperature.",
-      symbols: [{ symbol: "S", meaning: "Entropy" }, { symbol: "Q", meaning: "Heat" }, { symbol: "T", meaning: "Temperature" }],
-    }],
+    equations: [
+      {
+        equation: "dS ≥ δQ/T",
+        name: "Clausius Inequality",
+        description: "Entropy change is at least the heat transferred divided by temperature.",
+        symbols: [{ symbol: "S", meaning: "Entropy" }, { symbol: "Q", meaning: "Heat" }, { symbol: "T", meaning: "Temperature" }],
+      },
+      {
+        equation: "S = k_B ln Ω",
+        name: "Boltzmann Entropy Formula",
+        description: "Entropy as a function of the number of microstates, connecting thermodynamics to statistical mechanics.",
+        symbols: [{ symbol: "S", meaning: "Entropy" }, { symbol: "k_B", meaning: "Boltzmann constant" }, { symbol: "Ω", meaning: "Number of microstates" }],
+      },
+    ],
     codes: {
       upper: makeCodeRef("S", { latex: "S", mathJax: "S", lean: "S", ascii: "S" }),
       lower: makeCodeRef("s", { latex: "s", mathJax: "s", lean: "s", ascii: "s" }),
     },
     relatedSymbols: [],
-    history: [{ person: "Rudolf Clausius", year: 1865, context: "Coined the term 'entropy' from Greek τροπή (transformation)." }],
+    history: [
+      { person: "Rudolf Clausius", year: 1865, context: "Coined the term 'entropy' (S) from Greek τροπή (transformation), choosing S for unknown reasons — possibly from 'Summe' (sum)." },
+      { person: "Ludwig Boltzmann", year: 1877, context: "Connected entropy to statistical mechanics with S = k log W, engraved on his tombstone." },
+      { person: "Claude Shannon", year: 1948, context: "Adopted S (and H) for information entropy in A Mathematical Theory of Communication, bridging physics and information theory." },
+      { person: "J. Willard Gibbs", year: 1876, context: "Extended thermodynamic entropy S into Gibbs free energy G = H − TS, central to chemistry and materials science." },
+    ],
+    confusionWarning: "Uppercase S is used for entropy, action, and sets. In statistics, lowercase s denotes sample standard deviation while σ (sigma) is the population value.",
   },
   {
     slug: "w-variable",
