@@ -802,58 +802,98 @@ export const greekLetters: GreekLetter[] = [
     unicodeHex: "U+03B9",
     latexCode: "\\iota",
     htmlEntity: "&iota;",
-    description: "Rarely used in STEM notation because it resembles Latin i and the numeral 1. When it does appear, it usually denotes inclusion maps in abstract algebra. The phrase 'not one iota' comes from it being the smallest Greek letter.",
+    description: "The smallest letter of the Greek alphabet by visual prominence. While rarely used as a standalone variable in STEM (due to confusion with i, 1, and l), iota plays crucial roles in abstract algebra as the inclusion map, in quaternion algebra via Hamilton's notation, in set theory for embedding functions, and in transfinite arithmetic. The English idiom 'not one iota' preserves its ancient meaning of 'the absolute minimum.'",
     typicalUses: [
-      "Inclusion map in algebra (ι: A ↪ B)",
-      "Index in some notations",
-      "Rarely used in STEM due to resemblance to i/1",
-      "Iota subscript in Greek philology"
+      "Inclusion map in abstract algebra (ι: A ↪ B)",
+      "Canonical injection in category theory",
+      "Index variable in tensor notation (occasionally)",
+      "Embedding morphism in topology",
+      "Iota subscript in ancient Greek philology",
+      "Quaternion unit (sometimes, after i, j, k)",
+      "Type-theoretic iota operator (Russell's definite description)",
+      "Iota function in APL programming language",
+      "Identity element notation in some algebraic systems"
     ],
-    domainTags: ["math"],
-    formulaExamples: ["ι: A ↪ B (inclusion)", "ι: V → W (embedding)"],
-    audioText: "Iota. Rarely used in STEM but sometimes denotes an inclusion map in abstract algebra.",
+    domainTags: ["math", "CS", "logic"],
+    formulaExamples: ["ι: A ↪ B (inclusion)", "ι: V → W (embedding)", "℩x.P(x) (Russell's iota)", "ι(n) = {0,1,...,n−1} (APL)", "ker(ι) = {0}"],
+    audioText: "Iota. The smallest Greek letter. Used for inclusion maps in algebra. Gives us the phrase 'not one iota.'",
     latinEquivalents: [
-      { char: "i", name: "i (lowercase)", stemUses: ["Imaginary unit (i² = −1)", "Index variable in summations", "Current in electrical circuits (I)", "Unit vector î"] },
-      { char: "I", name: "I (uppercase)", stemUses: ["Electric current", "Moment of inertia", "Identity matrix", "Intensity of light"] }
+      { char: "i", name: "i (lowercase)", stemUses: ["Imaginary unit (i² = −1)", "Index variable in summations", "Current in electrical circuits (I)", "Unit vector î", "Inclination angle"] },
+      { char: "I", name: "I (uppercase)", stemUses: ["Electric current", "Moment of inertia", "Identity matrix", "Intensity of light", "Information (Shannon)"] }
     ],
     equationBreakdowns: [
       {
-        equation: "ι: H → G (inclusion homomorphism)",
-        description: "The inclusion map embeds subgroup H into group G, preserving algebraic structure.",
+        equation: "ι: H ↪ G (inclusion homomorphism)",
+        description: "The inclusion map embeds subgroup H into group G, preserving all algebraic operations — a fundamental morphism in group theory.",
         symbols: [
           { symbol: "ι", meaning: "Inclusion map (injective homomorphism)" },
-          { symbol: "H", meaning: "Subgroup (smaller structure)" },
-          { symbol: "G", meaning: "Ambient group (larger structure)" }
+          { symbol: "H", meaning: "Subgroup (smaller algebraic structure)" },
+          { symbol: "G", meaning: "Ambient group (larger structure containing H)" },
+          { symbol: "↪", meaning: "Injective map — no information is lost" }
+        ]
+      },
+      {
+        equation: "0 → A →^ι B →^π C → 0",
+        description: "A short exact sequence in algebra — ι is the inclusion and π is the projection. Fundamental in homological algebra.",
+        symbols: [
+          { symbol: "0", meaning: "Trivial group (zero object)" },
+          { symbol: "A", meaning: "Subobject (kernel of π)" },
+          { symbol: "ι", meaning: "Inclusion: embeds A into B (injective)" },
+          { symbol: "B", meaning: "Middle object" },
+          { symbol: "π", meaning: "Projection: maps B onto C (surjective)" },
+          { symbol: "C", meaning: "Quotient object (B/A)" }
+        ]
+      },
+      {
+        equation: "℩x.P(x) = 'the unique x such that P(x)'",
+        description: "Russell's iota operator — a logical operator for definite descriptions, foundational to formal logic and philosophy of language.",
+        symbols: [
+          { symbol: "℩", meaning: "Iota operator (definite description)" },
+          { symbol: "x", meaning: "Variable being described" },
+          { symbol: "P(x)", meaning: "Predicate uniquely satisfied by x" }
         ]
       }
     ],
     stemUsageTable: [
       { field: "Abstract Algebra", meaning: "Inclusion map", formula: "ι: A ↪ B" },
-      { field: "Category Theory", meaning: "Natural inclusion functor", formula: "ι: C → D" },
-      { field: "General", meaning: "Minimal/negligible quantity", formula: "(idiomatic, not formulaic)" }
+      { field: "Category Theory", meaning: "Natural inclusion functor", formula: "ι: C → D (fully faithful)" },
+      { field: "Homological Algebra", meaning: "Injection in exact sequences", formula: "0 → A →^ι B →^π C → 0" },
+      { field: "Logic", meaning: "Definite description operator", formula: "℩x.P(x) (Russell's iota)" },
+      { field: "Set Theory", meaning: "Embedding function", formula: "ι: ω → ω₁ (ordinal embedding)" },
+      { field: "APL (Programming)", meaning: "Index generator", formula: "ι(5) = 0 1 2 3 4" },
+      { field: "Topology", meaning: "Continuous inclusion", formula: "ι: X ↪ Y (subspace inclusion)" },
+      { field: "Linguistics", meaning: "Iota subscript (adscript)", formula: "ᾳ, ῃ, ῳ (dative case marker)" }
     ],
     confusionChart: [
       { char: "i", name: "Latin i", difference: "Latin i has a dot (tittle); ι does not" },
       { char: "1", name: "Numeral one", difference: "1 has a flat base/serif; ι is a simple stroke" },
-      { char: "l", name: "Latin l", difference: "Nearly identical in many fonts" },
-      { char: "I", name: "Latin I / Uppercase Iota", difference: "Identical — one of the most ambiguous letter pairs" }
+      { char: "l", name: "Latin l", difference: "Nearly identical in many sans-serif fonts" },
+      { char: "I", name: "Latin I / Uppercase Iota", difference: "Identical — one of the most ambiguous letter pairs in mathematics" },
+      { char: "|", name: "Vertical bar", difference: "The pipe/absolute value symbol is taller and thinner than ι" }
     ],
     timeline: [
-      { year: "~800 BCE", event: "Adopted from Phoenician 'yodh' (hand/arm)", person: "Greeks" },
+      { year: "~1000 BCE", event: "Derived from Phoenician 'yodh' (hand/arm) — the smallest letter", person: "Phoenicians" },
+      { year: "~800 BCE", event: "Adopted into Greek alphabet as Iota", person: "Greeks" },
       { year: "~325 CE", event: "'Not one iota' appears in biblical context (Matthew 5:18)", person: "Biblical tradition" },
-      { year: "Modern", event: "Used in abstract algebra for inclusion maps" }
+      { year: "1905", event: "Russell introduces the iota operator ℩ for definite descriptions", person: "Bertrand Russell" },
+      { year: "1960s", event: "Iota function (ι) becomes a key primitive in APL programming", person: "Kenneth Iverson" },
+      { year: "Modern", event: "ι standardized for inclusion maps in algebraic topology" }
     ],
     contextBridges: [
-      { fromField: "Language", toField: "Mathematics", insight: "'Not one iota' (not the slightest change) parallels the mathematical idea that ι preserves all structure — an inclusion map changes nothing about the embedded object." }
+      { fromField: "Language", toField: "Mathematics", insight: "'Not one iota' (not the slightest change) parallels the mathematical idea that ι preserves all structure — an inclusion map changes nothing about the embedded object, maintaining its identity completely." },
+      { fromField: "Algebra", toField: "Topology", insight: "ι as an algebraic inclusion (subgroup into group) extends to topological inclusion (subspace into space) — the same letter captures 'embedding without distortion' across mathematics." },
+      { fromField: "Logic", toField: "Computer Science", insight: "Russell's ℩ operator influenced type theory and programming language semantics — the concept of 'the unique x satisfying P' is essentially a database query or a find() function." }
     ],
     relatedSymbols: [
-      { char: "ε", slug: "epsilon", relationship: "Both can denote 'small' things — ε quantitatively, ι qualitatively" },
-      { char: "ι", slug: "iota", relationship: "The smallest Greek letter by visual prominence" }
+      { char: "ε", slug: "epsilon", relationship: "Both can denote 'small' things — ε quantitatively (arbitrarily small), ι qualitatively (not one iota)" },
+      { char: "π", slug: "pi", relationship: "π as projection paired with ι as inclusion in exact sequences" },
+      { char: "κ", slug: "kappa", relationship: "Both derived from adjacent Phoenician letters (yodh → iota, kaph → kappa)" }
     ],
-    etymology: "From Phoenician 'yodh' (𐤉), meaning 'hand' or 'arm.' It was the smallest letter in the Semitic alphabet, giving rise to the idiom 'not one iota' (not the slightest bit).",
-    culturalNote: "'Not one jot or tittle' — Jesus' words in Matthew 5:18, where 'jot' is the English translation of 'iota.' This biblical phrase cemented iota's meaning as 'the absolute minimum.' In modern slang, 'I don't care one iota' preserves this 2000-year-old metaphor.",
-    historicalNote: "The phrase 'not one iota of difference' reflects iota's status as the smallest letter — a tiny mark.",
-    funFact: "The 'iota subscript' (ᾳ, ᾳ) in ancient Greek was a tiny ι written below vowels. When manuscripts switched to uppercase, these subscripts were often lost — literally, 'not one iota' survived."
+    etymology: "From Phoenician 'yodh' (𐤉), meaning 'hand' or 'arm.' It was the smallest letter in the Semitic alphabet, giving rise to the idiom 'not one iota' (not the slightest bit). The Latin letter 'j' is a medieval variant of 'i', which itself descends from iota.",
+    culturalNote: "'Not one jot or tittle' — Jesus' words in Matthew 5:18, where 'jot' is the English translation of 'iota.' This biblical phrase cemented iota's meaning as 'the absolute minimum.' The phrase has survived for 2000 years in legal English ('not one iota of evidence'), scientific writing, and everyday speech.",
+    confusionWarning: "ι, i, I, l, 1, and | are all nearly identical in many fonts. This visual ambiguity is why ι is almost never used as a variable in STEM.",
+    historicalNote: "The phrase 'not one iota of difference' reflects iota's status as the smallest Greek letter — a tiny mark that nevertheless carries meaning.",
+    funFact: "The 'iota subscript' (ᾳ, ῃ, ῳ) in ancient Greek was a tiny ι written beneath vowels to mark the dative case. When manuscripts switched to uppercase in medieval times, scribes started writing it alongside the vowel instead (iota adscript). This tiny letter sparked a fierce theological controversy at the Council of Nicaea (325 CE), where the difference between 'homoousios' (same substance) and 'homoiousios' (similar substance) — differing by one iota — split Christianity."
   },
   {
     slug: "kappa",
