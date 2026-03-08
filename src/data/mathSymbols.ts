@@ -1931,7 +1931,10 @@ export const mathSymbols: MathSymbol[] = [
       "{x ∣ x > 0} — set-builder notation",
     ],
     relatedSymbols: ["does-not-divide"],
-    history: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Divisibility concepts appear in the Elements, though modern notation came much later." },
+      { person: "Carl Friedrich Gauss", year: 1801, context: "Formalized divisibility in Disquisitiones Arithmeticae, the foundation of modern number theory." },
+    ],
     equations: [
       {
         equation: "P(A|B) = P(A ∩ B) / P(B)",
