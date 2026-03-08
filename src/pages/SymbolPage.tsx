@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { getSymbolBySlug, allMathSymbols, getCategoryColor } from "@/data/mathSymbols";
 import { CodeReferencePanel } from "@/components/CodeReferencePanel";
+import { CopyButton, CopyPalette } from "@/components/CopyButton";
 
 export default function SymbolPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -63,6 +64,19 @@ export default function SymbolPage() {
             <p className="text-xs text-muted-foreground mt-1 uppercase tracking-widest">{symbol.unicodeName}</p>
           </div>
 
+          {/* Copy palette */}
+          <div className="flex justify-center mb-4">
+            <CopyPalette
+              items={[
+                { value: symbol.char, label: "Symbol" },
+                ...(symbol.latexCode ? [{ value: symbol.latexCode, label: "LaTeX" }] : []),
+                ...(symbol.htmlEntity ? [{ value: symbol.htmlEntity, label: "HTML" }] : []),
+                { value: `U+${hex}`, label: "Unicode" },
+                ...(symbol.altForms ? symbol.altForms.map((f) => ({ value: f, label: "Alt" })) : []),
+              ]}
+            />
+          </div>
+
           <div className="flex flex-wrap gap-2 justify-center mb-4">
             <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium text-foreground/90 ${getCategoryColor(symbol.category)} bg-opacity-20`}>
               {symbol.category}
@@ -73,19 +87,6 @@ export default function SymbolPage() {
               </span>
             ))}
           </div>
-
-          {symbol.latexCode && (
-            <div className="text-center">
-              <span className="text-xs text-muted-foreground">LaTeX: </span>
-              <code className="bg-formula rounded px-2 py-0.5 text-xs font-mono">{symbol.latexCode}</code>
-              {symbol.htmlEntity && (
-                <>
-                  <span className="text-xs text-muted-foreground ml-3">HTML: </span>
-                  <code className="bg-formula rounded px-2 py-0.5 text-xs font-mono">{symbol.htmlEntity}</code>
-                </>
-              )}
-            </div>
-          )}
         </motion.div>
 
         {/* Code Reference Panel */}

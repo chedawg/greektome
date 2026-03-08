@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { greekLetters } from "@/data/greekLetters";
 import { DomainTag, FormulaBlock, AudioButton } from "@/components/LetterDetail";
+import { CopyPalette } from "@/components/CopyButton";
 
 export default function LetterPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -89,6 +90,20 @@ export default function LetterPage() {
 
           <div className="flex justify-center mb-6">
             <AudioButton letter={letter} />
+          </div>
+
+          {/* Copy palette */}
+          <div className="flex justify-center mb-4">
+            <CopyPalette
+              items={[
+                { value: letter.upperChar, label: "Upper" },
+                { value: letter.lowerChar, label: "Lower" },
+                ...(letter.cursiveForm ? [{ value: letter.cursiveForm, label: "Italic" }] : []),
+                { value: letter.latexCode, label: "LaTeX" },
+                { value: letter.htmlEntity, label: "HTML" },
+                { value: letter.unicodeHex, label: "Unicode" },
+              ]}
+            />
           </div>
 
           {/* Domain tags */}
