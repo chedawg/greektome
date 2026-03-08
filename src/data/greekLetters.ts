@@ -684,6 +684,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "η", meaning: "Dynamic viscosity (Pa·s)" },
           { symbol: "dv/dy", meaning: "Velocity gradient (strain rate)" }
         ]
+      },
+      {
+        equation: "θₜ₊₁ = θₜ − η · (1/m)Σᵢ∇L(θₜ, xᵢ)",
+        description: "Mini-batch stochastic gradient descent — the learning rate η controls the step size in the parameter update.",
+        symbols: [
+          { symbol: "θ", meaning: "Model parameters (weights)" },
+          { symbol: "η", meaning: "Learning rate — too large → diverge, too small → slow" },
+          { symbol: "m", meaning: "Mini-batch size" },
+          { symbol: "∇L", meaning: "Gradient of loss function with respect to θ" }
+        ]
       }
     ],
     stemUsageTable: [
