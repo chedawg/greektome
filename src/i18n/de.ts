@@ -146,7 +146,7 @@ const de = {
     clearFilters: "Filter löschen",
     showingAll: "Alle 24 Buchstaben angezeigt",
     lettersFound: "{count} Buchstabe(n) gefunden",
-    forQuery: "für „{query}"",
+    forQuery: "f\u00FCr \u201E{query}\u201C",
     noLettersFound: "Keine Buchstaben gefunden",
     noLettersHint: "Versuchen Sie eine andere Suche oder löschen Sie Ihre Filter.",
     resetEverything: "Alles zurücksetzen",
