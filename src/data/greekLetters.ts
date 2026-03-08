@@ -593,6 +593,15 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "ωₙ", meaning: "Natural frequency" },
           { symbol: "ωd", meaning: "Damped frequency = ωₙ√(1−ζ²)" }
         ]
+      },
+      {
+        equation: "ζ(2) = 1 + 1/4 + 1/9 + 1/16 + ⋯ = π²/6",
+        description: "The Basel problem — Euler's legendary 1735 proof that the sum of reciprocal squares equals π²/6, connecting number theory to geometry.",
+        symbols: [
+          { symbol: "ζ(2)", meaning: "Zeta function at s = 2" },
+          { symbol: "1/n²", meaning: "Reciprocal of perfect squares (1, 1/4, 1/9, ...)" },
+          { symbol: "π²/6", meaning: "≈ 1.6449 — pi appears from seemingly unrelated arithmetic" }
+        ]
       }
     ],
     stemUsageTable: [
