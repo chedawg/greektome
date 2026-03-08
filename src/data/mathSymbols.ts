@@ -1687,7 +1687,10 @@ export const mathSymbols: MathSymbol[] = [
       "Chain rule: (f ∘ g)' = (f' ∘ g) · g'",
     ],
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Gottfried Leibniz", year: 1680, context: "Used composition-like reasoning in his calculus, though the ∘ notation emerged later." },
+      { person: "Benjamin Peirce", year: 1870, context: "Formalized function composition notation in Linear Associative Algebra." },
+    ],
     equations: [
       {
         equation: "(f ∘ g)'(x) = f'(g(x)) · g'(x)",
