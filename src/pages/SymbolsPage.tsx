@@ -23,9 +23,10 @@ export default function SymbolsPage() {
       const matchSearch = !q || s.name.toLowerCase().includes(q) || s.char.includes(search) ||
         s.description.toLowerCase().includes(q) || s.domainTags.some((t) => t.toLowerCase().includes(q));
       const matchCat = !activeCategory || s.category === activeCategory;
-      return matchSearch && matchCat;
+      const matchFav = !showFavoritesOnly || favorites.includes(s.slug);
+      return matchSearch && matchCat && matchFav;
     });
-  }, [search, activeCategory]);
+  }, [search, activeCategory, showFavoritesOnly, favorites]);
 
   const totalEquations = allMathSymbols.reduce((n, s) => n + s.equations.length, 0);
   const totalHistory = allMathSymbols.reduce((n, s) => n + s.history.length, 0);
