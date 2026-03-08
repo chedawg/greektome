@@ -12,6 +12,7 @@ import LatinPage from "./pages/LatinPage";
 import LatinDetailPage from "./pages/LatinDetailPage";
 import NotFound from "./pages/NotFound";
 import QuizPage from "./pages/QuizPage";
+import TimelinePage from "./pages/TimelinePage";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/latin" element={<LatinPage />} />
           <Route path="/latin/:slug" element={<LatinDetailPage />} />
           <Route path="/quiz" element={<QuizPage />} />
+          <Route path="/timeline" element={<TimelinePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

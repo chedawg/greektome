@@ -4,6 +4,7 @@ import { greekLetters } from "@/data/greekLetters";
 import { mathSymbols, symbolCategories } from "@/data/mathSymbols";
 import { useState, useEffect, useCallback } from "react";
 import UnifiedSearch from "@/components/UnifiedSearch";
+import MatrixRain from "@/components/MatrixRain";
 
 // ═══════ DATA ═══════
 
@@ -75,34 +76,26 @@ const Index = () => {
     <div className="min-h-screen bg-background overflow-x-hidden">
       {/* ═══════ HERO ═══════ */}
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/8 via-primary/3 to-transparent" />
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          {heroGlyphs.map((g, i) => (
-            <motion.span
-              key={g}
-              className="absolute font-glyph text-primary/[0.04]"
-              style={{
-                fontSize: `${60 + i * 18}px`,
-                left: `${5 + i * 9.5}%`,
-                top: `${10 + (i % 4) * 22}%`,
-              }}
-              animate={{ y: [0, -14, 0], rotate: [0, i % 2 === 0 ? 5 : -5, 0] }}
-              transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
-            >
-              {g}
-            </motion.span>
-          ))}
-        </div>
+        {/* Matrix rain background */}
+        <MatrixRain />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background pointer-events-none z-[1]" />
 
         <div className="mx-auto max-w-5xl px-4 py-24 md:py-32 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="font-glyph text-6xl md:text-7xl text-primary/30 mb-6 animate-glow-pulse select-none tracking-[0.15em]"
+          {/* Historical quote */}
+          <motion.blockquote
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2 }}
+            className="mb-8 max-w-2xl mx-auto"
           >
-            ∂ ∫ ∇ Σ ∞ √ ∀ ≡
-          </motion.div>
+            <p className="text-sm md:text-base italic text-muted-foreground leading-relaxed">
+              "By relieving the brain of all unnecessary work, a good notation sets it free to concentrate
+              on more advanced problems."
+            </p>
+            <cite className="text-xs text-primary/70 mt-2 block not-italic">
+              — Alfred North Whitehead, <span className="text-muted-foreground">An Introduction to Mathematics (1911)</span>
+            </cite>
+          </motion.blockquote>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -151,6 +144,12 @@ const Index = () => {
               className="inline-flex items-center justify-center rounded-full border border-primary/50 bg-primary/5 px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-primary/10 hover:border-primary/70"
             >
               🧠 Symbol Quiz →
+            </Link>
+            <Link
+              to="/timeline"
+              className="inline-flex items-center justify-center rounded-full border border-border px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
+            >
+              📜 Timeline →
             </Link>
             <Link
               to="/alphabet"
