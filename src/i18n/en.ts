@@ -152,6 +152,34 @@ const en = {
   language: {
     switchLabel: "Language",
   },
+
+  // ═══════ QUOTES ═══════
+  quotes: {
+    q1: "By relieving the brain of all unnecessary work, a good notation sets it free to concentrate on more advanced problems.",
+    q1author: "Alfred North Whitehead",
+    q1source: "An Introduction to Mathematics (1911)",
+    q2: "The miracle of the appropriateness of the language of mathematics for the formulation of the laws of physics is a wonderful gift which we neither understand nor deserve.",
+    q2author: "Eugene Wigner",
+    q2source: "The Unreasonable Effectiveness of Mathematics (1960)",
+    q3: "Mathematical notation no more IS mathematics than musical notation IS music.",
+    q3author: "Hal Abelson",
+    q3source: "Structure and Interpretation of Computer Programs (1985)",
+    q4: "Symbolism is useful because it makes things difficult. What we wish to know is, what can be deduced from what.",
+    q4author: "Bertrand Russell",
+    q4source: "Introduction to Mathematical Philosophy (1919)",
+    q5: "In mathematics the art of proposing a question must be held of higher value than solving it.",
+    q5author: "Georg Cantor",
+    q5source: "Doctoral thesis (1867)",
+    q6: "The only way to learn mathematics is to do mathematics.",
+    q6author: "Paul Halmos",
+    q6source: "A Hilbert Space Problem Book (1982)",
+    q7: "Mathematics is the language in which God has written the universe.",
+    q7author: "Galileo Galilei",
+    q7source: "Il Saggiatore (1623)",
+    q8: "Algebra is the offer made by the devil to the mathematician. The devil says: I will give you this powerful machine, and it will answer any question you like. All you need to do is give me your soul.",
+    q8author: "Michael Atiyah",
+    q8source: "Fields Medal Lecture (2004)",
+  },
 };
 
 export default en;

@@ -49,6 +49,10 @@ const translationModules: Record<Locale, () => Promise<{ default: NestedRecord }
   fr: () => import("@/i18n/fr"),
   de: () => import("@/i18n/de"),
   zh: () => import("@/i18n/zh"),
+  it: () => import("@/i18n/it"),
+  ko: () => import("@/i18n/ko"),
+  ja: () => import("@/i18n/ja"),
+  hi: () => import("@/i18n/hi"),
 };
 
 export function I18nProvider({ children }: { children: ReactNode }) {
