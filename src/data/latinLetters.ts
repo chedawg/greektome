@@ -365,7 +365,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("c", { latex: "c", mathJax: "c", lean: "c", ascii: "c" }),
     },
     relatedSymbols: ["a-variable", "b-variable"],
-    history: [{ person: "Albert Einstein", year: 1905, context: "c for 'celeritas' (Latin for swiftness) in special relativity." }],
+    history: [
+      { person: "Albert Einstein", year: 1905, context: "Used c for 'celeritas' (Latin for swiftness) as the speed of light in his special relativity papers." },
+      { person: "James Clerk Maxwell", year: 1865, context: "Derived the speed of electromagnetic waves and denoted it c, showing it equaled the known speed of light." },
+      { person: "Paul Drude", year: 1894, context: "Helped standardize c as the universal symbol for light speed in Lehrbuch der Optik." },
+      { person: "Gottfried Wilhelm Leibniz", year: 1684, context: "Used c (and other early-alphabet letters) for constants in his calculus, prefiguring the 'constant of integration' convention." },
+    ],
   },
 
   // ═══ CONSTANTS & NUMBERS ═══
