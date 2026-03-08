@@ -1052,8 +1052,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "CS", "Engineering"],
     typicalUses: ["Constraints and bounds", "n ≥ 0 — non-negative integers"],
     relatedSymbols: ["less-than-or-equal", "much-greater-than"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Pierre Bouguer", year: 1734, context: "Introduced ≥ alongside ≤ as refinements of the strict inequality signs." },
+    ],
+    equations: [
+      {
+        equation: "n! ≥ 2^(n−1) for n ≥ 1",
+        name: "Factorial Growth Bound",
+        description: "Factorial grows at least as fast as exponential — a fundamental inequality in combinatorics.",
+        symbols: [{ symbol: "≥", meaning: "Greater than or equal to" }, { symbol: "n!", meaning: "n factorial" }],
+      },
+    ],
     latexCode: "\\geq",
     htmlEntity: "&ge;",
   },
@@ -1071,8 +1080,18 @@ export const mathSymbols: MathSymbol[] = [
       "Asymptotic analysis and approximations",
     ],
     relatedSymbols: ["much-greater-than", "less-than-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Edmund Landau", year: 1909, context: "Used ≪ in analytic number theory (Vinogradov notation) to mean 'is bounded by a constant times'." },
+      { person: "Ivan Vinogradov", year: 1930, context: "Popularized ≪ as an alternative to Big-O notation in number-theoretic estimates." },
+    ],
+    equations: [
+      {
+        equation: "v ≪ c ⟹ γ ≈ 1",
+        name: "Classical Limit of Relativity",
+        description: "When velocity is much less than the speed of light, the Lorentz factor approaches 1.",
+        symbols: [{ symbol: "≪", meaning: "Much less than" }, { symbol: "c", meaning: "Speed of light" }, { symbol: "γ", meaning: "Lorentz factor" }],
+      },
+    ],
     latexCode: "\\ll",
   },
   {
@@ -1081,12 +1100,21 @@ export const mathSymbols: MathSymbol[] = [
     name: "Much Greater Than",
     unicodeName: "MUCH GREATER-THAN",
     category: "Relations & Ordering",
-    description: "Indicates one quantity is vastly larger than another.",
+    description: "Indicates one quantity is vastly larger than another. Essential for asymptotic arguments and physical approximations.",
     domainTags: ["Physics", "Math"],
     typicalUses: ["n ≫ 1 — large sample size", "R ≫ r — one radius dominates"],
     relatedSymbols: ["much-less-than", "greater-than-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Edmund Landau", year: 1909, context: "Used alongside ≪ in analytic number theory as a compact way to express asymptotic dominance." },
+    ],
+    equations: [
+      {
+        equation: "kT ≫ ℏω ⟹ classical regime",
+        name: "Classical Limit of Quantum Systems",
+        description: "When thermal energy far exceeds quantum energy spacing, quantum effects become negligible.",
+        symbols: [{ symbol: "≫", meaning: "Much greater than" }, { symbol: "kT", meaning: "Thermal energy" }, { symbol: "ℏω", meaning: "Quantum energy spacing" }],
+      },
+    ],
     latexCode: "\\gg",
   },
   {
