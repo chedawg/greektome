@@ -1260,34 +1260,56 @@ export const greekLetters: GreekLetter[] = [
     unicodeHex: "U+03BE",
     latexCode: "\\xi",
     htmlEntity: "&xi;",
-    description: "Xi is used as a dummy variable of integration, a random variable in probability, and the extent of reaction in chemistry. The uppercase Ξ is the grand partition function in statistical mechanics. Notoriously difficult to write by hand.",
+    description: "Xi is used as a dummy variable of integration, a random variable in probability, and the extent of reaction in chemistry. The uppercase Ξ is the grand partition function in statistical mechanics. Notoriously the hardest Greek letter to write by hand — many students dread it. In modern physics, ξ denotes coherence lengths and correlation lengths in condensed matter.",
     typicalUses: [
       "Dummy integration variable",
       "Random variable in probability",
       "Extent of reaction in chemistry (ξ)",
       "Grand partition function Ξ",
       "Correlation length in statistical physics",
-      "Coherence length in superconductivity",
+      "Coherence length in superconductivity (BCS ξ₀)",
       "Damping ratio (occasionally, when ζ is taken)",
-      "Bulk viscosity"
+      "Bulk viscosity",
+      "Similarity variable in boundary layers",
+      "Riemann xi function ξ(s)",
+      "Dimensionless coordinate in PDE transforms"
     ],
-    domainTags: ["math", "physics", "chemistry"],
-    formulaExamples: ["∫₀ˣ f(ξ)dξ", "Ξ = Σ e^(−β(Eᵢ−μNᵢ))", "dG = −SdT + VdP + Σμᵢdξ"],
-    audioText: "Xi. Used as a dummy variable of integration and for the extent of reaction in chemistry.",
+    domainTags: ["math", "physics", "chemistry", "engineering"],
+    formulaExamples: ["∫₀ˣ f(ξ)dξ", "Ξ = Σ e^(−β(Eᵢ−μNᵢ))", "dG = −SdT + VdP + Σμᵢdξ", "G(r) ~ e^(−r/ξ)", "ξ(s) = ½s(s−1)π^(−s/2)Γ(s/2)ζ(s)"],
+    audioText: "Xi. Used as a dummy variable of integration and for the extent of reaction in chemistry. The hardest Greek letter to write.",
     latinEquivalents: [
       { char: "x", name: "x (lowercase)", stemUses: ["Position / displacement", "Independent variable", "Unknown in algebra", "Mole fraction in chemistry"] },
-      { char: "X", name: "X (uppercase)", stemUses: ["Random variable in probability", "Reactance in electrical engineering", "Mole fraction (sometimes)"] }
+      { char: "X", name: "X (uppercase)", stemUses: ["Random variable in probability", "Reactance in electrical engineering", "Mole fraction (sometimes)", "Feature matrix in ML"] }
     ],
     equationBreakdowns: [
       {
         equation: "Ξ = Σ_{N=0}^{∞} Σᵢ e^{−β(Eᵢ − μN)}",
-        description: "The grand partition function — sums over all particle numbers and energy states in the grand canonical ensemble.",
+        description: "The grand partition function — sums over all particle numbers and energy states in the grand canonical ensemble, encoding thermodynamics of open systems.",
         symbols: [
           { symbol: "Ξ", meaning: "Grand partition function" },
           { symbol: "β", meaning: "Inverse temperature = 1/(k_BT)" },
           { symbol: "Eᵢ", meaning: "Energy of microstate i" },
           { symbol: "μ", meaning: "Chemical potential" },
           { symbol: "N", meaning: "Particle number" }
+        ]
+      },
+      {
+        equation: "nᵢ(ξ) = nᵢ₀ + νᵢξ",
+        description: "The extent of reaction — ξ measures how far a chemical reaction has progressed from reactants toward products.",
+        symbols: [
+          { symbol: "nᵢ(ξ)", meaning: "Moles of species i at extent ξ" },
+          { symbol: "nᵢ₀", meaning: "Initial moles of species i" },
+          { symbol: "νᵢ", meaning: "Stoichiometric coefficient (+products, −reactants)" },
+          { symbol: "ξ", meaning: "Extent of reaction (mol) — 0 at start, advances as reaction proceeds" }
+        ]
+      },
+      {
+        equation: "G(r) ~ e^{−r/ξ} as T → Tᶜ, ξ → ∞",
+        description: "Near a phase transition, the correlation length ξ diverges — fluctuations extend over larger and larger scales.",
+        symbols: [
+          { symbol: "G(r)", meaning: "Correlation function at distance r" },
+          { symbol: "ξ", meaning: "Correlation length — characteristic scale of order" },
+          { symbol: "Tᶜ", meaning: "Critical temperature (phase transition point)" }
         ]
       }
     ],
@@ -1297,32 +1319,41 @@ export const greekLetters: GreekLetter[] = [
       { field: "Chemistry", meaning: "Extent of reaction", formula: "nᵢ = nᵢ₀ + νᵢξ" },
       { field: "Statistical Mechanics", meaning: "Grand partition function", formula: "Ξ = Σ e^{−β(E−μN)}" },
       { field: "Condensed Matter", meaning: "Correlation length", formula: "G(r) ~ e^{−r/ξ}" },
-      { field: "Superconductivity", meaning: "Coherence length", formula: "ξ = ℏv_F/(πΔ)" }
+      { field: "Superconductivity", meaning: "Coherence length", formula: "ξ₀ = ℏv_F/(πΔ)" },
+      { field: "Number Theory", meaning: "Riemann xi function", formula: "ξ(s) = ½s(s−1)π^{−s/2}Γ(s/2)ζ(s)" },
+      { field: "Fluid Dynamics", meaning: "Similarity variable", formula: "ξ = y/√(νt) (Blasius)" },
+      { field: "PDEs", meaning: "Characteristic coordinate", formula: "ξ = x − ct, η = x + ct" }
     ],
     confusionChart: [
       { char: "ξ", name: "Xi", difference: "Three-stroke squiggle — the hardest Greek letter to draw" },
       { char: "ζ", name: "Zeta", difference: "ζ is smoother with fewer strokes; ξ has three horizontal bends" },
       { char: "ε", name: "Epsilon", difference: "ε is open on the right; ξ has a descending tail" },
-      { char: "3", name: "Numeral 3", difference: "A backwards 3 with extra strokes can look like ξ" }
+      { char: "3", name: "Numeral 3", difference: "A backwards 3 with extra strokes can look like ξ" },
+      { char: "ς", name: "Final sigma", difference: "ς has a simpler S-curve; ξ has more structure" }
     ],
     timeline: [
       { year: "~800 BCE", event: "From Phoenician 'samekh' (support/pillar)", person: "Phoenicians" },
-      { year: "1900s", event: "ξ adopted for dummy integration variables in analysis" },
-      { year: "1902", event: "Ξ (grand canonical ensemble) formalized", person: "J. Willard Gibbs" },
+      { year: "1850s", event: "ξ adopted for dummy integration variables in Cauchy's analysis", person: "Augustin-Louis Cauchy" },
+      { year: "1902", event: "Ξ (grand canonical ensemble) formalized in statistical mechanics", person: "J. Willard Gibbs" },
+      { year: "1957", event: "ξ used for coherence length in BCS superconductivity theory", person: "Bardeen, Cooper, Schrieffer" },
       { year: "2021", event: "WHO skips 'Xi' in COVID variant naming to avoid confusion with surname", person: "WHO" }
     ],
     contextBridges: [
-      { fromField: "Mathematics", toField: "Chemistry", insight: "ξ as a dummy variable (a placeholder) in integration parallels ξ as 'extent of reaction' — both measure how far along a process has progressed." }
+      { fromField: "Mathematics", toField: "Chemistry", insight: "ξ as a dummy variable (a placeholder) in integration parallels ξ as 'extent of reaction' — both measure how far along a process has progressed from its starting point." },
+      { fromField: "Chemistry", toField: "Physics", insight: "ξ as extent of reaction measures how far a chemical process has advanced. In condensed matter, ξ as correlation length measures how far order extends through a material — both are 'how far does this effect reach?'" },
+      { fromField: "Statistical Mechanics", toField: "Quantum Physics", insight: "The grand partition function Ξ encodes thermodynamics of open systems — it bridges statistical mechanics and quantum field theory where particle number fluctuates." }
     ],
     relatedSymbols: [
-      { char: "ζ", slug: "zeta", relationship: "Visually similar; both used in analysis contexts" },
-      { char: "ε", slug: "epsilon", relationship: "Both used as 'generic variables' in analysis" },
-      { char: "μ", slug: "mu", relationship: "Chemical potential μ appears alongside ξ in thermodynamics" }
+      { char: "ζ", slug: "zeta", relationship: "Visually similar; ξ(s) is related to ζ(s) via the Riemann xi function" },
+      { char: "ε", slug: "epsilon", relationship: "Both used as 'generic variables' in mathematical analysis" },
+      { char: "μ", slug: "mu", relationship: "Chemical potential μ appears alongside ξ in thermodynamic relations" },
+      { char: "ν", slug: "nu", relationship: "Stoichiometric coefficients ν paired with extent ξ in chemistry" }
     ],
-    etymology: "From Phoenician 'samekh' (𐤎), meaning 'support' or 'prop' — possibly depicting a pillar or fish skeleton.",
-    culturalNote: "The WHO famously skipped 'Xi' when naming COVID-19 variants (after Nu) to 'avoid stigma against any cultural, social, national, regional, professional, or ethnic group' — Xi Jinping being the obvious concern. This made Xi the most politically controversial Greek letter.",
-    confusionWarning: "ξ is one of the hardest Greek letters to draw. Practice: start at top, squiggle down in three strokes.",
-    funFact: "The WHO skipped two Greek letters in COVID variant naming: 'Nu' (too similar to 'new') and 'Xi' (a common surname). This diplomatic decision introduced millions to Greek alphabet politics."
+    etymology: "From Phoenician 'samekh' (𐤎), meaning 'support' or 'prop' — possibly depicting a pillar or fish skeleton. The complex shape of ξ may have evolved from the need to distinguish it from similar-looking letters.",
+    culturalNote: "The WHO famously skipped 'Xi' when naming COVID-19 variants (after Nu) to 'avoid stigma against any cultural, social, national, regional, professional, or ethnic group' — the concern about Xi Jinping's surname being obvious. This made Xi arguably the most politically controversial Greek letter in history.",
+    confusionWarning: "ξ is one of the hardest Greek letters to draw. Tip: start at the top with a small horizontal curve, zigzag down through a middle bump, then sweep the tail below the baseline.",
+    historicalNote: "The grand canonical ensemble, using Ξ, was developed by Gibbs in his 1902 masterwork 'Elementary Principles in Statistical Mechanics.'",
+    funFact: "The WHO skipped two Greek letters in COVID variant naming: 'Nu' (too similar to 'new') and 'Xi' (a common surname). This diplomatic decision introduced millions of people to Greek alphabet politics and made ξ the most googled Greek letter of 2021."
   },
   {
     slug: "omicron",
