@@ -345,12 +345,12 @@ const Index = () => {
             </div>
 
             {/* Mini equation preview */}
-            {symbolOfDay.stemEquations && symbolOfDay.stemEquations.length > 0 && (
+            {symbolOfDay.equations && symbolOfDay.equations.length > 0 && (
               <div className="shrink-0 hidden lg:block">
                 <div className="rounded-xl border border-border bg-card/60 p-4 max-w-[220px]">
                   <div className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">{t("sections.exampleUse")}</div>
                   <div className="font-glyph text-sm text-foreground/90 leading-relaxed">
-                    {symbolOfDay.stemEquations[0]}
+                    {symbolOfDay.equations[0]}
                   </div>
                 </div>
               </div>
