@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { I18nProvider } from "@/i18n/I18nContext";
+import { ClipboardTrayProvider } from "@/components/ClipboardTray";
 import Index from "./pages/Index";
 import AlphabetPage from "./pages/AlphabetPage";
 import LetterPage from "./pages/LetterPage";
@@ -22,23 +23,25 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <I18nProvider>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/alphabet" element={<AlphabetPage />} />
-            <Route path="/letter/:slug" element={<LetterPage />} />
-            <Route path="/symbols" element={<SymbolsPage />} />
-            <Route path="/symbol/:slug" element={<SymbolPage />} />
-            <Route path="/latin" element={<LatinPage />} />
-            <Route path="/latin/:slug" element={<LatinDetailPage />} />
-            <Route path="/quiz" element={<QuizPage />} />
-            <Route path="/timeline" element={<TimelinePage />} />
-            <Route path="/keyboard" element={<KeyboardPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
+        <ClipboardTrayProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/alphabet" element={<AlphabetPage />} />
+              <Route path="/letter/:slug" element={<LetterPage />} />
+              <Route path="/symbols" element={<SymbolsPage />} />
+              <Route path="/symbol/:slug" element={<SymbolPage />} />
+              <Route path="/latin" element={<LatinPage />} />
+              <Route path="/latin/:slug" element={<LatinDetailPage />} />
+              <Route path="/quiz" element={<QuizPage />} />
+              <Route path="/timeline" element={<TimelinePage />} />
+              <Route path="/keyboard" element={<KeyboardPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </ClipboardTrayProvider>
       </TooltipProvider>
     </I18nProvider>
   </QueryClientProvider>

@@ -3,10 +3,17 @@ import { motion } from "framer-motion";
 import { getSymbolBySlug, allMathSymbols, getCategoryColor } from "@/data/mathSymbols";
 import { CodeReferencePanel } from "@/components/CodeReferencePanel";
 import { CopyButton, CopyPalette } from "@/components/CopyButton";
+import { RelatedSymbolsGraph } from "@/components/RelatedSymbolsGraph";
+import { FavoriteButton } from "@/components/FavoriteButton";
+import { useFavorites } from "@/hooks/useFavorites";
+import { useClipboardTray } from "@/components/ClipboardTray";
 
 export default function SymbolPage() {
   const { slug } = useParams<{ slug: string }>();
   const symbol = getSymbolBySlug(slug ?? "");
+
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const { addItem } = useClipboardTray();
 
   if (!symbol) {
     return (
@@ -60,6 +67,16 @@ export default function SymbolPage() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="rounded-xl border border-border bg-card p-8 card-glow mb-8">
           <div className="text-center mb-6">
             <div className="font-glyph text-8xl text-glyph mb-4">{symbol.char}</div>
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <FavoriteButton isFavorite={isFavorite(symbol.slug)} onToggle={() => toggleFavorite(symbol.slug)} size="md" />
+              <button
+                onClick={() => addItem(symbol.char)}
+                className="inline-flex items-center justify-center w-9 h-9 rounded-md border border-border bg-card text-sm text-muted-foreground hover:border-primary/40 hover:text-primary transition-all"
+                title="Add to clipboard tray"
+              >
+                +
+              </button>
+            </div>
             <h1 className="text-2xl font-bold text-foreground">{symbol.name}</h1>
             <p className="text-xs text-muted-foreground mt-1 uppercase tracking-widest">{symbol.unicodeName}</p>
           </div>
@@ -181,9 +198,14 @@ export default function SymbolPage() {
           </motion.section>
         )}
 
-        {/* Related Symbols */}
+        {/* Related Symbols Graph */}
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.4 }}>
+          <RelatedSymbolsGraph symbol={symbol} />
+        </motion.div>
+
+        {/* Related Symbols List */}
         {relatedSymbols.length > 0 && (
-          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.4 }} className={section}>
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.4 }} className={section}>
             <h2 className="text-lg font-semibold text-foreground mb-4">Related Symbols</h2>
             <div className="flex flex-wrap gap-3">
               {relatedSymbols.map((rs) => rs && (

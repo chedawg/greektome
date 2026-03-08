@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { allMathSymbols, symbolCategories, type SymbolCategory, getCategoryColor } from "@/data/mathSymbols";
 import { SymbolCard } from "@/components/SymbolCard";
 import { useI18n } from "@/i18n/I18nContext";
+import { useFavorites } from "@/hooks/useFavorites";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.02 } } };
 const item = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.3 } } };
@@ -13,6 +14,8 @@ export default function SymbolsPage() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<SymbolCategory | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "compact">("grid");
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const { favorites, isFavorite, toggleFavorite } = useFavorites();
 
   const filtered = useMemo(() => {
     return allMathSymbols.filter((s) => {
@@ -20,9 +23,10 @@ export default function SymbolsPage() {
       const matchSearch = !q || s.name.toLowerCase().includes(q) || s.char.includes(search) ||
         s.description.toLowerCase().includes(q) || s.domainTags.some((t) => t.toLowerCase().includes(q));
       const matchCat = !activeCategory || s.category === activeCategory;
-      return matchSearch && matchCat;
+      const matchFav = !showFavoritesOnly || favorites.includes(s.slug);
+      return matchSearch && matchCat && matchFav;
     });
-  }, [search, activeCategory]);
+  }, [search, activeCategory, showFavoritesOnly, favorites]);
 
   const totalEquations = allMathSymbols.reduce((n, s) => n + s.equations.length, 0);
   const totalHistory = allMathSymbols.reduce((n, s) => n + s.history.length, 0);
@@ -88,6 +92,12 @@ export default function SymbolsPage() {
             />
             <div className="flex gap-2">
               <button
+                onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${showFavoritesOnly ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}
+              >
+                ★ {favorites.length}
+              </button>
+              <button
                 onClick={() => setViewMode("grid")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${viewMode === "grid" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}
               >
@@ -138,7 +148,7 @@ export default function SymbolsPage() {
           >
             {filtered.map((sym, i) => (
               <motion.div key={sym.slug} variants={item}>
-                <SymbolCard symbol={sym} index={i} />
+                <SymbolCard symbol={sym} index={i} isFavorite={isFavorite(sym.slug)} onToggleFavorite={() => toggleFavorite(sym.slug)} />
               </motion.div>
             ))}
           </motion.div>
