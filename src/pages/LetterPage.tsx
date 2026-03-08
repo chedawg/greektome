@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { greekLetters } from "@/data/greekLetters";
 import { DomainTag, FormulaBlock, AudioButton } from "@/components/LetterDetail";
+import { CopyPalette } from "@/components/CopyButton";
 
 export default function LetterPage() {
   const { slug } = useParams<{ slug: string }>();
