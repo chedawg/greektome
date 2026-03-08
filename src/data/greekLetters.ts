@@ -1366,46 +1366,83 @@ export const greekLetters: GreekLetter[] = [
     unicodeHex: "U+03BF",
     latexCode: "o (no special command)",
     htmlEntity: "&omicron;",
-    description: "The least used Greek letter in STEM because it is indistinguishable from Latin O and the numeral 0. Big-O notation O(n) uses the Latin letter O, not omicron. It gained global fame as a COVID-19 variant name.",
+    description: "The least used Greek letter in STEM because it is indistinguishable from Latin O and the numeral 0. Big-O notation O(n) uses the Latin letter O, not omicron. Despite its rarity in formulas, omicron plays a crucial role in the history of zero, asymptotic analysis, and gained unprecedented global fame as a COVID-19 variant name in 2021.",
     typicalUses: [
       "Rarely used — identical to Latin O and numeral 0",
-      "Big-O notation uses Latin O, not omicron",
-      "COVID-19 variant naming (WHO)",
-      "Order of magnitude (sometimes)"
+      "Big-O notation uses Latin O, not omicron (O(n²))",
+      "Little-o notation for asymptotic dominance (o(1))",
+      "Order of magnitude (sometimes in older texts)",
+      "COVID-19 variant naming (WHO, 2021)",
+      "Historical: Greek numeral for 70 (with overline)",
+      "Omicron Persei (star naming system — Bayer designation)",
+      "Occasionally in formal logic as a variable"
     ],
-    domainTags: ["math"],
-    formulaExamples: ["O(n log n) — uses Latin O, not ο", "o(1) — little-o notation"],
-    audioText: "Omicron. Rarely used in STEM because it looks identical to the Latin letter O.",
+    domainTags: ["math", "CS"],
+    formulaExamples: ["O(n log n) — uses Latin O, not ο", "o(1) — little-o notation", "f(x) = O(g(x)) as x → ∞", "f(x) = o(g(x)) ⟺ lim f/g = 0", "Ο Persei (Bayer star designation)"],
+    audioText: "Omicron. Means 'small o' in Greek. Rarely used in STEM because it looks identical to Latin O and zero.",
     latinEquivalents: [
-      { char: "o", name: "o (lowercase)", stemUses: ["Little-o notation in analysis", "Orbitals in chemistry (rarely)"] },
-      { char: "O", name: "O (uppercase)", stemUses: ["Big-O notation O(n²) for algorithmic complexity", "Oxygen (element)", "Origin of coordinate system"] }
+      { char: "o", name: "o (lowercase)", stemUses: ["Little-o notation in analysis (f = o(g))", "Orbitals in chemistry (rarely)", "Order of an element in group theory"] },
+      { char: "O", name: "O (uppercase)", stemUses: ["Big-O notation O(n²) for algorithmic complexity", "Oxygen (element)", "Origin of coordinate system", "Orthogonal group O(n)"] }
     ],
-    equationBreakdowns: [],
+    equationBreakdowns: [
+      {
+        equation: "f(x) = O(g(x)) as x → ∞",
+        description: "Big-O notation — f grows no faster than g asymptotically. Technically uses Latin O, but conceptually connected to omicron's legacy.",
+        symbols: [
+          { symbol: "f(x)", meaning: "The function whose growth we're bounding" },
+          { symbol: "O(g(x))", meaning: "Upper bound class: |f(x)| ≤ C|g(x)| for large x" },
+          { symbol: "C", meaning: "Some positive constant (doesn't matter which)" },
+          { symbol: "x → ∞", meaning: "As the input grows without bound" }
+        ]
+      },
+      {
+        equation: "f(x) = o(g(x)) ⟺ lim_{x→∞} f(x)/g(x) = 0",
+        description: "Little-o notation — f grows strictly slower than g. Stronger than Big-O.",
+        symbols: [
+          { symbol: "f(x)", meaning: "The dominated function" },
+          { symbol: "o(g(x))", meaning: "Strict upper bound: f is negligible compared to g" },
+          { symbol: "lim → 0", meaning: "The ratio vanishes — f is infinitely smaller than g" }
+        ]
+      }
+    ],
     stemUsageTable: [
-      { field: "Computer Science", meaning: "Big-O complexity (Latin O)", formula: "O(n log n)" },
-      { field: "Analysis", meaning: "Little-o (Latin o)", formula: "f(x) = o(g(x))" },
-      { field: "General", meaning: "Almost never used as Greek omicron", formula: "—" }
+      { field: "Computer Science", meaning: "Big-O complexity (Latin O)", formula: "O(n log n), O(n²), O(2ⁿ)" },
+      { field: "Analysis", meaning: "Little-o asymptotic", formula: "f(x) = o(g(x)) ⟹ f/g → 0" },
+      { field: "Analysis", meaning: "Big-O asymptotic bound", formula: "f(x) = O(g(x)): |f| ≤ C|g|" },
+      { field: "Astronomy", meaning: "Bayer star designation", formula: "ο Persei, ο Ceti (Mira)" },
+      { field: "Greek Numerals", meaning: "Numeral 70", formula: "ο' = 70 (with keraia mark)" },
+      { field: "Complexity Theory", meaning: "Theta notation (tight bound)", formula: "Θ(n) ⊂ O(n) (Theta uses Θ, not O)" }
     ],
     confusionChart: [
-      { char: "O", name: "Latin O", difference: "Literally identical — this is why omicron is avoided" },
-      { char: "0", name: "Zero", difference: "0 may have a diagonal slash (Ø) to distinguish from O/ο" },
-      { char: "ω", name: "Omega", difference: "Omicron is the 'small o'; omega is the 'big o' — different sounds in ancient Greek" }
+      { char: "O", name: "Latin O", difference: "Literally identical — this is why omicron is avoided in STEM" },
+      { char: "0", name: "Zero", difference: "0 may have a diagonal slash (Ø) or dot to distinguish from O/ο" },
+      { char: "ω", name: "Omega", difference: "Omicron is the 'small o' (o mikron); omega is the 'big o' (o mega) — different sounds in ancient Greek" },
+      { char: "Θ", name: "Theta", difference: "Θ has a horizontal crossbar; O/ο does not" },
+      { char: "Φ", name: "Phi", difference: "Φ has a vertical line through it; ο is an empty circle" }
     ],
     timeline: [
-      { year: "~800 BCE", event: "Adopted from Phoenician 'ayin' (eye)", person: "Greeks" },
+      { year: "~800 BCE", event: "Adopted from Phoenician 'ayin' (eye) — a circular pictogram", person: "Greeks" },
+      { year: "~400 BCE", event: "Greek numerical system assigns ο = 70", person: "Attic/Ionic Greeks" },
+      { year: "1894", event: "Big-O notation introduced using Latin O (not omicron)", person: "Paul Bachmann" },
+      { year: "1909", event: "Little-o notation introduced alongside Big-O", person: "Edmund Landau" },
+      { year: "1603", event: "Bayer uses ο for star designations (Uranometria)", person: "Johann Bayer" },
       { year: "2021", event: "Omicron becomes globally famous as COVID-19 variant B.1.1.529", person: "WHO" }
     ],
     contextBridges: [
-      { fromField: "Linguistics", toField: "Mathematics", insight: "Omicron means 'little o' and omega means 'big o' — this size distinction is echoed in Big-O vs little-o notation in algorithmic analysis, though both use Latin O." }
+      { fromField: "Linguistics", toField: "Mathematics", insight: "Omicron means 'little o' and omega means 'big o' — this size distinction is echoed in Big-O vs little-o notation in algorithmic analysis, though both use Latin O. The Greek naming convention anticipates the mathematical concept by 2400 years." },
+      { fromField: "Astronomy", toField: "Mathematics", insight: "Bayer designations use omicron for the 15th-brightest star in a constellation. Mira (ο Ceti) was the first recognized variable star — its discovery in 1596 launched stellar variability studies." },
+      { fromField: "Computer Science", toField: "Mathematics", insight: "Big-O notation O(n²) bounds algorithm runtime, while big-Θ notation Θ(n) gives tight bounds. The notation system evolved from pure mathematical analysis to become the universal language of computational efficiency." }
     ],
     relatedSymbols: [
-      { char: "ω", slug: "omega", relationship: "Omicron = 'small o' vs omega = 'big o' in ancient Greek" },
-      { char: "O", slug: "omicron", relationship: "Latin O took over all STEM roles that omicron would fill" }
+      { char: "ω", slug: "omega", relationship: "Omicron = 'small o' vs omega = 'big o' in ancient Greek — the long/short vowel distinction" },
+      { char: "Θ", slug: "theta", relationship: "Θ(n) tight-bound notation vs O(n) upper-bound notation in CS" },
+      { char: "π", slug: "pi", relationship: "Adjacent in the Greek alphabet — π inherited all the mathematical glory omicron missed" }
     ],
-    etymology: "From Phoenician 'ayin' (𐤏), meaning 'eye.' The name omicron literally means 'small o' (ο μικρόν) — distinguishing it from omega (ω μέγα, 'big o').",
-    culturalNote: "Before November 2021, omicron was the most obscure Greek letter — unknown outside linguistics and classics departments. The COVID-19 Omicron variant made it a household word overnight, arguably making it the most famous Greek letter among the general public.",
-    historicalNote: "Omicron means 'small o' (o-mikron) as opposed to omega which means 'big o' (o-mega).",
-    funFact: "Omicron went from the least recognized Greek letter to one of the most searched words on the internet in 48 hours when the WHO designated the Omicron variant in November 2021. Google Trends showed a 10,000% spike."
+    etymology: "From Phoenician 'ayin' (𐤏), meaning 'eye.' The name omicron literally means 'small o' (ο μικρόν) — distinguishing it from omega (ω μέγα, 'big o'). The circular shape preserves the eye pictogram across 3000 years.",
+    culturalNote: "Before November 2021, omicron was the most obscure Greek letter — unknown outside linguistics and classics departments. The COVID-19 Omicron variant (B.1.1.529) made it a household word overnight, demonstrating how a pandemic could turn a forgotten letter into global vocabulary. Ironically, the most unused letter in STEM became the most spoken.",
+    confusionWarning: "Omicron is virtually never used in STEM notation because it's indistinguishable from Latin O and numeral 0.",
+    historicalNote: "Omicron means 'small o' (o-mikron) as opposed to omega which means 'big o' (o-mega). Big-O notation uses Latin O, established by Bachmann in 1894.",
+    funFact: "Omicron went from the least recognized Greek letter to one of the most searched words on the internet in 48 hours when the WHO designated the Omicron variant in November 2021. Google Trends showed a 10,000%+ spike. It's also the only Greek letter with no dedicated LaTeX command — you just type 'o'."
   },
   {
     slug: "pi",
