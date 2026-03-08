@@ -2502,8 +2502,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Differential Geometry", "Abstract Algebra"],
     typicalUses: ["Hodge dual: ⋆ω", "Star product in deformation quantization"],
     relatedSymbols: ["asterisk-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "W.V.D. Hodge", year: 1941, context: "Introduced the Hodge star operator in The Theory and Applications of Harmonic Integrals." },
+    ],
+    equations: [
+      {
+        equation: "⋆(dx ∧ dy) = dz (in ℝ³)",
+        name: "Hodge Star in 3D",
+        description: "The Hodge dual maps a 2-form to a 1-form in three dimensions, connecting differential forms to vector calculus.",
+        symbols: [
+          { symbol: "⋆", meaning: "Hodge star operator" },
+          { symbol: "∧", meaning: "Wedge product" },
+          { symbol: "dx, dy, dz", meaning: "Basis 1-forms" },
+        ],
+      },
+    ],
     latexCode: "\\star",
   },
   {
