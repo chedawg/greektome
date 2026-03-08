@@ -793,7 +793,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("w", { latex: "w", mathJax: "w", lean: "w", ascii: "w" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Gaspard-Gustave de Coriolis", year: 1829, context: "Formalized the concept of mechanical work (W = F · d) in Du calcul de l'effet des machines." },
+      { person: "James Prescott Joule", year: 1845, context: "Experimentally established the mechanical equivalent of heat, making W central to thermodynamics." },
+      { person: "Johann Heinrich Lambert", year: 1758, context: "Introduced what became the Lambert W function, later named W in his honor." },
+    ],
   },
   {
     slug: "q-variable",
