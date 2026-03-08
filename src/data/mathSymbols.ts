@@ -462,7 +462,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Gerolamo Cardano", year: 1545, context: "Published the general solution to cubic equations in Ars Magna, requiring cube roots." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "x = ∛(−q/2 + √D) + ∛(−q/2 − √D)",
+        name: "Cardano's Formula (Depressed Cubic)",
+        description: "The general solution of a depressed cubic equation t³ + pt + q = 0, where D = (q/2)² + (p/3)³ is the discriminant.",
+        symbols: [
+          { symbol: "∛", meaning: "Cube root" },
+          { symbol: "D", meaning: "Discriminant of the cubic" },
+          { symbol: "p, q", meaning: "Coefficients of the depressed cubic" },
+        ],
+      },
+    ],
     latexCode: "\\sqrt[3]{}",
   },
   {
