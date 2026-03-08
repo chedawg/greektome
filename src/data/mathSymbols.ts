@@ -2199,7 +2199,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Johann Rahn", year: 1659, context: "Introduced ÷ for division in Teutsche Algebra." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "a ÷ b = a × (1/b)",
+        name: "Division as Multiplication by Reciprocal",
+        description: "Division by b is equivalent to multiplication by the reciprocal of b — a key insight connecting division to multiplication.",
+        symbols: [
+          { symbol: "÷", meaning: "Division" },
+          { symbol: "1/b", meaning: "Reciprocal of b" },
+        ],
+      },
+    ],
     htmlEntity: "&divide;",
   },
 
