@@ -169,6 +169,8 @@ const Index = () => {
   const symbolOfDay = useMemo(() => getSymbolOfTheDay(), []);
   const categoryStats = useMemo(() => getCategoryStats(), []);
   const maxCategoryCount = categoryStats[0]?.count || 1;
+  const { favorites } = useFavorites();
+  const favoriteSymbols = useMemo(() => mathSymbols.filter(s => favorites.includes(s.slug)).slice(0, 8), [favorites]);
 
   const featuredGreek = greekLetters.filter((l) =>
     ["theta", "lambda", "sigma", "delta", "pi", "omega"].includes(l.slug)
