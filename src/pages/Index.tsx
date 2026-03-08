@@ -9,7 +9,9 @@ import BrandTicker from "@/components/BrandTicker";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useFavorites } from "@/hooks/useFavorites";
+import EquationTickerCarousel, { type IconicEquation } from "@/components/EquationTickerCarousel";
 import { useI18n } from "@/i18n/I18nContext";
+import "katex/dist/katex.min.css";
 
 // ═══════ DATA ═══════
 
@@ -30,13 +32,172 @@ const funFacts = [
   { icon: "⊕", fact: "Direct sum ⊕ is used across algebra, quantum computing, and digital logic (XOR)." },
 ];
 
-const iconicEquations = [
-  { eq: "E = mc²", name: "Mass-Energy Equivalence", author: "Einstein, 1905", symbols: ["E", "m", "c"] },
-  { eq: "∇ · E = ρ/ε₀", name: "Gauss's Law", author: "Maxwell, 1865", symbols: ["∇", "E", "ρ", "ε"] },
-  { eq: "eiπ + 1 = 0", name: "Euler's Identity", author: "Euler, 1748", symbols: ["e", "i", "π"] },
-  { eq: "∂u/∂t = α∇²u", name: "Heat Equation", author: "Fourier, 1822", symbols: ["∂", "∇", "α"] },
-  { eq: "F = −∇V", name: "Force from Potential", author: "Lagrange, 1788", symbols: ["∇", "F", "V"] },
-  { eq: "∮ B · dl = μ₀I", name: "Ampère's Law", author: "Ampère, 1826", symbols: ["∮", "μ", "I"] },
+const iconicEquations: IconicEquation[] = [
+  {
+    latex: "E = mc^{2}",
+    name: "Mass-Energy Equivalence",
+    author: "Albert Einstein",
+    year: "1905",
+    field: "Special Relativity",
+    symbols: [
+      { char: "E", meaning: "Energy" },
+      { char: "m", meaning: "Mass" },
+      { char: "c", meaning: "Speed of light" },
+    ],
+    significance: "Revealed that mass and energy are interchangeable — the theoretical foundation for nuclear energy and particle physics.",
+  },
+  {
+    latex: "e^{i\\pi} + 1 = 0",
+    name: "Euler's Identity",
+    author: "Leonhard Euler",
+    year: "1748",
+    field: "Complex Analysis",
+    symbols: [
+      { char: "e", meaning: "Euler's number ≈ 2.718" },
+      { char: "i", meaning: "Imaginary unit √(−1)" },
+      { char: "π", meaning: "Pi ≈ 3.14159" },
+    ],
+    significance: "Called 'the most beautiful equation' — unites five fundamental constants (e, i, π, 1, 0) in a single elegant identity.",
+  },
+  {
+    latex: "\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}",
+    name: "Gauss's Law",
+    author: "James Clerk Maxwell",
+    year: "1865",
+    field: "Electromagnetism",
+    symbols: [
+      { char: "∇", meaning: "Divergence operator" },
+      { char: "E", meaning: "Electric field" },
+      { char: "ρ", meaning: "Charge density" },
+      { char: "ε₀", meaning: "Permittivity of free space" },
+    ],
+    significance: "First of Maxwell's equations — describes how electric charges create electric fields radiating outward.",
+  },
+  {
+    latex: "\\frac{\\partial u}{\\partial t} = \\alpha \\nabla^{2} u",
+    name: "Heat Equation",
+    author: "Joseph Fourier",
+    year: "1822",
+    field: "Partial Differential Equations",
+    symbols: [
+      { char: "∂", meaning: "Partial derivative" },
+      { char: "u", meaning: "Temperature distribution" },
+      { char: "α", meaning: "Thermal diffusivity" },
+      { char: "∇²", meaning: "Laplacian operator" },
+    ],
+    significance: "Describes how heat diffuses through a material — birthed Fourier analysis, now essential in signal processing and quantum mechanics.",
+  },
+  {
+    latex: "F = G \\frac{m_1 m_2}{r^{2}}",
+    name: "Newton's Law of Gravitation",
+    author: "Isaac Newton",
+    year: "1687",
+    field: "Classical Mechanics",
+    symbols: [
+      { char: "F", meaning: "Gravitational force" },
+      { char: "G", meaning: "Gravitational constant" },
+      { char: "m", meaning: "Mass of each body" },
+      { char: "r", meaning: "Distance between centers" },
+    ],
+    significance: "Unified celestial and terrestrial mechanics — showed the same force that drops an apple keeps the Moon in orbit.",
+  },
+  {
+    latex: "i\\hbar \\frac{\\partial}{\\partial t} |\\psi\\rangle = \\hat{H} |\\psi\\rangle",
+    name: "Schrödinger Equation",
+    author: "Erwin Schrödinger",
+    year: "1926",
+    field: "Quantum Mechanics",
+    symbols: [
+      { char: "ℏ", meaning: "Reduced Planck constant" },
+      { char: "ψ", meaning: "Wave function (quantum state)" },
+      { char: "Ĥ", meaning: "Hamiltonian operator" },
+      { char: "i", meaning: "Imaginary unit" },
+    ],
+    significance: "The master equation of quantum mechanics — governs how quantum states evolve in time.",
+  },
+  {
+    latex: "S = k_B \\ln \\Omega",
+    name: "Boltzmann Entropy",
+    author: "Ludwig Boltzmann",
+    year: "1877",
+    field: "Statistical Mechanics",
+    symbols: [
+      { char: "S", meaning: "Entropy" },
+      { char: "k_B", meaning: "Boltzmann constant" },
+      { char: "Ω", meaning: "Number of microstates" },
+    ],
+    significance: "Bridges thermodynamics and statistical mechanics — engraved on Boltzmann's tombstone in Vienna.",
+  },
+  {
+    latex: "\\oint \\mathbf{B} \\cdot d\\boldsymbol{\\ell} = \\mu_0 I",
+    name: "Ampère's Circuital Law",
+    author: "André-Marie Ampère",
+    year: "1826",
+    field: "Electromagnetism",
+    symbols: [
+      { char: "∮", meaning: "Closed line integral" },
+      { char: "B", meaning: "Magnetic field" },
+      { char: "μ₀", meaning: "Permeability of free space" },
+      { char: "I", meaning: "Electric current" },
+    ],
+    significance: "Shows that electric currents generate magnetic fields — foundational to electric motors and transformers.",
+  },
+  {
+    latex: "\\hat{f}(\\xi) = \\int_{-\\infty}^{\\infty} f(x)\\, e^{-2\\pi i x \\xi}\\, dx",
+    name: "Fourier Transform",
+    author: "Joseph Fourier",
+    year: "1822",
+    field: "Harmonic Analysis",
+    symbols: [
+      { char: "f̂", meaning: "Frequency-domain representation" },
+      { char: "ξ", meaning: "Frequency variable" },
+      { char: "e", meaning: "Euler's number" },
+      { char: "∫", meaning: "Integral over all space" },
+    ],
+    significance: "Decomposes any signal into pure frequencies — the backbone of MP3s, MRIs, WiFi, and modern signal processing.",
+  },
+  {
+    latex: "R_{\\mu\\nu} - \\tfrac{1}{2} R\\, g_{\\mu\\nu} + \\Lambda g_{\\mu\\nu} = \\frac{8\\pi G}{c^4} T_{\\mu\\nu}",
+    name: "Einstein Field Equations",
+    author: "Albert Einstein",
+    year: "1915",
+    field: "General Relativity",
+    symbols: [
+      { char: "R_μν", meaning: "Ricci curvature tensor" },
+      { char: "g_μν", meaning: "Metric tensor" },
+      { char: "Λ", meaning: "Cosmological constant" },
+      { char: "T_μν", meaning: "Stress-energy tensor" },
+    ],
+    significance: "Geometry IS gravity — matter tells spacetime how to curve, spacetime tells matter how to move.",
+  },
+  {
+    latex: "\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}",
+    name: "Faraday's Law of Induction",
+    author: "Michael Faraday",
+    year: "1831",
+    field: "Electromagnetism",
+    symbols: [
+      { char: "∇×", meaning: "Curl operator" },
+      { char: "E", meaning: "Electric field" },
+      { char: "B", meaning: "Magnetic field" },
+      { char: "∂/∂t", meaning: "Time derivative" },
+    ],
+    significance: "A changing magnetic field creates an electric field — the principle behind generators, transformers, and wireless charging.",
+  },
+  {
+    latex: "\\frac{d}{dt}\\frac{\\partial L}{\\partial \\dot{q}} - \\frac{\\partial L}{\\partial q} = 0",
+    name: "Euler-Lagrange Equation",
+    author: "Leonhard Euler & Joseph-Louis Lagrange",
+    year: "1755",
+    field: "Analytical Mechanics",
+    symbols: [
+      { char: "L", meaning: "Lagrangian (T − V)" },
+      { char: "q", meaning: "Generalized coordinate" },
+      { char: "q̇", meaning: "Time derivative of q" },
+      { char: "∂", meaning: "Partial derivative" },
+    ],
+    significance: "Reformulates all of mechanics through energy rather than force — the gateway to quantum field theory and the Standard Model.",
+  },
 ];
 
 // Domain showcase uses i18n keys - resolved in component
@@ -162,7 +323,6 @@ const CategoryBar = ({ name, count, maxCount, index }: { name: string; count: nu
 
 const Index = () => {
   const factIndex = useRotatingIndex(funFacts.length, 5000);
-  const eqIndex = useRotatingIndex(iconicEquations.length, 4000);
   const quoteIndex = useRotatingIndex(QUOTE_COUNT, 10000);
   const { t } = useI18n();
 
@@ -423,46 +583,7 @@ const Index = () => {
           </p>
         </div>
 
-        <div className="relative rounded-2xl border border-border bg-card p-8 md:p-12 min-h-[200px] overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
-            <span className="font-glyph text-[8rem] text-primary/[0.03]">
-              {iconicEquations[eqIndex].symbols[0]}
-            </span>
-          </div>
-          <motion.div
-            key={eqIndex}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="relative z-10 text-center"
-          >
-            <div className="font-glyph text-4xl md:text-5xl text-primary mb-4 tracking-wide">
-              {iconicEquations[eqIndex].eq}
-            </div>
-            <div className="text-lg font-semibold text-foreground mb-1">
-              {iconicEquations[eqIndex].name}
-            </div>
-            <div className="text-sm text-muted-foreground">
-              {iconicEquations[eqIndex].author}
-            </div>
-            <div className="flex justify-center gap-3 mt-4">
-              {iconicEquations[eqIndex].symbols.map((s) => (
-                <span key={s} className="font-glyph text-xl text-primary/60 bg-primary/5 rounded-lg px-3 py-1">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-          {/* Dots indicator */}
-          <div className="flex justify-center gap-2 mt-8">
-            {iconicEquations.map((_, i) => (
-              <div
-                key={i}
-                className={`w-2 h-2 rounded-full transition-all ${i === eqIndex ? "bg-primary w-6" : "bg-muted-foreground/30"}`}
-              />
-            ))}
-          </div>
-        </div>
+        <EquationTickerCarousel equations={iconicEquations} interval={7000} />
       </section>
 
       {/* ═══════ DOMAIN CARDS ═══════ */}
