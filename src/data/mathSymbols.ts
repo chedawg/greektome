@@ -269,7 +269,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Joseph-Louis Lagrange", year: 1788, context: "Used triple integrals extensively in Mécanique Analytique for computing physical quantities." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "M = ∭ᵥ ρ(x,y,z) dV",
+        name: "Mass of a Solid Body",
+        description: "The total mass of a three-dimensional object is the triple integral of its density function over its volume.",
+        symbols: [
+          { symbol: "M", meaning: "Total mass" },
+          { symbol: "ρ(x,y,z)", meaning: "Density function at point (x,y,z)" },
+          { symbol: "dV", meaning: "Infinitesimal volume element" },
+        ],
+      },
+    ],
     latexCode: "\\iiint",
   },
   {
@@ -390,7 +401,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Saunders Mac Lane", year: 1945, context: "Formalized coproducts as part of category theory alongside Samuel Eilenberg." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "A ∐ B = (A × {0}) ∪ (B × {1})",
+        name: "Disjoint Union Construction",
+        description: "The disjoint union tags each element with its source set, ensuring elements from A and B remain distinguishable even if A and B overlap.",
+        symbols: [
+          { symbol: "∐", meaning: "Disjoint union (coproduct)" },
+          { symbol: "×", meaning: "Cartesian product" },
+          { symbol: "∪", meaning: "Set union" },
+        ],
+      },
+    ],
     latexCode: "\\coprod",
   },
   {
@@ -440,7 +462,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Gerolamo Cardano", year: 1545, context: "Published the general solution to cubic equations in Ars Magna, requiring cube roots." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "x = ∛(−q/2 + √D) + ∛(−q/2 − √D)",
+        name: "Cardano's Formula (Depressed Cubic)",
+        description: "The general solution of a depressed cubic equation t³ + pt + q = 0, where D = (q/2)² + (p/3)³ is the discriminant.",
+        symbols: [
+          { symbol: "∛", meaning: "Cube root" },
+          { symbol: "D", meaning: "Discriminant of the cubic" },
+          { symbol: "p, q", meaning: "Coefficients of the depressed cubic" },
+        ],
+      },
+    ],
     latexCode: "\\sqrt[3]{}",
   },
   {
@@ -622,7 +655,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Giuseppe Peano", year: 1897, context: "First used the reversed E for existential quantification in Formulaire de Mathématiques." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "∃x ∈ ℝ : x² = 2",
+        name: "Existence of √2",
+        description: "There exists a real number whose square is 2. This is guaranteed by the completeness of the real numbers (Dedekind completeness).",
+        symbols: [
+          { symbol: "∃", meaning: "There exists" },
+          { symbol: "ℝ", meaning: "Set of real numbers" },
+        ],
+      },
+    ],
     latexCode: "\\exists",
     htmlEntity: "&exist;",
   },
@@ -669,7 +712,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Georg Cantor", year: 1874, context: "Formalized set operations including complementation in his set theory work." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "P(∁A) = 1 − P(A)",
+        name: "Complement Probability Rule",
+        description: "The probability of the complement of an event equals 1 minus the probability of the event. Fundamental to probability theory.",
+        symbols: [
+          { symbol: "∁A", meaning: "Complement of event A" },
+          { symbol: "P", meaning: "Probability measure" },
+        ],
+      },
+    ],
     latexCode: "\\complement",
   },
 
@@ -693,7 +746,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "André Weil / Nicolas Bourbaki", year: 1939, context: "Introduced the ∅ symbol (a zero with a slash), likely inspired by the Norwegian alphabet's Ø." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "∅ ⊆ A for every set A",
+        name: "Empty Set Subset Axiom",
+        description: "The empty set is a subset of every set. This is vacuously true: every element of ∅ (there are none) is trivially in A.",
+        symbols: [
+          { symbol: "∅", meaning: "The empty set" },
+          { symbol: "⊆", meaning: "Is a subset of" },
+        ],
+      },
+    ],
     latexCode: "\\emptyset",
     htmlEntity: "&empty;",
     confusionWarning: "Don't confuse ∅ (empty set) with Ø (Scandinavian letter) or φ (Greek phi). They look similar but mean very different things.",
@@ -716,7 +779,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Giuseppe Peano", year: 1889, context: "Introduced ∈ (from ε for 'est') in Arithmetices principia, nova methodo exposita." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "x ∈ A ∩ B ⟺ x ∈ A ∧ x ∈ B",
+        name: "Intersection–Membership Equivalence",
+        description: "An element belongs to the intersection of two sets if and only if it belongs to both. This bridges set theory and logic.",
+        symbols: [
+          { symbol: "∈", meaning: "Is an element of" },
+          { symbol: "∩", meaning: "Intersection" },
+          { symbol: "⟺", meaning: "If and only if" },
+        ],
+      },
+    ],
     latexCode: "\\in",
     htmlEntity: "&isin;",
   },
@@ -757,7 +831,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Giuseppe Peano", year: 1889, context: "Introduced as the reverse of ∈ when it was more natural to place the set before the element." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "A ∋ x ⟺ x ∈ A",
+        name: "Reverse Membership",
+        description: "∋ is simply the reverse notation of ∈. The set is written first for readability in certain expressions.",
+        symbols: [
+          { symbol: "∋", meaning: "Contains as member" },
+          { symbol: "∈", meaning: "Is an element of" },
+        ],
+      },
+    ],
     latexCode: "\\ni",
     htmlEntity: "&ni;",
   },
@@ -838,7 +922,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Ernst Schröder", year: 1890, context: "Introduced subset notation in Vorlesungen über die Algebra der Logik." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ",
+        name: "Number Set Tower",
+        description: "The chain of strict inclusions from natural numbers through complex numbers — one of the most fundamental hierarchies in mathematics.",
+        symbols: [
+          { symbol: "⊂", meaning: "Is a proper subset of" },
+          { symbol: "ℕ, ℤ, ℚ, ℝ, ℂ", meaning: "Natural, integer, rational, real, complex numbers" },
+        ],
+      },
+    ],
     latexCode: "\\subset",
     htmlEntity: "&sub;",
   },
@@ -904,7 +998,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Ernst Schröder", year: 1890, context: "Introduced as the reverse relation of ⊆ in his algebraic logic framework." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "A ⊇ B ⟺ B ⊆ A",
+        name: "Superset–Subset Duality",
+        description: "A is a superset-or-equal of B if and only if B is a subset-or-equal of A. The two relations are converses.",
+        symbols: [
+          { symbol: "⊇", meaning: "Superset or equal" },
+          { symbol: "⊆", meaning: "Subset or equal" },
+        ],
+      },
+    ],
     latexCode: "\\supseteq",
     htmlEntity: "&supe;",
   },
@@ -927,7 +1031,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Giuseppe Peano", year: 1889, context: "Used ∧ for conjunction in his logical notation." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "¬(p ∧ q) ≡ ¬p ∨ ¬q",
+        name: "De Morgan's Law (Conjunction)",
+        description: "The negation of a conjunction is the disjunction of the negations — one of the most important identities in logic and circuit design.",
+        symbols: [
+          { symbol: "∧", meaning: "Logical AND" },
+          { symbol: "∨", meaning: "Logical OR" },
+          { symbol: "¬", meaning: "Negation" },
+        ],
+      },
+    ],
     latexCode: "\\wedge \\land",
     htmlEntity: "&and;",
   },
@@ -948,7 +1063,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Bertrand Russell", year: 1908, context: "Used ∨ (from Latin 'vel' meaning 'or') in Principia Mathematica." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "¬(p ∨ q) ≡ ¬p ∧ ¬q",
+        name: "De Morgan's Law (Disjunction)",
+        description: "The negation of a disjunction is the conjunction of the negations — the dual of the conjunction form.",
+        symbols: [
+          { symbol: "∨", meaning: "Logical OR" },
+          { symbol: "∧", meaning: "Logical AND" },
+          { symbol: "¬", meaning: "Negation" },
+        ],
+      },
+    ],
     latexCode: "\\vee \\lor",
     htmlEntity: "&or;",
   },
@@ -967,7 +1093,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Leonhard Euler", year: 1734, context: "Used early forms of inequality notation in his writings." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "a ≠ b ⟺ ¬(a = b)",
+        name: "Definition of Inequality",
+        description: "Two values are not equal if and only if their equality is false. The most basic relation in all of mathematics.",
+        symbols: [
+          { symbol: "≠", meaning: "Not equal to" },
+          { symbol: "¬", meaning: "Negation" },
+        ],
+      },
+    ],
     latexCode: "\\neq",
     htmlEntity: "&ne;",
   },
@@ -989,7 +1125,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Alfred Greenhill", year: 1892, context: "Popularized ≈ for approximate equality." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "eˣ ≈ 1 + x + x²/2! + x³/3! (for small x)",
+        name: "Taylor Approximation of eˣ",
+        description: "For small x, the exponential function can be approximated by the first few terms of its Taylor series — a cornerstone of numerical methods.",
+        symbols: [
+          { symbol: "≈", meaning: "Approximately equal to" },
+          { symbol: "n!", meaning: "Factorial of n" },
+        ],
+      },
+    ],
     latexCode: "\\approx",
     htmlEntity: "&asymp;",
   },
@@ -1038,7 +1184,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Pierre Bouguer", year: 1734, context: "Introduced ≤ and ≥ as refinements of < and >." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "f(n) ≤ c·g(n) for all n ≥ n₀",
+        name: "Big-O Definition",
+        description: "A function f is O(g) if there exists a constant c and threshold n₀ such that f(n) ≤ c·g(n) for all n beyond n₀ — the foundation of algorithmic complexity.",
+        symbols: [
+          { symbol: "≤", meaning: "Less than or equal to" },
+          { symbol: "c", meaning: "Constant multiplier" },
+          { symbol: "n₀", meaning: "Threshold beyond which the bound holds" },
+        ],
+      },
+    ],
     latexCode: "\\leq",
     htmlEntity: "&le;",
   },
@@ -1134,7 +1291,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Karl Pearson", year: 1900, context: "Used ∼ to denote distributional identity in his statistical work." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "X ∼ N(μ, σ²)",
+        name: "Normal Distribution",
+        description: "X follows a normal (Gaussian) distribution with mean μ and variance σ². The most important distribution in statistics, central to the Central Limit Theorem.",
+        symbols: [
+          { symbol: "∼", meaning: "Is distributed as" },
+          { symbol: "N(μ, σ²)", meaning: "Normal distribution with mean μ and variance σ²" },
+        ],
+      },
+    ],
     latexCode: "\\sim",
   },
   {
@@ -1154,7 +1321,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Gottfried Leibniz", year: 1679, context: "Introduced an early form of the congruence symbol." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "G/ker(φ) ≅ im(φ)",
+        name: "First Isomorphism Theorem",
+        description: "For a group homomorphism φ: G → H, the quotient of G by the kernel of φ is isomorphic to the image of φ. A cornerstone of abstract algebra.",
+        symbols: [
+          { symbol: "≅", meaning: "Is isomorphic to" },
+          { symbol: "ker(φ)", meaning: "Kernel of the homomorphism" },
+          { symbol: "im(φ)", meaning: "Image of the homomorphism" },
+        ],
+      },
+    ],
     latexCode: "\\cong",
   },
 
@@ -1176,7 +1354,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Euclid", year: "~300 BC", context: "Formalized angle concepts in Elements, though the modern symbol came later." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "∠A + ∠B + ∠C = 180°",
+        name: "Triangle Angle Sum",
+        description: "The interior angles of any triangle in Euclidean geometry sum to 180° (π radians). One of the most fundamental results in geometry.",
+        symbols: [
+          { symbol: "∠", meaning: "Angle" },
+          { symbol: "A, B, C", meaning: "The three vertices of a triangle" },
+        ],
+      },
+    ],
     latexCode: "\\angle",
     htmlEntity: "&ang;",
   },
@@ -1303,7 +1491,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Paul Halmos", year: 1950, context: "Introduced the filled square (∎) to mark the end of proofs in his textbook Measure Theory." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "Assume ¬P. … Contradiction. ∎",
+        name: "Proof by Contradiction Structure",
+        description: "A classic proof technique: assume the negation of what you want to prove, derive a contradiction, and conclude with the tombstone symbol.",
+        symbols: [
+          { symbol: "∎", meaning: "End of proof (Q.E.D.)" },
+          { symbol: "¬P", meaning: "Negation of proposition P" },
+        ],
+      },
+    ],
     latexCode: "\\blacksquare",
   },
   {
@@ -1322,7 +1520,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Johann Rahn", year: 1659, context: "Introduced the ∴ symbol in his algebra textbook Teutsche Algebra." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "x = y, y = z ∴ x = z",
+        name: "Transitivity of Equality",
+        description: "If x equals y and y equals z, therefore x equals z. A canonical example of using ∴ to introduce a logical conclusion.",
+        symbols: [
+          { symbol: "∴", meaning: "Therefore" },
+          { symbol: "x = y", meaning: "First premise" },
+        ],
+      },
+    ],
     latexCode: "\\therefore",
     htmlEntity: "&there4;",
   },
@@ -1339,7 +1547,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Johann Rahn", year: 1659, context: "While Rahn introduced ∴, the inverted ∵ appeared shortly after as its natural companion in proof writing." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "∵ n is even, n = 2k for some k ∈ ℤ",
+        name: "Parity Justification",
+        description: "Because n is even, we can express it as twice an integer — a standard proof step using ∵ to introduce the reasoning.",
+        symbols: [
+          { symbol: "∵", meaning: "Because / since" },
+          { symbol: "k ∈ ℤ", meaning: "k is an integer" },
+        ],
+      },
+    ],
     latexCode: "\\because",
   },
   {
@@ -1555,7 +1773,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "William Oughtred", year: 1631, context: "Popularized ± alongside other mathematical notation." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "x = (−b ± √(b²−4ac)) / 2a",
+        name: "Quadratic Formula",
+        description: "The solutions to ax² + bx + c = 0 — arguably the most famous formula featuring ±.",
+        symbols: [
+          { symbol: "±", meaning: "Two solutions: one with +, one with −" },
+          { symbol: "b²−4ac", meaning: "Discriminant" },
+        ],
+      },
+    ],
     latexCode: "\\pm",
     htmlEntity: "&plusmn;",
   },
@@ -1569,8 +1797,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Physics"],
     typicalUses: ["cos(α ± β) = cos α cos β ∓ sin α sin β"],
     relatedSymbols: ["plus-minus"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "William Oughtred", year: 1631, context: "Introduced ∓ as the companion to ± in Clavis Mathematicae." },
+    ],
+    equations: [
+      {
+        equation: "cos(α ± β) = cos α cos β ∓ sin α sin β",
+        name: "Cosine Addition Identity",
+        description: "The ∓ symbol pairs with ± to indicate opposite sign choices in trigonometric identities.",
+        symbols: [
+          { symbol: "∓", meaning: "Minus when ± is plus, and vice versa" },
+          { symbol: "±", meaning: "Plus or minus" },
+        ],
+      },
+    ],
     latexCode: "\\mp",
   },
 
@@ -1658,8 +1898,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Signal Processing", "Physics"],
     typicalUses: ["f ∗ g — convolution", "Complex conjugate: z∗", "Hodge star operator in differential geometry"],
     relatedSymbols: ["dot-operator", "composition"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Pierre-Simon Laplace", year: 1812, context: "Used convolution extensively in probability theory in Théorie analytique des probabilités." },
+    ],
+    equations: [
+      {
+        equation: "(f ∗ g)(t) = ∫ f(τ)g(t−τ) dτ",
+        name: "Convolution Integral",
+        description: "The convolution of two functions f and g — fundamental in signal processing, probability, and differential equations.",
+        symbols: [
+          { symbol: "∗", meaning: "Convolution operator" },
+          { symbol: "τ", meaning: "Integration variable (dummy)" },
+        ],
+      },
+    ],
     latexCode: "\\ast",
   },
   {
@@ -1805,8 +2057,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Physics", "Vector Calculus"],
     typicalUses: ["Gauss's law: ∯ E·dA = Q/ε₀", "Magnetic flux through a closed surface"],
     relatedSymbols: ["double-integral", "contour-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Carl Friedrich Gauss", year: 1813, context: "Gauss's law relating electric flux through a closed surface to enclosed charge laid the foundation for this integral's usage." },
+    ],
+    equations: [
+      {
+        equation: "∯ₛ E⃗·dA⃗ = Q/ε₀",
+        name: "Gauss's Law (Integral Form)",
+        description: "The total electric flux through a closed surface equals the enclosed charge divided by the permittivity of free space.",
+        symbols: [
+          { symbol: "∯", meaning: "Surface integral over a closed surface" },
+          { symbol: "E⃗", meaning: "Electric field vector" },
+          { symbol: "ε₀", meaning: "Permittivity of free space" },
+        ],
+      },
+    ],
     latexCode: "\\oiint",
   },
   {
@@ -1936,8 +2201,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math"],
     typicalUses: ["A ∖ B — elements in A not in B", "ℝ ∖ ℚ — irrational numbers"],
     relatedSymbols: ["complement", "union", "intersection"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1874, context: "Set difference emerged from Cantor's formalization of set operations in his foundational work on set theory." },
+    ],
+    equations: [
+      {
+        equation: "ℝ ∖ ℚ = set of irrational numbers",
+        name: "Irrationals as Set Difference",
+        description: "The irrational numbers are precisely the real numbers that are not rational — elegantly expressed as a set difference.",
+        symbols: [
+          { symbol: "∖", meaning: "Set minus (set difference)" },
+          { symbol: "ℝ", meaning: "Real numbers" },
+          { symbol: "ℚ", meaning: "Rational numbers" },
+        ],
+      },
+    ],
     latexCode: "\\setminus",
   },
   {
