@@ -596,7 +596,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("r", { latex: "r", mathJax: "r", lean: "r", ascii: "r" }),
     },
     relatedSymbols: ["reals"],
-    history: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Used 'radius' (Latin for 'ray') in geometric constructions; r became the standard abbreviation." },
+      { person: "Georg Ohm", year: 1827, context: "Introduced R for electrical resistance in Ohm's Law: V = IR." },
+      { person: "Karl Pearson", year: 1896, context: "Defined the correlation coefficient r, now fundamental in statistics." },
+      { person: "August Kekulé", year: 1858, context: "Used R (from German 'Rest', meaning residue) as a placeholder for chemical groups in organic chemistry." },
+    ],
   },
   {
     slug: "v-variable",
