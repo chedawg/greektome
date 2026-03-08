@@ -472,10 +472,26 @@ export const latinLetters: LatinLetter[] = [
     },
     relatedSymbols: ["e-constant", "infinity"],
     history: [
-      { person: "William Jones", year: 1706, context: "First used π for the circle ratio." },
-      { person: "Leonhard Euler", year: 1736, context: "Popularized π notation." },
-      { person: "Archimedes", year: "~250 BC", context: "Approximated π between 3 10/71 and 3 1/7." },
+      { person: "Archimedes", year: "~250 BC", context: "Approximated π between 3 10/71 and 3 1/7 using inscribed and circumscribed 96-gons." },
+      { person: "William Jones", year: 1706, context: "First used the Greek letter π for the circle ratio in Synopsis Palmariorum Matheseos." },
+      { person: "Leonhard Euler", year: 1736, context: "Popularized π notation globally through his influential textbooks, making it the universal standard." },
+      { person: "Ferdinand von Lindemann", year: 1882, context: "Proved π is transcendental, settling the ancient problem of squaring the circle as impossible." },
     ],
+    equations: [
+      {
+        equation: "A = πr²",
+        name: "Circle Area",
+        description: "Area of a circle with radius r.",
+        symbols: [{ symbol: "π", meaning: "Pi ≈ 3.14159…" }, { symbol: "r", meaning: "Radius" }],
+      },
+      {
+        equation: "∫₋∞^∞ e^(−x²) dx = √π",
+        name: "Gaussian Integral",
+        description: "The integral of the Gaussian function, fundamental to probability and statistics.",
+        symbols: [{ symbol: "π", meaning: "Pi" }, { symbol: "e", meaning: "Euler's number" }, { symbol: "x", meaning: "Variable of integration" }],
+      },
+    ],
+    confusionWarning: "Uppercase Π denotes a product (∏), while lowercase π is the circle constant. In number theory, π(x) counts primes up to x.",
   },
 
   // ═══ FUNCTIONS & OPERATORS ═══
