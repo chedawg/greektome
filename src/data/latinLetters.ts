@@ -151,7 +151,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("y", { latex: "y", mathJax: "y", lean: "y", ascii: "y" }),
     },
     relatedSymbols: ["x-variable", "z-variable"],
-    history: [{ person: "René Descartes", year: 1637, context: "Used alongside x in coordinate geometry." }],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Used alongside x as the second unknown in La Géométrie, establishing the x-y-z convention." },
+      { person: "Gottfried Wilhelm Leibniz", year: 1694, context: "Used y as the dependent variable in early differential calculus, writing dy/dx." },
+      { person: "Augustin-Louis Cauchy", year: 1821, context: "Formalized y = f(x) notation in Cours d'analyse, cementing y as the standard dependent variable." },
+    ],
   },
   {
     slug: "z-variable",
