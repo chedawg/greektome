@@ -135,9 +135,9 @@ const iconicEquations: IconicEquation[] = [
     field: "Electromagnetism",
     symbols: [
       { char: "∮", meaning: "Closed line integral", link: "/symbol/contour-integral" },
-      { char: "B", meaning: "Magnetic field", link: "/latin/b" },
+      { char: "B", meaning: "Magnetic field", link: "/latin/b-variable" },
       { char: "μ", meaning: "Permeability", link: "/letter/mu" },
-      { char: "I", meaning: "Electric current", link: "/latin/i" },
+      { char: "I", meaning: "Electric current", link: "/latin/i-imaginary" },
     ],
     significance: "Shows that electric currents generate magnetic fields — foundational to electric motors and transformers.",
   },
