@@ -67,7 +67,7 @@ const iconicEquations: IconicEquation[] = [
     field: "Electromagnetism",
     symbols: [
       { char: "∇", meaning: "Divergence operator", link: "/symbol/nabla" },
-      { char: "E", meaning: "Electric field", link: "/latin/e" },
+      { char: "E", meaning: "Electric field", link: "/latin/e-constant" },
       { char: "ρ", meaning: "Charge density", link: "/letter/rho" },
       { char: "ε", meaning: "Permittivity", link: "/letter/epsilon" },
     ],
