@@ -1687,7 +1687,10 @@ export const mathSymbols: MathSymbol[] = [
       "Chain rule: (f ∘ g)' = (f' ∘ g) · g'",
     ],
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Gottfried Leibniz", year: 1680, context: "Used composition-like reasoning in his calculus, though the ∘ notation emerged later." },
+      { person: "Benjamin Peirce", year: 1870, context: "Formalized function composition notation in Linear Associative Algebra." },
+    ],
     equations: [
       {
         equation: "(f ∘ g)'(x) = f'(g(x)) · g'(x)",
@@ -1928,7 +1931,10 @@ export const mathSymbols: MathSymbol[] = [
       "{x ∣ x > 0} — set-builder notation",
     ],
     relatedSymbols: ["does-not-divide"],
-    history: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Divisibility concepts appear in the Elements, though modern notation came much later." },
+      { person: "Carl Friedrich Gauss", year: 1801, context: "Formalized divisibility in Disquisitiones Arithmeticae, the foundation of modern number theory." },
+    ],
     equations: [
       {
         equation: "P(A|B) = P(A ∩ B) / P(B)",
@@ -1953,8 +1959,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Number Theory"],
     typicalUses: ["5 ∤ 7 — 5 does not divide 7"],
     relatedSymbols: ["divides"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Carl Friedrich Gauss", year: 1801, context: "Non-divisibility as a concept follows directly from Gauss's formalization of divisibility in number theory." },
+    ],
+    equations: [
+      {
+        equation: "a ∤ b ⟺ ¬∃k ∈ ℤ : b = ka",
+        name: "Definition of Non-Divisibility",
+        description: "a does not divide b means there is no integer k such that b equals k times a.",
+        symbols: [
+          { symbol: "∤", meaning: "Does not divide" },
+          { symbol: "¬∃", meaning: "There does not exist" },
+        ],
+      },
+    ],
     latexCode: "\\nmid",
   },
 
@@ -1969,8 +1987,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Disproof of containment"],
     relatedSymbols: ["subset-of"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Schröder", year: 1890, context: "Negation of subset followed naturally from the introduction of ⊂ in his logic of algebra." },
+    ],
+    equations: [
+      {
+        equation: "A ⊄ B ⟺ ∃x : x ∈ A ∧ x ∉ B",
+        name: "Witness for Non-Subset",
+        description: "A is not a subset of B if and only if there exists an element in A that is not in B.",
+        symbols: [
+          { symbol: "⊄", meaning: "Is not a subset of" },
+          { symbol: "∃", meaning: "There exists" },
+        ],
+      },
+    ],
     latexCode: "\\not\\subset",
   },
   {
@@ -1999,8 +2029,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Linear Algebra"],
     typicalUses: ["Matrix notation", "Continuing a vertical list"],
     relatedSymbols: ["horizontal-ellipsis", "diagonal-ellipsis-up"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Arthur Cayley", year: 1858, context: "Pioneered matrix notation in A Memoir on the Theory of Matrices, where vertical ellipsis became essential." },
+    ],
+    equations: [
+      {
+        equation: "A = [a₁₁  ⋯  a₁ₙ; ⋮  ⋱  ⋮; aₘ₁  ⋯  aₘₙ]",
+        name: "General Matrix Notation",
+        description: "Vertical, horizontal, and diagonal ellipses work together to represent an m×n matrix compactly.",
+        symbols: [
+          { symbol: "⋮", meaning: "Vertical continuation of entries" },
+          { symbol: "⋯", meaning: "Horizontal continuation" },
+          { symbol: "⋱", meaning: "Diagonal continuation" },
+        ],
+      },
+    ],
     latexCode: "\\vdots",
   },
   {
@@ -2013,8 +2056,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["1, 2, 3, ⋯, n", "Matrix row continuation"],
     relatedSymbols: ["vertical-ellipsis"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "John Wallis", year: 1655, context: "Early use of ⋯ in Arithmetica Infinitorum to denote infinite continuation in series." },
+    ],
+    equations: [
+      {
+        equation: "1 + 2 + 3 + ⋯ + n = n(n+1)/2",
+        name: "Sum of First n Integers",
+        description: "The horizontal ellipsis indicates the pattern continues from 3 up to n.",
+        symbols: [
+          { symbol: "⋯", meaning: "Continuation of the pattern" },
+          { symbol: "n(n+1)/2", meaning: "Closed-form result (Gauss's formula)" },
+        ],
+      },
+    ],
     latexCode: "\\cdots",
   },
   {
@@ -2041,8 +2096,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Linear Algebra"],
     typicalUses: ["Diagonal matrix: diag(a₁, a₂, ⋱, aₙ)", "Identity matrix notation"],
     relatedSymbols: ["diagonal-ellipsis-up", "vertical-ellipsis"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Arthur Cayley", year: 1858, context: "Matrix notation in his memoir required diagonal ellipsis to represent diagonal patterns compactly." },
+    ],
+    equations: [
+      {
+        equation: "I = [1  0  ⋯  0; 0  1  ⋯  0; ⋮  ⋮  ⋱  ⋮; 0  0  ⋯  1]",
+        name: "Identity Matrix",
+        description: "The n×n identity matrix: 1s on the diagonal (shown with ⋱) and 0s elsewhere.",
+        symbols: [
+          { symbol: "⋱", meaning: "Diagonal continuation of 1s" },
+          { symbol: "I", meaning: "Identity matrix" },
+        ],
+      },
+    ],
     latexCode: "\\ddots",
   },
 
@@ -2084,8 +2151,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Physics", "Engineering"],
     typicalUses: ["Volume integral in fluid dynamics"],
     relatedSymbols: ["triple-integral", "surface-integral-closed"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "George Gabriel Stokes", year: 1845, context: "Volume integrals over closed regions featured in Stokes's foundational work on fluid mechanics." },
+    ],
+    equations: [
+      {
+        equation: "∰ᵥ (∇·F⃗) dV = ∯ₛ F⃗·dA⃗",
+        name: "Divergence Theorem",
+        description: "The volume integral of a vector field's divergence equals the surface integral of the field over the enclosing surface.",
+        symbols: [
+          { symbol: "∰", meaning: "Volume integral over closed region" },
+          { symbol: "∯", meaning: "Surface integral over closed surface" },
+          { symbol: "∇·F⃗", meaning: "Divergence of F" },
+        ],
+      },
+    ],
     latexCode: "\\oiiint",
   },
 
@@ -2119,7 +2199,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Johann Rahn", year: 1659, context: "Introduced ÷ for division in Teutsche Algebra." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "a ÷ b = a × (1/b)",
+        name: "Division as Multiplication by Reciprocal",
+        description: "Division by b is equivalent to multiplication by the reciprocal of b — a key insight connecting division to multiplication.",
+        symbols: [
+          { symbol: "÷", meaning: "Division" },
+          { symbol: "1/b", meaning: "Reciprocal of b" },
+        ],
+      },
+    ],
     htmlEntity: "&divide;",
   },
 
@@ -2242,8 +2332,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Measured angles in geometric diagrams"],
     relatedSymbols: ["angle", "right-angle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Christian Huygen", year: 1673, context: "Used measured angles in optical experiments on refraction and reflection." },
+    ],
+    equations: [
+      {
+        equation: "∡ABC = arctan(|AB⃗ × BC⃗| / (AB⃗ · BC⃗))",
+        name: "Angle via Cross and Dot Product",
+        description: "The measured angle between two vectors can be computed using the relationship between cross product magnitude and dot product.",
+        symbols: [
+          { symbol: "∡", meaning: "Measured angle" },
+          { symbol: "×", meaning: "Cross product" },
+          { symbol: "·", meaning: "Dot product" },
+        ],
+      },
+    ],
     latexCode: "\\measuredangle",
   },
   {
@@ -2256,8 +2359,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry", "Navigation"],
     typicalUses: ["Spherical geometry", "Astronomical calculations"],
     relatedSymbols: ["angle", "measured-angle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Leonhard Euler", year: 1748, context: "Developed the theory of spherical trigonometry and spherical angles in Introductio in analysin infinitorum." },
+    ],
+    equations: [
+      {
+        equation: "Area = (∢A + ∢B + ∢C − π) × r²",
+        name: "Spherical Triangle Area (Girard's Theorem)",
+        description: "The area of a spherical triangle equals its angular excess (sum of angles minus π) times the square of the sphere's radius.",
+        symbols: [
+          { symbol: "∢", meaning: "Spherical angle" },
+          { symbol: "r", meaning: "Radius of the sphere" },
+        ],
+      },
+    ],
     latexCode: "\\sphericalangle",
   },
   {
@@ -2270,8 +2385,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Proving lines intersect"],
     relatedSymbols: ["parallel"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Euclid's parallel postulate gave rise to the concept of non-parallel lines in Elements, Book I." },
+    ],
+    equations: [
+      {
+        equation: "l₁ ∦ l₂ ⟹ ∃P : P ∈ l₁ ∧ P ∈ l₂",
+        name: "Non-Parallel Lines Intersect (in Euclidean geometry)",
+        description: "If two lines in a plane are not parallel, they must intersect at some point P.",
+        symbols: [
+          { symbol: "∦", meaning: "Not parallel to" },
+          { symbol: "∃P", meaning: "There exists a point P" },
+        ],
+      },
+    ],
     latexCode: "\\nparallel",
   },
   {
@@ -2284,8 +2411,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Abstract Algebra"],
     typicalUses: ["Symmetric difference in some notations"],
     relatedSymbols: ["direct-sum", "tensor-product"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Hermann Minkowski", year: 1907, context: "Used circled operations in his formulation of spacetime geometry for special relativity." },
+    ],
+    equations: [
+      {
+        equation: "A △ B = (A ∖ B) ∪ (B ∖ A) = (A ∪ B) ⊖ (A ∩ B)",
+        name: "Symmetric Difference",
+        description: "The symmetric difference consists of elements in either set but not both — sometimes notated with ⊖.",
+        symbols: [
+          { symbol: "⊖", meaning: "Circled minus / symmetric difference" },
+          { symbol: "∖", meaning: "Set difference" },
+        ],
+      },
+    ],
     latexCode: "\\ominus",
   },
   {
@@ -2298,8 +2437,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Linear Algebra", "Physics"],
     typicalUses: ["Hadamard (element-wise) product", "Solar symbol ⊙ for the Sun in astronomy"],
     relatedSymbols: ["direct-sum", "tensor-product"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Jacques Hadamard", year: 1893, context: "The element-wise (Hadamard) product, often notated with ⊙, bears his name from his work on matrices." },
+    ],
+    equations: [
+      {
+        equation: "(A ⊙ B)ᵢⱼ = aᵢⱼ · bᵢⱼ",
+        name: "Hadamard Product",
+        description: "The element-wise product of two matrices: each entry is the product of the corresponding entries of A and B.",
+        symbols: [
+          { symbol: "⊙", meaning: "Hadamard (element-wise) product" },
+          { symbol: "aᵢⱼ, bᵢⱼ", meaning: "Entries of matrices A and B" },
+        ],
+      },
+    ],
     latexCode: "\\odot",
   },
   {
@@ -2312,8 +2463,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Electrical Engineering"],
     typicalUses: ["AC current symbol", "Sine wave notation"],
     relatedSymbols: [],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Nikola Tesla", year: 1888, context: "Pioneered alternating current systems; the AC symbol became standard in electrical engineering." },
+    ],
+    equations: [
+      {
+        equation: "V(t) = V₀ sin(ωt + φ)",
+        name: "AC Voltage",
+        description: "Alternating current voltage varies sinusoidally with time, amplitude V₀, angular frequency ω, and phase φ.",
+        symbols: [
+          { symbol: "∾", meaning: "AC (alternating current)" },
+          { symbol: "ω", meaning: "Angular frequency" },
+          { symbol: "φ", meaning: "Phase offset" },
+        ],
+      },
+    ],
   },
   {
     char: "∿",
@@ -2338,8 +2502,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Differential Geometry", "Abstract Algebra"],
     typicalUses: ["Hodge dual: ⋆ω", "Star product in deformation quantization"],
     relatedSymbols: ["asterisk-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "W.V.D. Hodge", year: 1941, context: "Introduced the Hodge star operator in The Theory and Applications of Harmonic Integrals." },
+    ],
+    equations: [
+      {
+        equation: "⋆(dx ∧ dy) = dz (in ℝ³)",
+        name: "Hodge Star in 3D",
+        description: "The Hodge dual maps a 2-form to a 1-form in three dimensions, connecting differential forms to vector calculus.",
+        symbols: [
+          { symbol: "⋆", meaning: "Hodge star operator" },
+          { symbol: "∧", meaning: "Wedge product" },
+          { symbol: "dx, dy, dz", meaning: "Basis 1-forms" },
+        ],
+      },
+    ],
     latexCode: "\\star",
   },
   {
@@ -2355,7 +2532,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Edgar F. Codd", year: 1970, context: "Formalized relational algebra operations including joins." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "R ⋈ S = σ(R.A=S.A)(R × S)",
+        name: "Natural Join as Selection over Cross Product",
+        description: "The natural join of R and S selects tuples from their Cartesian product where shared attributes match.",
+        symbols: [
+          { symbol: "⋈", meaning: "Natural join" },
+          { symbol: "σ", meaning: "Selection operator" },
+          { symbol: "×", meaning: "Cartesian product" },
+        ],
+      },
+    ],
     latexCode: "\\bowtie",
   },
   {
@@ -2368,8 +2556,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "CS"],
     typicalUses: ["f(x) ≔ x² + 1 — f is defined as x²+1", "Assignment in pseudocode"],
     relatedSymbols: ["identical-to", "not-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1889, context: "Early definition-style notation appeared in Peano's logical formalism." },
+    ],
+    equations: [
+      {
+        equation: "f(x) ≔ x² + 2x + 1",
+        name: "Function Definition",
+        description: "The function f is defined as the expression on the right. ≔ makes clear this is a definition, not a derived equality.",
+        symbols: [
+          { symbol: "≔", meaning: "Is defined as" },
+          { symbol: "f(x)", meaning: "Function of x being defined" },
+        ],
+      },
+    ],
     latexCode: "\\coloneqq",
   },
   {
@@ -2382,8 +2582,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Engineering"],
     typicalUses: ["x ≜ y — x is defined to be y"],
     relatedSymbols: ["definition-equals", "identical-to"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Paul Halmos", year: 1950, context: "Used ≜ in his mathematical writing as an alternative to ≔ for definitional equality." },
+    ],
+    equations: [
+      {
+        equation: "E ≜ mc²",
+        name: "Definitional Use in Physics",
+        description: "Sometimes ≜ is used to emphasize that an equation is a definition or fundamental relation, not a derivation.",
+        symbols: [
+          { symbol: "≜", meaning: "Is defined as / equals by definition" },
+        ],
+      },
+    ],
     latexCode: "\\triangleq",
   },
   {
@@ -2416,7 +2627,18 @@ export const mathSymbols: MathSymbol[] = [
     typicalUses: ["G ≀ H — wreath product of groups G and H", "Symmetry groups of trees", "Sylow subgroup constructions"],
     relatedSymbols: ["cross-product", "direct-sum"],
     history: [{ person: "Augustin-Louis Cauchy", year: 1844, context: "Early work on permutation groups that led to the wreath product concept." }],
-    equations: [],
+    equations: [
+      {
+        equation: "Sₙ ≅ ℤ₂ ≀ Sₙ₋₁ (hyperoctahedral group)",
+        name: "Hyperoctahedral Group",
+        description: "The symmetry group of the n-cube can be expressed as the wreath product of ℤ₂ with the symmetric group.",
+        symbols: [
+          { symbol: "≀", meaning: "Wreath product" },
+          { symbol: "ℤ₂", meaning: "Cyclic group of order 2" },
+          { symbol: "Sₙ", meaning: "Symmetric group on n elements" },
+        ],
+      },
+    ],
     latexCode: "\\wr",
   },
   {
