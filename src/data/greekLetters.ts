@@ -1653,6 +1653,17 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "g", meaning: "Gravitational acceleration" },
           { symbol: "h", meaning: "Height above reference" }
         ]
+      },
+      {
+        equation: "ρ(X,Y) = Cov(X,Y) / (σₓ · σᵧ)",
+        description: "Pearson's correlation coefficient — measures linear association between two variables, normalized to [−1, 1].",
+        symbols: [
+          { symbol: "ρ", meaning: "Population correlation coefficient" },
+          { symbol: "Cov(X,Y)", meaning: "Covariance — joint variability of X and Y" },
+          { symbol: "σₓ, σᵧ", meaning: "Standard deviations of X and Y respectively" },
+          { symbol: "ρ = 1", meaning: "Perfect positive linear relationship" },
+          { symbol: "ρ = −1", meaning: "Perfect negative linear relationship" }
+        ]
       }
     ],
     stemUsageTable: [
