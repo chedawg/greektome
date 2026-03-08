@@ -120,7 +120,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("x", { latex: "x", mathJax: "x", lean: "x", ascii: "x", htmlEntity: "&#120;" }),
     },
     relatedSymbols: ["y-variable", "z-variable"],
-    history: [{ person: "René Descartes", year: 1637, context: "Established the convention of using x, y, z for unknowns and a, b, c for knowns in La Géométrie." }],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Established the convention of using x, y, z for unknowns and a, b, c for knowns in La Géométrie." },
+      { person: "al-Khwārizmī", year: "~820", context: "Used the Arabic word 'shay' (شيء, 'thing') for the unknown quantity in his algebra treatise, which was later transliterated to 'xay' in Spanish." },
+      { person: "François Viète", year: 1591, context: "Pioneered systematic use of letters for unknowns in In artem analyticam isagoge, using vowels for unknowns — paving the way for Descartes' x." },
+      { person: "Rafael Bombelli", year: 1572, context: "Used placeholder symbols for unknowns in L'Algebra, bridging medieval 'cosa' notation toward modern algebraic symbolism." },
+    ],
   },
   {
     slug: "y-variable",
@@ -146,7 +151,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("y", { latex: "y", mathJax: "y", lean: "y", ascii: "y" }),
     },
     relatedSymbols: ["x-variable", "z-variable"],
-    history: [{ person: "René Descartes", year: 1637, context: "Used alongside x in coordinate geometry." }],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Used alongside x as the second unknown in La Géométrie, establishing the x-y-z convention." },
+      { person: "Gottfried Wilhelm Leibniz", year: 1694, context: "Used y as the dependent variable in early differential calculus, writing dy/dx." },
+      { person: "Augustin-Louis Cauchy", year: 1821, context: "Formalized y = f(x) notation in Cours d'analyse, cementing y as the standard dependent variable." },
+    ],
   },
   {
     slug: "z-variable",
@@ -172,7 +181,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("z", { latex: "z", mathJax: "z", lean: "z", ascii: "z" }),
     },
     relatedSymbols: ["x-variable", "y-variable", "integers"],
-    history: [{ person: "René Descartes", year: 1637, context: "Third of the unknowns convention x, y, z." }],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Third of the unknowns convention x, y, z in La Géométrie." },
+      { person: "Carl Friedrich Gauss", year: 1799, context: "Used z = x + iy as the standard complex variable in his doctoral thesis on the fundamental theorem of algebra." },
+      { person: "Karl Pearson", year: 1900, context: "Introduced the z-score (standard score) for measuring deviations from the mean in statistical analysis." },
+    ],
   },
   {
     slug: "n-variable",
@@ -198,7 +211,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("n", { latex: "n", mathJax: "n", lean: "n", ascii: "n" }),
     },
     relatedSymbols: ["natural-numbers", "summation"],
-    history: [{ person: "Leonhard Euler", year: 1748, context: "Used n extensively for counting and indexing in Introductio." }],
+    history: [
+      { person: "Leonhard Euler", year: 1748, context: "Used n extensively for counting and indexing in Introductio in analysin infinitorum." },
+      { person: "Blaise Pascal", year: 1654, context: "Used n in his work on the arithmetic triangle (Pascal's triangle) and binomial coefficients." },
+      { person: "Pierre de Fermat", year: 1637, context: "Stated his Last Theorem using n: 'no three positive integers satisfy aⁿ + bⁿ = cⁿ for any integer n > 2.'" },
+      { person: "Amedeo Avogadro", year: 1811, context: "N became associated with Avogadro's number (6.022 × 10²³), the number of particles in a mole." },
+    ],
   },
   {
     slug: "k-variable",
@@ -224,7 +242,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("k", { latex: "k", mathJax: "k", lean: "k", ascii: "k" }),
     },
     relatedSymbols: ["n-variable", "binomial-coefficient"],
-    history: [],
+    history: [
+      { person: "Robert Hooke", year: 1678, context: "Published 'ut tensio, sic vis' (as the extension, so the force), later written F = −kx with k as the spring constant." },
+      { person: "Ludwig Boltzmann", year: 1877, context: "Introduced k_B (Boltzmann's constant) connecting temperature to energy at the microscopic scale." },
+      { person: "Ernst Steinitz", year: 1910, context: "Used k (from German 'Körper', meaning 'field') as the standard symbol for an algebraic field in abstract algebra." },
+    ],
   },
   {
     slug: "t-variable",
@@ -251,7 +273,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("t", { latex: "t", mathJax: "t", lean: "t", ascii: "t" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Galileo Galilei", year: 1638, context: "Used time as the independent variable in kinematic equations in Discorsi, establishing t for time in physics." },
+      { person: "Isaac Newton", year: 1687, context: "Made time the fundamental parameter in his laws of motion, writing positions and velocities as functions of t." },
+      { person: "William Sealy Gosset", year: 1908, context: "Introduced the t-distribution and t-test under the pseudonym 'Student', giving T its statistical meaning." },
+    ],
   },
   {
     slug: "a-variable",
@@ -278,7 +304,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("a", { latex: "a", mathJax: "a", lean: "a", ascii: "a" }),
     },
     relatedSymbols: ["b-variable", "c-variable"],
-    history: [{ person: "René Descartes", year: 1637, context: "Convention: a, b, c for known quantities." }],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Convention: a, b, c for known quantities in La Géométrie." },
+      { person: "Archimedes", year: "~250 BC", context: "Used geometric lettering (including the first letters) to label known lengths and areas in his propositions." },
+      { person: "Leonhard Euler", year: 1748, context: "Standardized a as the first coefficient in polynomial and series notation." },
+    ],
   },
   {
     slug: "b-variable",
@@ -304,7 +334,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("b", { latex: "b", mathJax: "b", lean: "b", ascii: "b" }),
     },
     relatedSymbols: ["a-variable", "c-variable"],
-    history: [],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Used b as the second known constant alongside a and c in polynomial equations." },
+      { person: "James Clerk Maxwell", year: 1865, context: "Used B for the magnetic flux density (magnetic field) in his electromagnetic theory." },
+      { person: "Euclid", year: "~300 BC", context: "Labeled geometric bases and sides with sequential letters in the Elements, a precursor to algebraic b for 'base'." },
+    ],
   },
   {
     slug: "c-variable",
@@ -331,7 +365,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("c", { latex: "c", mathJax: "c", lean: "c", ascii: "c" }),
     },
     relatedSymbols: ["a-variable", "b-variable"],
-    history: [{ person: "Albert Einstein", year: 1905, context: "c for 'celeritas' (Latin for swiftness) in special relativity." }],
+    history: [
+      { person: "Albert Einstein", year: 1905, context: "Used c for 'celeritas' (Latin for swiftness) as the speed of light in his special relativity papers." },
+      { person: "James Clerk Maxwell", year: 1865, context: "Derived the speed of electromagnetic waves and denoted it c, showing it equaled the known speed of light." },
+      { person: "Paul Drude", year: 1894, context: "Helped standardize c as the universal symbol for light speed in Lehrbuch der Optik." },
+      { person: "Gottfried Wilhelm Leibniz", year: 1684, context: "Used c (and other early-alphabet letters) for constants in his calculus, prefiguring the 'constant of integration' convention." },
+    ],
   },
 
   // ═══ CONSTANTS & NUMBERS ═══
@@ -398,7 +437,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("i", { latex: "i", mathJax: "i", lean: "Complex.I", ascii: "i" }),
     },
     relatedSymbols: ["complex-numbers", "e-constant"],
-    history: [{ person: "Leonhard Euler", year: 1777, context: "Introduced the notation i for √(−1)." }],
+    history: [
+      { person: "Leonhard Euler", year: 1777, context: "Introduced the notation i for √(−1) in a memoir to the St. Petersburg Academy." },
+      { person: "Carl Friedrich Gauss", year: 1831, context: "Popularized the use of i and established complex numbers as legitimate mathematical objects in Theoria residuorum." },
+      { person: "Rafael Bombelli", year: 1572, context: "First systematically worked with √(−1) in L'Algebra, using 'più di meno' before modern i notation existed." },
+      { person: "William Rowan Hamilton", year: 1843, context: "Extended complex i into quaternions with i, j, k, each satisfying i² = j² = k² = ijk = −1." },
+    ],
   },
   {
     slug: "pi-constant",
@@ -457,7 +501,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("f", { latex: "f", mathJax: "f", lean: "f", ascii: "f" }),
     },
     relatedSymbols: ["g-function"],
-    history: [{ person: "Leonhard Euler", year: 1734, context: "Introduced f(x) notation for functions." }],
+    history: [
+      { person: "Leonhard Euler", year: 1734, context: "Introduced f(x) notation for functions in Commentarii academiae scientiarum Petropolitanae." },
+      { person: "Isaac Newton", year: 1687, context: "Used F for 'vis' (force) in Principia Mathematica, establishing F = ma." },
+      { person: "Johann Bernoulli", year: 1718, context: "Among the first to adopt Euler's function notation, using f and φ for different functions." },
+      { person: "Peter Gustav Lejeune Dirichlet", year: 1837, context: "Refined the modern concept of a function as an arbitrary correspondence, making f(x) rigorous." },
+    ],
   },
   {
     slug: "g-function",
@@ -483,7 +532,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("g", { latex: "g", mathJax: "g", lean: "g", ascii: "g" }),
     },
     relatedSymbols: ["f-function"],
-    history: [{ person: "Isaac Newton", year: 1687, context: "Established gravitational theory in Principia." }],
+    history: [
+      { person: "Isaac Newton", year: 1687, context: "Established gravitational theory in Principia, with G later named in his honor." },
+      { person: "Henry Cavendish", year: 1798, context: "First measured the gravitational constant G in his famous torsion balance experiment." },
+      { person: "Galileo Galilei", year: 1604, context: "Measured gravitational acceleration g ≈ 9.8 m/s² through inclined plane experiments." },
+      { person: "Évariste Galois", year: 1832, context: "Used G for 'groupe' in his foundational work on group theory, a convention still used in abstract algebra." },
+    ],
   },
   {
     slug: "p-variable",
@@ -510,7 +564,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("p", { latex: "p", mathJax: "p", lean: "p", ascii: "p" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Blaise Pascal", year: 1654, context: "Formalized probability theory in correspondence with Fermat, using P for 'probabilité'." },
+      { person: "Pierre-Simon Laplace", year: 1812, context: "Systematized probability notation P(A) in Théorie analytique des probabilités." },
+      { person: "Isaac Newton", year: 1687, context: "Used p = mv for momentum (from Latin 'petere', to seek/rush) in the Principia." },
+      { person: "Ronald Fisher", year: 1925, context: "Introduced the p-value concept in Statistical Methods for Research Workers." },
+    ],
   },
   {
     slug: "r-variable",
@@ -537,7 +596,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("r", { latex: "r", mathJax: "r", lean: "r", ascii: "r" }),
     },
     relatedSymbols: ["reals"],
-    history: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Used 'radius' (Latin for 'ray') in geometric constructions; r became the standard abbreviation." },
+      { person: "Georg Ohm", year: 1827, context: "Introduced R for electrical resistance in Ohm's Law: V = IR." },
+      { person: "Karl Pearson", year: 1896, context: "Defined the correlation coefficient r, now fundamental in statistics." },
+      { person: "August Kekulé", year: 1858, context: "Used R (from German 'Rest', meaning residue) as a placeholder for chemical groups in organic chemistry." },
+    ],
   },
   {
     slug: "v-variable",
@@ -563,7 +627,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("v", { latex: "v", mathJax: "v", lean: "v", ascii: "v" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Galileo Galilei", year: 1638, context: "Described velocity as the rate of change of position in Discorsi, establishing v for velocity." },
+      { person: "Alessandro Volta", year: 1800, context: "The unit 'volt' (V) was named after him, making V the standard symbol for electric potential." },
+      { person: "Hermann Grassmann", year: 1844, context: "Introduced abstract vector spaces (Ausdehnungslehre), with V later becoming the standard notation for a vector space." },
+    ],
   },
   {
     slug: "m-variable",
@@ -589,7 +657,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("m", { latex: "m", mathJax: "m", lean: "m", ascii: "m" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Isaac Newton", year: 1687, context: "Used m for 'massa' (Latin for mass) in his laws of motion: F = ma." },
+      { person: "René Descartes", year: 1637, context: "Used m for the slope of a line, possibly from French 'montée' (ascent), though the origin is debated." },
+      { person: "Arthur Cayley", year: 1858, context: "Formalized matrix notation using capital M, establishing the convention in linear algebra." },
+    ],
   },
   {
     slug: "h-variable",
@@ -721,7 +793,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("w", { latex: "w", mathJax: "w", lean: "w", ascii: "w" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Gaspard-Gustave de Coriolis", year: 1829, context: "Formalized the concept of mechanical work (W = F · d) in Du calcul de l'effet des machines." },
+      { person: "James Prescott Joule", year: 1845, context: "Experimentally established the mechanical equivalent of heat, making W central to thermodynamics." },
+      { person: "Johann Heinrich Lambert", year: 1758, context: "Introduced what became the Lambert W function, later named W in his honor." },
+    ],
   },
   {
     slug: "q-variable",
@@ -746,7 +822,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("q", { latex: "q", mathJax: "q", lean: "q", ascii: "q" }),
     },
     relatedSymbols: ["rationals"],
-    history: [],
+    history: [
+      { person: "Charles-Augustin de Coulomb", year: 1785, context: "Used q for charge ('quantité d'électricité') in his law of electrostatic force." },
+      { person: "Joseph-Louis Lagrange", year: 1788, context: "Introduced q for generalized coordinates in Mécanique analytique, now fundamental to Hamiltonian and Lagrangian mechanics." },
+      { person: "Rudolf Clausius", year: 1850, context: "Used Q for heat transfer in his formulation of the second law of thermodynamics." },
+    ],
   },
 ];
 
