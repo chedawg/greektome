@@ -1354,7 +1354,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Euclid", year: "~300 BC", context: "Formalized angle concepts in Elements, though the modern symbol came later." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "∠A + ∠B + ∠C = 180°",
+        name: "Triangle Angle Sum",
+        description: "The interior angles of any triangle in Euclidean geometry sum to 180° (π radians). One of the most fundamental results in geometry.",
+        symbols: [
+          { symbol: "∠", meaning: "Angle" },
+          { symbol: "A, B, C", meaning: "The three vertices of a triangle" },
+        ],
+      },
+    ],
     latexCode: "\\angle",
     htmlEntity: "&ang;",
   },
