@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { greekLetters } from "@/data/greekLetters";
 import { mathSymbols, symbolCategories } from "@/data/mathSymbols";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import UnifiedSearch from "@/components/UnifiedSearch";
 import MatrixRain from "@/components/MatrixRain";
 import BrandTicker from "@/components/BrandTicker";
@@ -50,6 +50,33 @@ const featuredSymbols = mathSymbols.filter(s =>
   ["partial-derivative", "integral", "nabla", "for-all", "infinity", "square-root", "summation", "element-of"].includes(s.slug)
 );
 
+// Orbit glyphs for hero animation
+const orbitGlyphs = [
+  { char: "∫", radius: 180, speed: 35, size: "text-2xl", delay: 0 },
+  { char: "∂", radius: 200, speed: 40, size: "text-xl", delay: 2 },
+  { char: "∑", radius: 160, speed: 30, size: "text-2xl", delay: 5 },
+  { char: "∇", radius: 220, speed: 45, size: "text-lg", delay: 8 },
+  { char: "∞", radius: 190, speed: 38, size: "text-xl", delay: 11 },
+  { char: "√", radius: 170, speed: 42, size: "text-lg", delay: 14 },
+  { char: "π", radius: 210, speed: 33, size: "text-2xl", delay: 17 },
+  { char: "∀", radius: 185, speed: 36, size: "text-lg", delay: 20 },
+  { char: "⊕", radius: 195, speed: 44, size: "text-xl", delay: 23 },
+  { char: "≡", radius: 175, speed: 37, size: "text-lg", delay: 26 },
+  { char: "λ", radius: 205, speed: 41, size: "text-xl", delay: 29 },
+  { char: "Ω", radius: 165, speed: 34, size: "text-2xl", delay: 32 },
+];
+
+// Category stats for the bar chart
+const getCategoryStats = () => {
+  const counts: Record<string, number> = {};
+  mathSymbols.forEach(s => {
+    counts[s.category] = (counts[s.category] || 0) + 1;
+  });
+  return Object.entries(counts)
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count);
+};
+
 const container = {
   hidden: {},
   show: { transition: { staggerChildren: 0.06 } },
@@ -68,6 +95,67 @@ function useRotatingIndex(length: number, interval: number) {
   return i;
 }
 
+// ═══════ SYMBOL OF THE DAY ═══════
+function getSymbolOfTheDay() {
+  const now = new Date();
+  const dayOfYear = Math.floor(
+    (now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000
+  );
+  return mathSymbols[dayOfYear % mathSymbols.length];
+}
+
+// ═══════ ORBIT COMPONENT ═══════
+const OrbitingGlyph = ({ char, radius, speed, size, delay }: typeof orbitGlyphs[0]) => (
+  <motion.div
+    className={`absolute font-glyph ${size} text-primary/20 pointer-events-none select-none`}
+    style={{ top: "50%", left: "50%", marginTop: -12, marginLeft: -12 }}
+    animate={{
+      rotate: 360,
+    }}
+    transition={{
+      duration: speed,
+      repeat: Infinity,
+      ease: "linear",
+      delay: delay,
+    }}
+  >
+    <motion.span
+      style={{ display: "block", transform: `translateX(${radius}px)` }}
+      animate={{ opacity: [0.15, 0.4, 0.15] }}
+      transition={{ duration: speed / 3, repeat: Infinity, ease: "easeInOut" }}
+    >
+      {char}
+    </motion.span>
+  </motion.div>
+);
+
+// ═══════ CATEGORY BAR COMPONENT ═══════
+const CategoryBar = ({ name, count, maxCount, index }: { name: string; count: number; maxCount: number; index: number }) => (
+  <motion.div
+    initial={{ opacity: 0, x: -20 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    viewport={{ once: true }}
+    transition={{ delay: index * 0.05, duration: 0.4 }}
+    className="group flex items-center gap-3"
+  >
+    <div className="w-32 md:w-44 text-xs text-muted-foreground text-right truncate shrink-0 group-hover:text-foreground transition-colors">
+      {name}
+    </div>
+    <div className="flex-1 h-7 bg-secondary/50 rounded-md overflow-hidden relative">
+      <motion.div
+        className="h-full rounded-md bg-gradient-to-r from-primary/60 to-primary/30"
+        initial={{ width: 0 }}
+        whileInView={{ width: `${(count / maxCount) * 100}%` }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.05 + 0.2, duration: 0.6, ease: "easeOut" }}
+      />
+      <span className="absolute inset-y-0 right-2 flex items-center text-xs font-mono text-foreground/70">
+        {count}
+      </span>
+    </div>
+  </motion.div>
+);
+
 // ═══════ COMPONENT ═══════
 
 const Index = () => {
@@ -75,6 +163,10 @@ const Index = () => {
   const eqIndex = useRotatingIndex(iconicEquations.length, 4000);
   const quoteIndex = useRotatingIndex(QUOTE_COUNT, 10000);
   const { t } = useI18n();
+
+  const symbolOfDay = useMemo(() => getSymbolOfTheDay(), []);
+  const categoryStats = useMemo(() => getCategoryStats(), []);
+  const maxCategoryCount = categoryStats[0]?.count || 1;
 
   const featuredGreek = greekLetters.filter((l) =>
     ["theta", "lambda", "sigma", "delta", "pi", "omega"].includes(l.slug)
@@ -91,6 +183,13 @@ const Index = () => {
         {/* Matrix rain background */}
         <MatrixRain />
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background pointer-events-none z-[1]" />
+
+        {/* Orbiting glyphs */}
+        <div className="absolute inset-0 flex items-center justify-center z-[2] pointer-events-none">
+          {orbitGlyphs.map((g) => (
+            <OrbitingGlyph key={g.char} {...g} />
+          ))}
+        </div>
 
         <div className="mx-auto max-w-5xl px-4 py-20 md:py-28 text-center relative z-10">
           {/* Brand Ticker Logogram */}
@@ -205,8 +304,63 @@ const Index = () => {
         </div>
       </div>
 
+      {/* ═══════ SYMBOL OF THE DAY ═══════ */}
+      <section className="border-y border-border bg-gradient-to-r from-primary/5 via-transparent to-primary/5">
+        <div className="mx-auto max-w-5xl px-4 py-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col md:flex-row items-center gap-8"
+          >
+            {/* Symbol display */}
+            <div className="relative shrink-0">
+              <div className="w-28 h-28 rounded-2xl border border-primary/30 bg-card flex items-center justify-center relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
+                <span className="font-glyph text-5xl text-primary symbol-hero relative z-10">
+                  {symbolOfDay.char}
+                </span>
+              </div>
+              <div className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-lg">
+                {t("sections.symbolOfDay")}
+              </div>
+            </div>
+
+            {/* Symbol info */}
+            <div className="flex-1 text-center md:text-left">
+              <h3 className="text-xl font-bold text-foreground mb-1">{symbolOfDay.name}</h3>
+              <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{symbolOfDay.description}</p>
+              <div className="flex flex-wrap gap-2 justify-center md:justify-start mb-3">
+                <span className="text-xs bg-secondary px-3 py-1 rounded-full text-secondary-foreground">{symbolOfDay.category}</span>
+                {symbolOfDay.latexCode && (
+                  <span className="text-xs bg-formula px-3 py-1 rounded-full font-mono-glyph">{symbolOfDay.latexCode.split(" ")[0]}</span>
+                )}
+              </div>
+              <Link
+                to={`/symbol/${symbolOfDay.slug}`}
+                className="inline-flex items-center text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+              >
+                {t("sections.exploreFull")} →
+              </Link>
+            </div>
+
+            {/* Mini equation preview */}
+            {symbolOfDay.stemEquations && symbolOfDay.stemEquations.length > 0 && (
+              <div className="shrink-0 hidden lg:block">
+                <div className="rounded-xl border border-border bg-card/60 p-4 max-w-[220px]">
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">{t("sections.exampleUse")}</div>
+                  <div className="font-glyph text-sm text-foreground/90 leading-relaxed">
+                    {symbolOfDay.stemEquations[0]}
+                  </div>
+                </div>
+              </div>
+            )}
+          </motion.div>
+        </div>
+      </section>
+
       {/* ═══════ ROTATING FACT BANNER ═══════ */}
-      <div className="border-y border-border bg-secondary/30">
+      <div className="border-b border-border bg-secondary/30">
         <div className="mx-auto max-w-4xl px-4 py-6 flex items-center justify-center gap-4 min-h-[72px]">
           <motion.span
             key={factIndex}
@@ -324,45 +478,65 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ═══════ FEATURED SYMBOLS ═══════ */}
+      {/* ═══════ CATEGORY STATS BAR CHART ═══════ */}
       <section className="mx-auto max-w-5xl px-4 py-20">
-        <div className="text-center mb-10">
+        <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-            {t("sections.essentialTitle")}
+            {t("sections.categoryStatsTitle")}
           </h2>
           <p className="text-muted-foreground">
-            {t("sections.essentialSubtitle")}
+            {t("sections.categoryStatsSubtitle")}
           </p>
         </div>
 
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-4"
-        >
-          {featuredSymbols.map((sym) => (
-            <motion.div key={sym.slug} variants={item}>
-              <Link
-                to={`/symbol/${sym.slug}`}
-                className="group block rounded-xl border border-border bg-card p-5 text-center transition-all duration-300 hover:border-primary/50 card-glow hover:card-glow-hover"
-              >
-                <div className="font-glyph text-4xl text-glyph mb-2 group-hover:scale-110 transition-transform duration-300">
-                  {sym.char}
-                </div>
-                <div className="text-sm font-medium text-foreground">{sym.name}</div>
-                <div className="text-[10px] text-muted-foreground mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                  {sym.latexCode?.split(" ")[0]}
-                </div>
-              </Link>
-            </motion.div>
+        <div className="space-y-2.5">
+          {categoryStats.map((cat, i) => (
+            <CategoryBar key={cat.name} name={cat.name} count={cat.count} maxCount={maxCategoryCount} index={i} />
           ))}
-        </motion.div>
+        </div>
+      </section>
+
+      {/* ═══════ FEATURED SYMBOLS ═══════ */}
+      <section className="border-t border-border bg-secondary/20">
+        <div className="mx-auto max-w-5xl px-4 py-20">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+              {t("sections.essentialTitle")}
+            </h2>
+            <p className="text-muted-foreground">
+              {t("sections.essentialSubtitle")}
+            </p>
+          </div>
+
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-4"
+          >
+            {featuredSymbols.map((sym) => (
+              <motion.div key={sym.slug} variants={item}>
+                <Link
+                  to={`/symbol/${sym.slug}`}
+                  className="group block rounded-xl border border-border bg-card p-5 text-center transition-all duration-300 hover:border-primary/50 card-glow hover:card-glow-hover"
+                >
+                  <div className="font-glyph text-4xl text-glyph mb-2 group-hover:scale-110 transition-transform duration-300">
+                    {sym.char}
+                  </div>
+                  <div className="text-sm font-medium text-foreground">{sym.name}</div>
+                  <div className="text-[10px] text-muted-foreground mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    {sym.latexCode?.split(" ")[0]}
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
       </section>
 
       {/* ═══════ GREEK LETTERS TEASER ═══════ */}
-      <section className="border-t border-border bg-secondary/20">
+      <section className="border-t border-border">
         <div className="mx-auto max-w-5xl px-4 py-20">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
@@ -436,14 +610,65 @@ const Index = () => {
 
       {/* ═══════ FOOTER ═══════ */}
       <footer className="border-t border-border bg-card/50">
-        <div className="mx-auto max-w-5xl px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-glyph text-xl text-primary">∂∫∇</span>
-            <span className="text-sm font-medium text-foreground">{t("footer.brand")}</span>
+        <div className="mx-auto max-w-5xl px-4 py-12">
+          {/* Top row: brand + nav columns */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+            {/* Brand column */}
+            <div className="col-span-2 md:col-span-1">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="font-glyph text-xl text-primary">∂∫∇</span>
+                <span className="text-sm font-bold text-foreground">{t("footer.brand")}</span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {t("footer.tagline")}
+              </p>
+            </div>
+
+            {/* Explore column */}
+            <div>
+              <h4 className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">{t("footer.explore")}</h4>
+              <ul className="space-y-2">
+                <li><Link to="/symbols" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("nav.mathSymbols")}</Link></li>
+                <li><Link to="/alphabet" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("nav.greekAlphabet")}</Link></li>
+                <li><Link to="/latin" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("nav.latinLetters")}</Link></li>
+              </ul>
+            </div>
+
+            {/* Tools column */}
+            <div>
+              <h4 className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">{t("footer.tools")}</h4>
+              <ul className="space-y-2">
+                <li><Link to="/quiz" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("nav.quiz")}</Link></li>
+                <li><Link to="/timeline" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("nav.timeline")}</Link></li>
+                <li><Link to="/keyboard" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("nav.keyboard")}</Link></li>
+              </ul>
+            </div>
+
+            {/* Quick Stats column */}
+            <div>
+              <h4 className="text-xs font-semibold text-foreground uppercase tracking-widest mb-3">{t("footer.quickStats")}</h4>
+              <ul className="space-y-2">
+                <li className="text-sm text-muted-foreground"><span className="text-primary font-bold">{mathSymbols.length}+</span> {t("stats.mathSymbols").toLowerCase()}</li>
+                <li className="text-sm text-muted-foreground"><span className="text-primary font-bold">24</span> {t("stats.greekLetters").toLowerCase()}</li>
+                <li className="text-sm text-muted-foreground"><span className="text-primary font-bold">{symbolCategories.length}</span> {t("stats.categories").toLowerCase()}</li>
+              </ul>
+            </div>
           </div>
-          <p className="text-xs text-muted-foreground">
-            {t("footer.tagline")}
-          </p>
+
+          {/* Decorative glyph line */}
+          <div className="font-glyph text-lg text-primary/10 tracking-[0.3em] text-center mb-6 select-none">
+            α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ τ υ φ χ ψ ω
+          </div>
+
+          {/* Bottom bar */}
+          <div className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-xs text-muted-foreground">
+              © {new Date().getFullYear()} {t("footer.brand")}. {t("footer.rights")}
+            </p>
+            <p className="text-xs text-muted-foreground/60 font-glyph">
+              ∀ x ∈ STEM : ∃ symbol ∈ GreekToMe
+            </p>
+          </div>
         </div>
       </footer>
     </div>
