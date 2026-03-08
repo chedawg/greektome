@@ -734,7 +734,14 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("d", { latex: "d", mathJax: "d", lean: "d", ascii: "d" }),
     },
     relatedSymbols: ["partial-derivative"],
-    history: [{ person: "Gottfried Wilhelm Leibniz", year: 1675, context: "Introduced d for differentials in calculus notation." }],
+    history: [
+      { person: "Gottfried Wilhelm Leibniz", year: 1675, context: "Introduced d for differentials in calculus notation, writing dy/dx for the derivative." },
+      { person: "Augustin-Louis Cauchy", year: 1823, context: "Formalized limits and continuity using differentials d in Résumé des leçons, making dx rigorous." },
+      { person: "Élie Cartan", year: 1899, context: "Extended d to exterior derivatives of differential forms, creating the framework for modern differential geometry." },
+      { person: "Gerolamo Cardano", year: 1545, context: "Computed the discriminant D = b² − 4ac to classify roots of cubic equations in Ars Magna." },
+    ],
+    confusionWarning: "Lowercase d is used for both the differential operator (dx) and partial derivatives use ∂. Don't confuse d/dx (ordinary) with ∂/∂x (partial).",
+    variants: ["∂ (partial derivative)", "δ (variation)"],
   },
   {
     slug: "l-variable",
