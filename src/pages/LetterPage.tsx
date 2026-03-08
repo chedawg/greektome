@@ -92,6 +92,20 @@ export default function LetterPage() {
             <AudioButton letter={letter} />
           </div>
 
+          {/* Copy palette */}
+          <div className="flex justify-center mb-4">
+            <CopyPalette
+              items={[
+                { value: letter.upperChar, label: "Upper" },
+                { value: letter.lowerChar, label: "Lower" },
+                ...(letter.cursiveForm ? [{ value: letter.cursiveForm, label: "Italic" }] : []),
+                { value: letter.latexCode, label: "LaTeX" },
+                { value: letter.htmlEntity, label: "HTML" },
+                { value: letter.unicodeHex, label: "Unicode" },
+              ]}
+            />
+          </div>
+
           {/* Domain tags */}
           <div className="flex flex-wrap gap-2 justify-center">
             {letter.domainTags.map((tag) => (
