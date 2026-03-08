@@ -998,7 +998,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Ernst Schröder", year: 1890, context: "Introduced as the reverse relation of ⊆ in his algebraic logic framework." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "A ⊇ B ⟺ B ⊆ A",
+        name: "Superset–Subset Duality",
+        description: "A is a superset-or-equal of B if and only if B is a subset-or-equal of A. The two relations are converses.",
+        symbols: [
+          { symbol: "⊇", meaning: "Superset or equal" },
+          { symbol: "⊆", meaning: "Subset or equal" },
+        ],
+      },
+    ],
     latexCode: "\\supseteq",
     htmlEntity: "&supe;",
   },
