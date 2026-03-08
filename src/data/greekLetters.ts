@@ -405,6 +405,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "f(x)", meaning: "Any continuous function" },
           { symbol: "f(a)", meaning: "The value 'sifted' out by the delta" }
         ]
+      },
+      {
+        equation: "δS = 0 → Euler-Lagrange: ∂L/∂q − d/dt(∂L/∂q̇) = 0",
+        description: "Hamilton's principle of stationary action — physical systems follow paths where the action S = ∫L dt is extremized, yielding the Euler-Lagrange equation.",
+        symbols: [
+          { symbol: "δS", meaning: "Variation of the action (first-order change)" },
+          { symbol: "L", meaning: "Lagrangian = T − V (kinetic minus potential energy)" },
+          { symbol: "q", meaning: "Generalized coordinate (position-like variable)" },
+          { symbol: "q̇", meaning: "Time derivative of q (velocity-like variable)" }
+        ]
       }
     ],
     stemUsageTable: [
