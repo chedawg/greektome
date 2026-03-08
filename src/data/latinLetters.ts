@@ -564,7 +564,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("p", { latex: "p", mathJax: "p", lean: "p", ascii: "p" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Blaise Pascal", year: 1654, context: "Formalized probability theory in correspondence with Fermat, using P for 'probabilité'." },
+      { person: "Pierre-Simon Laplace", year: 1812, context: "Systematized probability notation P(A) in Théorie analytique des probabilités." },
+      { person: "Isaac Newton", year: 1687, context: "Used p = mv for momentum (from Latin 'petere', to seek/rush) in the Principia." },
+      { person: "Ronald Fisher", year: 1925, context: "Introduced the p-value concept in Statistical Methods for Research Workers." },
+    ],
   },
   {
     slug: "r-variable",
