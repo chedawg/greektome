@@ -1547,7 +1547,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Johann Rahn", year: 1659, context: "While Rahn introduced ∴, the inverted ∵ appeared shortly after as its natural companion in proof writing." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "∵ n is even, n = 2k for some k ∈ ℤ",
+        name: "Parity Justification",
+        description: "Because n is even, we can express it as twice an integer — a standard proof step using ∵ to introduce the reasoning.",
+        symbols: [
+          { symbol: "∵", meaning: "Because / since" },
+          { symbol: "k ∈ ℤ", meaning: "k is an integer" },
+        ],
+      },
+    ],
     latexCode: "\\because",
   },
   {
