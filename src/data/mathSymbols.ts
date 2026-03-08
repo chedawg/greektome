@@ -2411,8 +2411,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Abstract Algebra"],
     typicalUses: ["Symmetric difference in some notations"],
     relatedSymbols: ["direct-sum", "tensor-product"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Hermann Minkowski", year: 1907, context: "Used circled operations in his formulation of spacetime geometry for special relativity." },
+    ],
+    equations: [
+      {
+        equation: "A △ B = (A ∖ B) ∪ (B ∖ A) = (A ∪ B) ⊖ (A ∩ B)",
+        name: "Symmetric Difference",
+        description: "The symmetric difference consists of elements in either set but not both — sometimes notated with ⊖.",
+        symbols: [
+          { symbol: "⊖", meaning: "Circled minus / symmetric difference" },
+          { symbol: "∖", meaning: "Set difference" },
+        ],
+      },
+    ],
     latexCode: "\\ominus",
   },
   {
