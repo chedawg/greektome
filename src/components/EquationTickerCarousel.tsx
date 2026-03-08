@@ -163,7 +163,7 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
         ›
       </button>
 
-      <div className="relative z-10 px-6 md:px-16 py-10 md:py-14">
+      <div className="relative z-10 px-6 md:px-20 py-12 md:py-16 flex flex-col items-center">
         {/* Field badge */}
         <AnimatePresence mode="wait">
           <motion.div
@@ -172,7 +172,7 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.3 }}
-            className="flex justify-center mb-6"
+            className="mb-8"
           >
             <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/70 bg-primary/5 border border-primary/20 rounded-full px-4 py-1">
               {eq.field}
@@ -180,7 +180,7 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
           </motion.div>
         </AnimatePresence>
 
-        {/* KaTeX rendered equation */}
+        {/* KaTeX rendered equation — LARGE and centered */}
         <AnimatePresence mode="wait">
           <motion.div
             key={`eq-${index}`}
@@ -188,18 +188,18 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -12 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="mb-4"
+            className="mb-6 w-full flex justify-center"
           >
             <KaTeX
               math={eq.latex}
               display={true}
-              className="text-primary [&_.katex]:text-4xl md:[&_.katex]:text-6xl lg:[&_.katex]:text-7xl [&_.katex-html]:text-primary"
+              className="text-primary [&_.katex]:text-5xl md:[&_.katex]:text-7xl lg:[&_.katex]:text-8xl [&_.katex-html]:text-primary"
             />
           </motion.div>
         </AnimatePresence>
 
         {/* Equation name + author */}
-        <div className="text-center mb-8 space-y-1">
+        <div className="text-center mb-8 space-y-1.5">
           <AnimatePresence mode="wait">
             <motion.h3
               key={`name-${index}`}
@@ -207,7 +207,7 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.4 }}
-              className="text-lg md:text-xl font-bold text-foreground"
+              className="text-xl md:text-2xl font-bold text-foreground"
             >
               {eq.name}
             </motion.h3>
@@ -222,7 +222,7 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
           </motion.p>
         </div>
 
-        {/* ═══════ SPLIT-FLAP SYMBOL BREAKDOWN ═══════ */}
+        {/* ═══════ SPLIT-FLAP SYMBOL BREAKDOWN — centered ═══════ */}
         <AnimatePresence mode="wait">
           <motion.div
             key={`sym-${index}`}
@@ -230,9 +230,9 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ delay: 0.15, duration: 0.4 }}
+            className="flex justify-center mb-8"
           >
-            {/* Frame */}
-            <div className="relative inline-flex items-start gap-2 md:gap-3 p-4 md:p-5 rounded-2xl bg-secondary/30 border border-border backdrop-blur-sm mx-auto w-fit">
+            <div className="relative inline-flex items-start gap-3 md:gap-4 p-5 md:p-6 rounded-2xl bg-secondary/30 border border-border backdrop-blur-sm">
               {/* Frame label */}
               <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-background border border-border rounded-full">
                 <span className="text-[9px] md:text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
@@ -260,9 +260,6 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
           </motion.div>
         </AnimatePresence>
 
-        {/* Centered wrapper for the symbol board */}
-        <div className="flex justify-center mt-2 mb-6" />
-
         {/* Significance line */}
         <AnimatePresence mode="wait">
           <motion.p
@@ -271,7 +268,7 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-xs text-muted-foreground/70 text-center max-w-xl mx-auto italic"
+            className="text-xs text-muted-foreground/70 text-center max-w-xl mx-auto italic leading-relaxed"
           >
             {eq.significance}
           </motion.p>
