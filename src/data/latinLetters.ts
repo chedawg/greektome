@@ -714,20 +714,6 @@ export const latinLetters: LatinLetter[] = [
       { person: "Niels Bohr", year: 1913, context: "Used h in his atomic model, quantizing angular momentum as multiples of ℏ = h/(2π)." },
       { person: "Paul Dirac", year: 1930, context: "Introduced the reduced Planck constant ℏ ('h-bar') for convenience in quantum mechanics, now ubiquitous." },
     ],
-    equations: [
-      {
-        equation: "E = hf",
-        name: "Planck-Einstein Relation",
-        description: "Energy of a photon equals Planck's constant times frequency.",
-        symbols: [{ symbol: "h", meaning: "Planck's constant" }, { symbol: "f", meaning: "Frequency" }, { symbol: "E", meaning: "Energy" }],
-      },
-      {
-        equation: "ΔxΔp ≥ ℏ/2",
-        name: "Heisenberg Uncertainty Principle",
-        description: "The product of uncertainties in position and momentum has a fundamental lower bound.",
-        symbols: [{ symbol: "ℏ", meaning: "Reduced Planck constant h/(2π)" }, { symbol: "Δx", meaning: "Position uncertainty" }, { symbol: "Δp", meaning: "Momentum uncertainty" }],
-      },
-    ],
     confusionWarning: "Lowercase h can be confused with ℏ (h-bar). In physics contexts, h is the full Planck constant while ℏ = h/(2π) is the reduced form.",
     variants: ["ℏ (h-bar, reduced Planck constant)"],
   },
