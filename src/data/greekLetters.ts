@@ -981,6 +981,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "y″", meaning: "Second derivative of y (acceleration of curve)" },
           { symbol: "y′", meaning: "First derivative (slope of curve)" }
         ]
+      },
+      {
+        equation: "κ(A) = ‖A‖ · ‖A⁻¹‖",
+        description: "The condition number of a matrix — measures how sensitive the solution of Ax = b is to perturbations. High κ means numerical instability.",
+        symbols: [
+          { symbol: "κ(A)", meaning: "Condition number of matrix A" },
+          { symbol: "‖A‖", meaning: "Matrix norm (e.g., spectral norm)" },
+          { symbol: "‖A⁻¹‖", meaning: "Norm of the inverse matrix" },
+          { symbol: "κ → ∞", meaning: "Singular matrix — system is unsolvable" }
+        ]
       }
     ],
     stemUsageTable: [
