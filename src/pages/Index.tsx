@@ -110,7 +110,7 @@ const iconicEquations: IconicEquation[] = [
       { char: "ℏ", meaning: "Reduced Planck constant" },
       { char: "ψ", meaning: "Wave function", link: "/letter/psi" },
       { char: "∂", meaning: "Partial derivative", link: "/symbol/partial-derivative" },
-      { char: "i", meaning: "Imaginary unit", link: "/latin/i" },
+      { char: "i", meaning: "Imaginary unit", link: "/latin/i-imaginary" },
     ],
     significance: "The master equation of quantum mechanics — governs how quantum states evolve in time.",
   },
