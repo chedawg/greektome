@@ -48,11 +48,14 @@ export default function SymbolsPage() {
           <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">← Home</Link>
         </div>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
+          <div className="font-glyph text-6xl md:text-7xl text-primary/20 mb-4 select-none" aria-hidden>
+            𝛼 → ∞
+          </div>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">
             Math & Logic Symbols
           </h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Every symbol you'll encounter in STEM — from ∂ to ⊗ — with history, equations, and context.
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Every symbol you'll encounter in STEM — from <span className="font-glyph text-primary">𝛼</span> to <span className="font-glyph text-primary">∞</span> — with history, equations, and context.
           </p>
         </motion.div>
 
@@ -174,6 +177,44 @@ export default function SymbolsPage() {
             </button>
           </div>
         )}
+      </div>
+
+      {/* Footer CTA */}
+      <div className="border-t border-border bg-card/50">
+        <div className="mx-auto max-w-4xl px-4 py-12 text-center">
+          <div className="font-glyph text-3xl text-primary/30 mb-3 select-none" aria-hidden>
+            α → ∞
+          </div>
+          <p className="text-muted-foreground mb-6 text-sm max-w-lg mx-auto">
+            348+ math symbols, 24 Greek letters, and the iconic equations that shaped human knowledge — with pronunciations, history, and real-world breakdowns.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              to="/alphabet"
+              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            >
+              Greek Letters
+            </Link>
+            <Link
+              to="/timeline"
+              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            >
+              Timeline
+            </Link>
+            <Link
+              to="/latin"
+              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            >
+              Latin Letters
+            </Link>
+            <Link
+              to="/quiz"
+              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            >
+              Quiz
+            </Link>
+          </div>
+        </div>
       </div>
     </main>
   );
