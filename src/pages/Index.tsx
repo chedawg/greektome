@@ -157,8 +157,8 @@ const Index = () => {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-5 tracking-tight leading-tight"
           >
-            Every Symbol in
-            <span className="block text-primary mt-1">Mathematics & Science</span>
+            {t("hero.title")}
+            <span className="block text-primary mt-1">{t("hero.titleHighlight")}</span>
           </motion.h1>
 
           <motion.p
@@ -167,8 +167,7 @@ const Index = () => {
             transition={{ delay: 0.35, duration: 0.5 }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            {mathSymbols.length}+ math symbols, 24 Greek letters, and the iconic equations that shaped human knowledge — 
-            with pronunciations, history, and real-world breakdowns.
+            {t("hero.subtitle", { count: mathSymbols.length })}
           </motion.p>
 
           {/* Unified Search */}
