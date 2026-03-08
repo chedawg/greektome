@@ -39,6 +39,11 @@ const es = {
     catalogueTitle: "{count}+ Símbolos. Una Referencia.",
     catalogueSubtitle: "Busca, filtra y explora cada operador, relación y notación — con códigos LaTeX, historia y desgloses de ecuaciones.",
     browseCatalogue: "Explorar el catálogo completo →",
+    symbolOfDay: "Hoy",
+    exploreFull: "Explorar entrada completa",
+    exampleUse: "Ejemplo de uso",
+    categoryStatsTitle: "Símbolos por categoría",
+    categoryStatsSubtitle: "Un desglose visual de cómo se distribuye nuestra biblioteca de símbolos entre los dominios matemáticos.",
   },
   domains: {
     calculusAnalysis: "Cálculo y Análisis",
@@ -194,6 +199,10 @@ const es = {
   footer: {
     tagline: "La referencia completa de cada símbolo en matemáticas y ciencia.",
     brand: "STEM Symbols",
+    explore: "Explorar",
+    tools: "Herramientas",
+    quickStats: "Estadísticas",
+    rights: "Todos los derechos reservados.",
   },
   language: {
     switchLabel: "Idioma",

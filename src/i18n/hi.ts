@@ -39,6 +39,11 @@ const hi = {
     catalogueTitle: "{count}+ प्रतीक। एक संदर्भ।",
     catalogueSubtitle: "हर गणितीय संकारक, संबंध और संकेतन को खोजें और ब्राउज़ करें — LaTeX कोड, इतिहास और समीकरण विश्लेषण सहित।",
     browseCatalogue: "पूर्ण कैटलॉग ब्राउज़ करें →",
+    symbolOfDay: "आज",
+    exploreFull: "पूर्ण प्रविष्टि देखें",
+    exampleUse: "उपयोग का उदाहरण",
+    categoryStatsTitle: "श्रेणी के अनुसार प्रतीक",
+    categoryStatsSubtitle: "हमारी प्रतीक लाइब्रेरी गणितीय डोमेन में कैसे वितरित है, इसका दृश्य विश्लेषण।",
   },
   domains: {
     calculusAnalysis: "कलन और विश्लेषण",
@@ -194,6 +199,10 @@ const hi = {
   footer: {
     tagline: "गणित और विज्ञान में हर प्रतीक का संपूर्ण संदर्भ।",
     brand: "STEM Symbols",
+    explore: "अन्वेषण",
+    tools: "उपकरण",
+    quickStats: "त्वरित आँकड़े",
+    rights: "सर्वाधिकार सुरक्षित।",
   },
   language: {
     switchLabel: "भाषा",

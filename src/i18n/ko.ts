@@ -39,6 +39,11 @@ const ko = {
     catalogueTitle: "{count}+ 기호. 하나의 레퍼런스.",
     catalogueSubtitle: "모든 수학 연산자, 관계, 표기법을 검색하고 탐색하세요 — LaTeX 코드, 역사, 방정식 분석 포함.",
     browseCatalogue: "전체 카탈로그 탐색 →",
+    symbolOfDay: "오늘",
+    exploreFull: "전체 항목 탐색",
+    exampleUse: "사용 예시",
+    categoryStatsTitle: "카테고리별 기호",
+    categoryStatsSubtitle: "기호 라이브러리가 수학 영역에 걸쳐 어떻게 분포되어 있는지 시각적으로 보여줍니다.",
   },
   domains: {
     calculusAnalysis: "미적분학 및 해석학",
@@ -194,6 +199,10 @@ const ko = {
   footer: {
     tagline: "수학과 과학의 모든 기호에 대한 완벽한 참조.",
     brand: "STEM Symbols",
+    explore: "탐색",
+    tools: "도구",
+    quickStats: "빠른 통계",
+    rights: "모든 권리 보유.",
   },
   language: {
     switchLabel: "언어",

@@ -39,6 +39,11 @@ const de = {
     catalogueTitle: "{count}+ Symbole. Ein Nachschlagewerk.",
     catalogueSubtitle: "Suchen, filtern und entdecken Sie jeden mathematischen Operator, jede Relation und Notation — mit LaTeX-Codes, Geschichte und Gleichungsanalysen.",
     browseCatalogue: "Gesamten Katalog durchsuchen →",
+    symbolOfDay: "Heute",
+    exploreFull: "Vollständigen Eintrag erkunden",
+    exampleUse: "Anwendungsbeispiel",
+    categoryStatsTitle: "Symbole nach Kategorie",
+    categoryStatsSubtitle: "Eine visuelle Aufschlüsselung unserer Symbolbibliothek über die mathematischen Domänen.",
   },
   domains: {
     calculusAnalysis: "Analysis",
@@ -194,6 +199,10 @@ const de = {
   footer: {
     tagline: "Das vollständige Nachschlagewerk für jedes Symbol in Mathematik und Wissenschaft.",
     brand: "STEM Symbols",
+    explore: "Entdecken",
+    tools: "Werkzeuge",
+    quickStats: "Kurzstatistik",
+    rights: "Alle Rechte vorbehalten.",
   },
   language: {
     switchLabel: "Sprache",
