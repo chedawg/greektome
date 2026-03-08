@@ -76,24 +76,9 @@ const Index = () => {
     <div className="min-h-screen bg-background overflow-x-hidden">
       {/* ═══════ HERO ═══════ */}
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/8 via-primary/3 to-transparent" />
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          {heroGlyphs.map((g, i) => (
-            <motion.span
-              key={g}
-              className="absolute font-glyph text-primary/[0.04]"
-              style={{
-                fontSize: `${60 + i * 18}px`,
-                left: `${5 + i * 9.5}%`,
-                top: `${10 + (i % 4) * 22}%`,
-              }}
-              animate={{ y: [0, -14, 0], rotate: [0, i % 2 === 0 ? 5 : -5, 0] }}
-              transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
-            >
-              {g}
-            </motion.span>
-          ))}
-        </div>
+        {/* Matrix rain background */}
+        <MatrixRain />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background pointer-events-none z-[1]" />
 
         <div className="mx-auto max-w-5xl px-4 py-24 md:py-32 text-center relative z-10">
           <motion.div
