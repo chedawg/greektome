@@ -655,7 +655,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Giuseppe Peano", year: 1897, context: "First used the reversed E for existential quantification in Formulaire de Mathématiques." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "∃x ∈ ℝ : x² = 2",
+        name: "Existence of √2",
+        description: "There exists a real number whose square is 2. This is guaranteed by the completeness of the real numbers (Dedekind completeness).",
+        symbols: [
+          { symbol: "∃", meaning: "There exists" },
+          { symbol: "ℝ", meaning: "Set of real numbers" },
+        ],
+      },
+    ],
     latexCode: "\\exists",
     htmlEntity: "&exist;",
   },
