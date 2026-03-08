@@ -1520,7 +1520,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Johann Rahn", year: 1659, context: "Introduced the ∴ symbol in his algebra textbook Teutsche Algebra." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "x = y, y = z ∴ x = z",
+        name: "Transitivity of Equality",
+        description: "If x equals y and y equals z, therefore x equals z. A canonical example of using ∴ to introduce a logical conclusion.",
+        symbols: [
+          { symbol: "∴", meaning: "Therefore" },
+          { symbol: "x = y", meaning: "First premise" },
+        ],
+      },
+    ],
     latexCode: "\\therefore",
     htmlEntity: "&there4;",
   },
