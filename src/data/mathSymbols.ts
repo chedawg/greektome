@@ -2437,8 +2437,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Linear Algebra", "Physics"],
     typicalUses: ["Hadamard (element-wise) product", "Solar symbol ⊙ for the Sun in astronomy"],
     relatedSymbols: ["direct-sum", "tensor-product"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Jacques Hadamard", year: 1893, context: "The element-wise (Hadamard) product, often notated with ⊙, bears his name from his work on matrices." },
+    ],
+    equations: [
+      {
+        equation: "(A ⊙ B)ᵢⱼ = aᵢⱼ · bᵢⱼ",
+        name: "Hadamard Product",
+        description: "The element-wise product of two matrices: each entry is the product of the corresponding entries of A and B.",
+        symbols: [
+          { symbol: "⊙", meaning: "Hadamard (element-wise) product" },
+          { symbol: "aᵢⱼ, bᵢⱼ", meaning: "Entries of matrices A and B" },
+        ],
+      },
+    ],
     latexCode: "\\odot",
   },
   {
