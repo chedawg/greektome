@@ -121,7 +121,7 @@ const iconicEquations: IconicEquation[] = [
     year: "1877",
     field: "Statistical Mechanics",
     symbols: [
-      { char: "S", meaning: "Entropy", link: "/latin/s" },
+      { char: "S", meaning: "Entropy", link: "/latin/s-variable" },
       { char: "ln", meaning: "Natural logarithm" },
       { char: "Ω", meaning: "Number of microstates", link: "/letter/omega" },
     ],
