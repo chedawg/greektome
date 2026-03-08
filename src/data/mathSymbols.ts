@@ -1063,7 +1063,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Bertrand Russell", year: 1908, context: "Used ∨ (from Latin 'vel' meaning 'or') in Principia Mathematica." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "¬(p ∨ q) ≡ ¬p ∧ ¬q",
+        name: "De Morgan's Law (Disjunction)",
+        description: "The negation of a disjunction is the conjunction of the negations — the dual of the conjunction form.",
+        symbols: [
+          { symbol: "∨", meaning: "Logical OR" },
+          { symbol: "∧", meaning: "Logical AND" },
+          { symbol: "¬", meaning: "Negation" },
+        ],
+      },
+    ],
     latexCode: "\\vee \\lor",
     htmlEntity: "&or;",
   },
