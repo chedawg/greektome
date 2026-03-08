@@ -190,25 +190,25 @@ const Index = () => {
               to="/symbols"
               className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 active:scale-95"
             >
-              Explore Math Symbols →
+              {t("hero.exploreSymbols")}
             </Link>
             <Link
               to="/quiz"
               className="inline-flex items-center justify-center rounded-full border border-primary/50 bg-primary/5 px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-primary/10 hover:border-primary/70"
             >
-              🧠 Symbol Quiz →
+              {t("hero.symbolQuiz")}
             </Link>
             <Link
               to="/timeline"
               className="inline-flex items-center justify-center rounded-full border border-border px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
             >
-              📜 Timeline →
+              {t("hero.timeline")}
             </Link>
             <Link
               to="/alphabet"
               className="inline-flex items-center justify-center rounded-full border border-border px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
             >
-              Greek Alphabet →
+              {t("hero.greekAlphabet")}
             </Link>
           </motion.div>
 
@@ -220,10 +220,10 @@ const Index = () => {
             className="mt-14 flex justify-center gap-8 md:gap-12"
           >
             {[
-              { num: `${mathSymbols.length}+`, label: "Math Symbols" },
-              { num: "24", label: "Greek Letters" },
-              { num: String(symbolCategories.length), label: "Categories" },
-              { num: "∞", label: "STEM Uses" },
+              { num: `${mathSymbols.length}+`, label: t("stats.mathSymbols") },
+              { num: "24", label: t("stats.greekLetters") },
+              { num: String(symbolCategories.length), label: t("stats.categories") },
+              { num: "∞", label: t("stats.stemUses") },
             ].map((s) => (
               <div key={s.label} className="text-center">
                 <div className="text-3xl md:text-4xl font-bold text-primary font-glyph">{s.num}</div>
