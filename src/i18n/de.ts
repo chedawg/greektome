@@ -199,6 +199,10 @@ const de = {
   footer: {
     tagline: "Das vollständige Nachschlagewerk für jedes Symbol in Mathematik und Wissenschaft.",
     brand: "STEM Symbols",
+    explore: "Entdecken",
+    tools: "Werkzeuge",
+    quickStats: "Kurzstatistik",
+    rights: "Alle Rechte vorbehalten.",
   },
   language: {
     switchLabel: "Sprache",

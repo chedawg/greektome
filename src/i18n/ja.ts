@@ -199,6 +199,10 @@ const ja = {
   footer: {
     tagline: "数学と科学のすべての記号の完全なリファレンス。",
     brand: "STEM Symbols",
+    explore: "探索",
+    tools: "ツール",
+    quickStats: "統計",
+    rights: "全著作権所有。",
   },
   language: {
     switchLabel: "言語",

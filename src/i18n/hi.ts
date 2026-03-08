@@ -199,6 +199,10 @@ const hi = {
   footer: {
     tagline: "गणित और विज्ञान में हर प्रतीक का संपूर्ण संदर्भ।",
     brand: "STEM Symbols",
+    explore: "अन्वेषण",
+    tools: "उपकरण",
+    quickStats: "त्वरित आँकड़े",
+    rights: "सर्वाधिकार सुरक्षित।",
   },
   language: {
     switchLabel: "भाषा",

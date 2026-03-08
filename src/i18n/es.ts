@@ -199,6 +199,10 @@ const es = {
   footer: {
     tagline: "La referencia completa de cada símbolo en matemáticas y ciencia.",
     brand: "STEM Symbols",
+    explore: "Explorar",
+    tools: "Herramientas",
+    quickStats: "Estadísticas",
+    rights: "Todos los derechos reservados.",
   },
   language: {
     switchLabel: "Idioma",
