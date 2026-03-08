@@ -802,58 +802,98 @@ export const greekLetters: GreekLetter[] = [
     unicodeHex: "U+03B9",
     latexCode: "\\iota",
     htmlEntity: "&iota;",
-    description: "Rarely used in STEM notation because it resembles Latin i and the numeral 1. When it does appear, it usually denotes inclusion maps in abstract algebra. The phrase 'not one iota' comes from it being the smallest Greek letter.",
+    description: "The smallest letter of the Greek alphabet by visual prominence. While rarely used as a standalone variable in STEM (due to confusion with i, 1, and l), iota plays crucial roles in abstract algebra as the inclusion map, in quaternion algebra via Hamilton's notation, in set theory for embedding functions, and in transfinite arithmetic. The English idiom 'not one iota' preserves its ancient meaning of 'the absolute minimum.'",
     typicalUses: [
-      "Inclusion map in algebra (ι: A ↪ B)",
-      "Index in some notations",
-      "Rarely used in STEM due to resemblance to i/1",
-      "Iota subscript in Greek philology"
+      "Inclusion map in abstract algebra (ι: A ↪ B)",
+      "Canonical injection in category theory",
+      "Index variable in tensor notation (occasionally)",
+      "Embedding morphism in topology",
+      "Iota subscript in ancient Greek philology",
+      "Quaternion unit (sometimes, after i, j, k)",
+      "Type-theoretic iota operator (Russell's definite description)",
+      "Iota function in APL programming language",
+      "Identity element notation in some algebraic systems"
     ],
-    domainTags: ["math"],
-    formulaExamples: ["ι: A ↪ B (inclusion)", "ι: V → W (embedding)"],
-    audioText: "Iota. Rarely used in STEM but sometimes denotes an inclusion map in abstract algebra.",
+    domainTags: ["math", "CS", "logic"],
+    formulaExamples: ["ι: A ↪ B (inclusion)", "ι: V → W (embedding)", "℩x.P(x) (Russell's iota)", "ι(n) = {0,1,...,n−1} (APL)", "ker(ι) = {0}"],
+    audioText: "Iota. The smallest Greek letter. Used for inclusion maps in algebra. Gives us the phrase 'not one iota.'",
     latinEquivalents: [
-      { char: "i", name: "i (lowercase)", stemUses: ["Imaginary unit (i² = −1)", "Index variable in summations", "Current in electrical circuits (I)", "Unit vector î"] },
-      { char: "I", name: "I (uppercase)", stemUses: ["Electric current", "Moment of inertia", "Identity matrix", "Intensity of light"] }
+      { char: "i", name: "i (lowercase)", stemUses: ["Imaginary unit (i² = −1)", "Index variable in summations", "Current in electrical circuits (I)", "Unit vector î", "Inclination angle"] },
+      { char: "I", name: "I (uppercase)", stemUses: ["Electric current", "Moment of inertia", "Identity matrix", "Intensity of light", "Information (Shannon)"] }
     ],
     equationBreakdowns: [
       {
-        equation: "ι: H → G (inclusion homomorphism)",
-        description: "The inclusion map embeds subgroup H into group G, preserving algebraic structure.",
+        equation: "ι: H ↪ G (inclusion homomorphism)",
+        description: "The inclusion map embeds subgroup H into group G, preserving all algebraic operations — a fundamental morphism in group theory.",
         symbols: [
           { symbol: "ι", meaning: "Inclusion map (injective homomorphism)" },
-          { symbol: "H", meaning: "Subgroup (smaller structure)" },
-          { symbol: "G", meaning: "Ambient group (larger structure)" }
+          { symbol: "H", meaning: "Subgroup (smaller algebraic structure)" },
+          { symbol: "G", meaning: "Ambient group (larger structure containing H)" },
+          { symbol: "↪", meaning: "Injective map — no information is lost" }
+        ]
+      },
+      {
+        equation: "0 → A →^ι B →^π C → 0",
+        description: "A short exact sequence in algebra — ι is the inclusion and π is the projection. Fundamental in homological algebra.",
+        symbols: [
+          { symbol: "0", meaning: "Trivial group (zero object)" },
+          { symbol: "A", meaning: "Subobject (kernel of π)" },
+          { symbol: "ι", meaning: "Inclusion: embeds A into B (injective)" },
+          { symbol: "B", meaning: "Middle object" },
+          { symbol: "π", meaning: "Projection: maps B onto C (surjective)" },
+          { symbol: "C", meaning: "Quotient object (B/A)" }
+        ]
+      },
+      {
+        equation: "℩x.P(x) = 'the unique x such that P(x)'",
+        description: "Russell's iota operator — a logical operator for definite descriptions, foundational to formal logic and philosophy of language.",
+        symbols: [
+          { symbol: "℩", meaning: "Iota operator (definite description)" },
+          { symbol: "x", meaning: "Variable being described" },
+          { symbol: "P(x)", meaning: "Predicate uniquely satisfied by x" }
         ]
       }
     ],
     stemUsageTable: [
       { field: "Abstract Algebra", meaning: "Inclusion map", formula: "ι: A ↪ B" },
-      { field: "Category Theory", meaning: "Natural inclusion functor", formula: "ι: C → D" },
-      { field: "General", meaning: "Minimal/negligible quantity", formula: "(idiomatic, not formulaic)" }
+      { field: "Category Theory", meaning: "Natural inclusion functor", formula: "ι: C → D (fully faithful)" },
+      { field: "Homological Algebra", meaning: "Injection in exact sequences", formula: "0 → A →^ι B →^π C → 0" },
+      { field: "Logic", meaning: "Definite description operator", formula: "℩x.P(x) (Russell's iota)" },
+      { field: "Set Theory", meaning: "Embedding function", formula: "ι: ω → ω₁ (ordinal embedding)" },
+      { field: "APL (Programming)", meaning: "Index generator", formula: "ι(5) = 0 1 2 3 4" },
+      { field: "Topology", meaning: "Continuous inclusion", formula: "ι: X ↪ Y (subspace inclusion)" },
+      { field: "Linguistics", meaning: "Iota subscript (adscript)", formula: "ᾳ, ῃ, ῳ (dative case marker)" }
     ],
     confusionChart: [
       { char: "i", name: "Latin i", difference: "Latin i has a dot (tittle); ι does not" },
       { char: "1", name: "Numeral one", difference: "1 has a flat base/serif; ι is a simple stroke" },
-      { char: "l", name: "Latin l", difference: "Nearly identical in many fonts" },
-      { char: "I", name: "Latin I / Uppercase Iota", difference: "Identical — one of the most ambiguous letter pairs" }
+      { char: "l", name: "Latin l", difference: "Nearly identical in many sans-serif fonts" },
+      { char: "I", name: "Latin I / Uppercase Iota", difference: "Identical — one of the most ambiguous letter pairs in mathematics" },
+      { char: "|", name: "Vertical bar", difference: "The pipe/absolute value symbol is taller and thinner than ι" }
     ],
     timeline: [
-      { year: "~800 BCE", event: "Adopted from Phoenician 'yodh' (hand/arm)", person: "Greeks" },
+      { year: "~1000 BCE", event: "Derived from Phoenician 'yodh' (hand/arm) — the smallest letter", person: "Phoenicians" },
+      { year: "~800 BCE", event: "Adopted into Greek alphabet as Iota", person: "Greeks" },
       { year: "~325 CE", event: "'Not one iota' appears in biblical context (Matthew 5:18)", person: "Biblical tradition" },
-      { year: "Modern", event: "Used in abstract algebra for inclusion maps" }
+      { year: "1905", event: "Russell introduces the iota operator ℩ for definite descriptions", person: "Bertrand Russell" },
+      { year: "1960s", event: "Iota function (ι) becomes a key primitive in APL programming", person: "Kenneth Iverson" },
+      { year: "Modern", event: "ι standardized for inclusion maps in algebraic topology" }
     ],
     contextBridges: [
-      { fromField: "Language", toField: "Mathematics", insight: "'Not one iota' (not the slightest change) parallels the mathematical idea that ι preserves all structure — an inclusion map changes nothing about the embedded object." }
+      { fromField: "Language", toField: "Mathematics", insight: "'Not one iota' (not the slightest change) parallels the mathematical idea that ι preserves all structure — an inclusion map changes nothing about the embedded object, maintaining its identity completely." },
+      { fromField: "Algebra", toField: "Topology", insight: "ι as an algebraic inclusion (subgroup into group) extends to topological inclusion (subspace into space) — the same letter captures 'embedding without distortion' across mathematics." },
+      { fromField: "Logic", toField: "Computer Science", insight: "Russell's ℩ operator influenced type theory and programming language semantics — the concept of 'the unique x satisfying P' is essentially a database query or a find() function." }
     ],
     relatedSymbols: [
-      { char: "ε", slug: "epsilon", relationship: "Both can denote 'small' things — ε quantitatively, ι qualitatively" },
-      { char: "ι", slug: "iota", relationship: "The smallest Greek letter by visual prominence" }
+      { char: "ε", slug: "epsilon", relationship: "Both can denote 'small' things — ε quantitatively (arbitrarily small), ι qualitatively (not one iota)" },
+      { char: "π", slug: "pi", relationship: "π as projection paired with ι as inclusion in exact sequences" },
+      { char: "κ", slug: "kappa", relationship: "Both derived from adjacent Phoenician letters (yodh → iota, kaph → kappa)" }
     ],
-    etymology: "From Phoenician 'yodh' (𐤉), meaning 'hand' or 'arm.' It was the smallest letter in the Semitic alphabet, giving rise to the idiom 'not one iota' (not the slightest bit).",
-    culturalNote: "'Not one jot or tittle' — Jesus' words in Matthew 5:18, where 'jot' is the English translation of 'iota.' This biblical phrase cemented iota's meaning as 'the absolute minimum.' In modern slang, 'I don't care one iota' preserves this 2000-year-old metaphor.",
-    historicalNote: "The phrase 'not one iota of difference' reflects iota's status as the smallest letter — a tiny mark.",
-    funFact: "The 'iota subscript' (ᾳ, ᾳ) in ancient Greek was a tiny ι written below vowels. When manuscripts switched to uppercase, these subscripts were often lost — literally, 'not one iota' survived."
+    etymology: "From Phoenician 'yodh' (𐤉), meaning 'hand' or 'arm.' It was the smallest letter in the Semitic alphabet, giving rise to the idiom 'not one iota' (not the slightest bit). The Latin letter 'j' is a medieval variant of 'i', which itself descends from iota.",
+    culturalNote: "'Not one jot or tittle' — Jesus' words in Matthew 5:18, where 'jot' is the English translation of 'iota.' This biblical phrase cemented iota's meaning as 'the absolute minimum.' The phrase has survived for 2000 years in legal English ('not one iota of evidence'), scientific writing, and everyday speech.",
+    confusionWarning: "ι, i, I, l, 1, and | are all nearly identical in many fonts. This visual ambiguity is why ι is almost never used as a variable in STEM.",
+    historicalNote: "The phrase 'not one iota of difference' reflects iota's status as the smallest Greek letter — a tiny mark that nevertheless carries meaning.",
+    funFact: "The 'iota subscript' (ᾳ, ῃ, ῳ) in ancient Greek was a tiny ι written beneath vowels to mark the dative case. When manuscripts switched to uppercase in medieval times, scribes started writing it alongside the vowel instead (iota adscript). This tiny letter sparked a fierce theological controversy at the Council of Nicaea (325 CE), where the difference between 'homoousios' (same substance) and 'homoiousios' (similar substance) — differing by one iota — split Christianity."
   },
   {
     slug: "kappa",
@@ -1220,34 +1260,56 @@ export const greekLetters: GreekLetter[] = [
     unicodeHex: "U+03BE",
     latexCode: "\\xi",
     htmlEntity: "&xi;",
-    description: "Xi is used as a dummy variable of integration, a random variable in probability, and the extent of reaction in chemistry. The uppercase Ξ is the grand partition function in statistical mechanics. Notoriously difficult to write by hand.",
+    description: "Xi is used as a dummy variable of integration, a random variable in probability, and the extent of reaction in chemistry. The uppercase Ξ is the grand partition function in statistical mechanics. Notoriously the hardest Greek letter to write by hand — many students dread it. In modern physics, ξ denotes coherence lengths and correlation lengths in condensed matter.",
     typicalUses: [
       "Dummy integration variable",
       "Random variable in probability",
       "Extent of reaction in chemistry (ξ)",
       "Grand partition function Ξ",
       "Correlation length in statistical physics",
-      "Coherence length in superconductivity",
+      "Coherence length in superconductivity (BCS ξ₀)",
       "Damping ratio (occasionally, when ζ is taken)",
-      "Bulk viscosity"
+      "Bulk viscosity",
+      "Similarity variable in boundary layers",
+      "Riemann xi function ξ(s)",
+      "Dimensionless coordinate in PDE transforms"
     ],
-    domainTags: ["math", "physics", "chemistry"],
-    formulaExamples: ["∫₀ˣ f(ξ)dξ", "Ξ = Σ e^(−β(Eᵢ−μNᵢ))", "dG = −SdT + VdP + Σμᵢdξ"],
-    audioText: "Xi. Used as a dummy variable of integration and for the extent of reaction in chemistry.",
+    domainTags: ["math", "physics", "chemistry", "engineering"],
+    formulaExamples: ["∫₀ˣ f(ξ)dξ", "Ξ = Σ e^(−β(Eᵢ−μNᵢ))", "dG = −SdT + VdP + Σμᵢdξ", "G(r) ~ e^(−r/ξ)", "ξ(s) = ½s(s−1)π^(−s/2)Γ(s/2)ζ(s)"],
+    audioText: "Xi. Used as a dummy variable of integration and for the extent of reaction in chemistry. The hardest Greek letter to write.",
     latinEquivalents: [
       { char: "x", name: "x (lowercase)", stemUses: ["Position / displacement", "Independent variable", "Unknown in algebra", "Mole fraction in chemistry"] },
-      { char: "X", name: "X (uppercase)", stemUses: ["Random variable in probability", "Reactance in electrical engineering", "Mole fraction (sometimes)"] }
+      { char: "X", name: "X (uppercase)", stemUses: ["Random variable in probability", "Reactance in electrical engineering", "Mole fraction (sometimes)", "Feature matrix in ML"] }
     ],
     equationBreakdowns: [
       {
         equation: "Ξ = Σ_{N=0}^{∞} Σᵢ e^{−β(Eᵢ − μN)}",
-        description: "The grand partition function — sums over all particle numbers and energy states in the grand canonical ensemble.",
+        description: "The grand partition function — sums over all particle numbers and energy states in the grand canonical ensemble, encoding thermodynamics of open systems.",
         symbols: [
           { symbol: "Ξ", meaning: "Grand partition function" },
           { symbol: "β", meaning: "Inverse temperature = 1/(k_BT)" },
           { symbol: "Eᵢ", meaning: "Energy of microstate i" },
           { symbol: "μ", meaning: "Chemical potential" },
           { symbol: "N", meaning: "Particle number" }
+        ]
+      },
+      {
+        equation: "nᵢ(ξ) = nᵢ₀ + νᵢξ",
+        description: "The extent of reaction — ξ measures how far a chemical reaction has progressed from reactants toward products.",
+        symbols: [
+          { symbol: "nᵢ(ξ)", meaning: "Moles of species i at extent ξ" },
+          { symbol: "nᵢ₀", meaning: "Initial moles of species i" },
+          { symbol: "νᵢ", meaning: "Stoichiometric coefficient (+products, −reactants)" },
+          { symbol: "ξ", meaning: "Extent of reaction (mol) — 0 at start, advances as reaction proceeds" }
+        ]
+      },
+      {
+        equation: "G(r) ~ e^{−r/ξ} as T → Tᶜ, ξ → ∞",
+        description: "Near a phase transition, the correlation length ξ diverges — fluctuations extend over larger and larger scales.",
+        symbols: [
+          { symbol: "G(r)", meaning: "Correlation function at distance r" },
+          { symbol: "ξ", meaning: "Correlation length — characteristic scale of order" },
+          { symbol: "Tᶜ", meaning: "Critical temperature (phase transition point)" }
         ]
       }
     ],
@@ -1257,32 +1319,41 @@ export const greekLetters: GreekLetter[] = [
       { field: "Chemistry", meaning: "Extent of reaction", formula: "nᵢ = nᵢ₀ + νᵢξ" },
       { field: "Statistical Mechanics", meaning: "Grand partition function", formula: "Ξ = Σ e^{−β(E−μN)}" },
       { field: "Condensed Matter", meaning: "Correlation length", formula: "G(r) ~ e^{−r/ξ}" },
-      { field: "Superconductivity", meaning: "Coherence length", formula: "ξ = ℏv_F/(πΔ)" }
+      { field: "Superconductivity", meaning: "Coherence length", formula: "ξ₀ = ℏv_F/(πΔ)" },
+      { field: "Number Theory", meaning: "Riemann xi function", formula: "ξ(s) = ½s(s−1)π^{−s/2}Γ(s/2)ζ(s)" },
+      { field: "Fluid Dynamics", meaning: "Similarity variable", formula: "ξ = y/√(νt) (Blasius)" },
+      { field: "PDEs", meaning: "Characteristic coordinate", formula: "ξ = x − ct, η = x + ct" }
     ],
     confusionChart: [
       { char: "ξ", name: "Xi", difference: "Three-stroke squiggle — the hardest Greek letter to draw" },
       { char: "ζ", name: "Zeta", difference: "ζ is smoother with fewer strokes; ξ has three horizontal bends" },
       { char: "ε", name: "Epsilon", difference: "ε is open on the right; ξ has a descending tail" },
-      { char: "3", name: "Numeral 3", difference: "A backwards 3 with extra strokes can look like ξ" }
+      { char: "3", name: "Numeral 3", difference: "A backwards 3 with extra strokes can look like ξ" },
+      { char: "ς", name: "Final sigma", difference: "ς has a simpler S-curve; ξ has more structure" }
     ],
     timeline: [
       { year: "~800 BCE", event: "From Phoenician 'samekh' (support/pillar)", person: "Phoenicians" },
-      { year: "1900s", event: "ξ adopted for dummy integration variables in analysis" },
-      { year: "1902", event: "Ξ (grand canonical ensemble) formalized", person: "J. Willard Gibbs" },
+      { year: "1850s", event: "ξ adopted for dummy integration variables in Cauchy's analysis", person: "Augustin-Louis Cauchy" },
+      { year: "1902", event: "Ξ (grand canonical ensemble) formalized in statistical mechanics", person: "J. Willard Gibbs" },
+      { year: "1957", event: "ξ used for coherence length in BCS superconductivity theory", person: "Bardeen, Cooper, Schrieffer" },
       { year: "2021", event: "WHO skips 'Xi' in COVID variant naming to avoid confusion with surname", person: "WHO" }
     ],
     contextBridges: [
-      { fromField: "Mathematics", toField: "Chemistry", insight: "ξ as a dummy variable (a placeholder) in integration parallels ξ as 'extent of reaction' — both measure how far along a process has progressed." }
+      { fromField: "Mathematics", toField: "Chemistry", insight: "ξ as a dummy variable (a placeholder) in integration parallels ξ as 'extent of reaction' — both measure how far along a process has progressed from its starting point." },
+      { fromField: "Chemistry", toField: "Physics", insight: "ξ as extent of reaction measures how far a chemical process has advanced. In condensed matter, ξ as correlation length measures how far order extends through a material — both are 'how far does this effect reach?'" },
+      { fromField: "Statistical Mechanics", toField: "Quantum Physics", insight: "The grand partition function Ξ encodes thermodynamics of open systems — it bridges statistical mechanics and quantum field theory where particle number fluctuates." }
     ],
     relatedSymbols: [
-      { char: "ζ", slug: "zeta", relationship: "Visually similar; both used in analysis contexts" },
-      { char: "ε", slug: "epsilon", relationship: "Both used as 'generic variables' in analysis" },
-      { char: "μ", slug: "mu", relationship: "Chemical potential μ appears alongside ξ in thermodynamics" }
+      { char: "ζ", slug: "zeta", relationship: "Visually similar; ξ(s) is related to ζ(s) via the Riemann xi function" },
+      { char: "ε", slug: "epsilon", relationship: "Both used as 'generic variables' in mathematical analysis" },
+      { char: "μ", slug: "mu", relationship: "Chemical potential μ appears alongside ξ in thermodynamic relations" },
+      { char: "ν", slug: "nu", relationship: "Stoichiometric coefficients ν paired with extent ξ in chemistry" }
     ],
-    etymology: "From Phoenician 'samekh' (𐤎), meaning 'support' or 'prop' — possibly depicting a pillar or fish skeleton.",
-    culturalNote: "The WHO famously skipped 'Xi' when naming COVID-19 variants (after Nu) to 'avoid stigma against any cultural, social, national, regional, professional, or ethnic group' — Xi Jinping being the obvious concern. This made Xi the most politically controversial Greek letter.",
-    confusionWarning: "ξ is one of the hardest Greek letters to draw. Practice: start at top, squiggle down in three strokes.",
-    funFact: "The WHO skipped two Greek letters in COVID variant naming: 'Nu' (too similar to 'new') and 'Xi' (a common surname). This diplomatic decision introduced millions to Greek alphabet politics."
+    etymology: "From Phoenician 'samekh' (𐤎), meaning 'support' or 'prop' — possibly depicting a pillar or fish skeleton. The complex shape of ξ may have evolved from the need to distinguish it from similar-looking letters.",
+    culturalNote: "The WHO famously skipped 'Xi' when naming COVID-19 variants (after Nu) to 'avoid stigma against any cultural, social, national, regional, professional, or ethnic group' — the concern about Xi Jinping's surname being obvious. This made Xi arguably the most politically controversial Greek letter in history.",
+    confusionWarning: "ξ is one of the hardest Greek letters to draw. Tip: start at the top with a small horizontal curve, zigzag down through a middle bump, then sweep the tail below the baseline.",
+    historicalNote: "The grand canonical ensemble, using Ξ, was developed by Gibbs in his 1902 masterwork 'Elementary Principles in Statistical Mechanics.'",
+    funFact: "The WHO skipped two Greek letters in COVID variant naming: 'Nu' (too similar to 'new') and 'Xi' (a common surname). This diplomatic decision introduced millions of people to Greek alphabet politics and made ξ the most googled Greek letter of 2021."
   },
   {
     slug: "omicron",
@@ -1295,46 +1366,83 @@ export const greekLetters: GreekLetter[] = [
     unicodeHex: "U+03BF",
     latexCode: "o (no special command)",
     htmlEntity: "&omicron;",
-    description: "The least used Greek letter in STEM because it is indistinguishable from Latin O and the numeral 0. Big-O notation O(n) uses the Latin letter O, not omicron. It gained global fame as a COVID-19 variant name.",
+    description: "The least used Greek letter in STEM because it is indistinguishable from Latin O and the numeral 0. Big-O notation O(n) uses the Latin letter O, not omicron. Despite its rarity in formulas, omicron plays a crucial role in the history of zero, asymptotic analysis, and gained unprecedented global fame as a COVID-19 variant name in 2021.",
     typicalUses: [
       "Rarely used — identical to Latin O and numeral 0",
-      "Big-O notation uses Latin O, not omicron",
-      "COVID-19 variant naming (WHO)",
-      "Order of magnitude (sometimes)"
+      "Big-O notation uses Latin O, not omicron (O(n²))",
+      "Little-o notation for asymptotic dominance (o(1))",
+      "Order of magnitude (sometimes in older texts)",
+      "COVID-19 variant naming (WHO, 2021)",
+      "Historical: Greek numeral for 70 (with overline)",
+      "Omicron Persei (star naming system — Bayer designation)",
+      "Occasionally in formal logic as a variable"
     ],
-    domainTags: ["math"],
-    formulaExamples: ["O(n log n) — uses Latin O, not ο", "o(1) — little-o notation"],
-    audioText: "Omicron. Rarely used in STEM because it looks identical to the Latin letter O.",
+    domainTags: ["math", "CS"],
+    formulaExamples: ["O(n log n) — uses Latin O, not ο", "o(1) — little-o notation", "f(x) = O(g(x)) as x → ∞", "f(x) = o(g(x)) ⟺ lim f/g = 0", "Ο Persei (Bayer star designation)"],
+    audioText: "Omicron. Means 'small o' in Greek. Rarely used in STEM because it looks identical to Latin O and zero.",
     latinEquivalents: [
-      { char: "o", name: "o (lowercase)", stemUses: ["Little-o notation in analysis", "Orbitals in chemistry (rarely)"] },
-      { char: "O", name: "O (uppercase)", stemUses: ["Big-O notation O(n²) for algorithmic complexity", "Oxygen (element)", "Origin of coordinate system"] }
+      { char: "o", name: "o (lowercase)", stemUses: ["Little-o notation in analysis (f = o(g))", "Orbitals in chemistry (rarely)", "Order of an element in group theory"] },
+      { char: "O", name: "O (uppercase)", stemUses: ["Big-O notation O(n²) for algorithmic complexity", "Oxygen (element)", "Origin of coordinate system", "Orthogonal group O(n)"] }
     ],
-    equationBreakdowns: [],
+    equationBreakdowns: [
+      {
+        equation: "f(x) = O(g(x)) as x → ∞",
+        description: "Big-O notation — f grows no faster than g asymptotically. Technically uses Latin O, but conceptually connected to omicron's legacy.",
+        symbols: [
+          { symbol: "f(x)", meaning: "The function whose growth we're bounding" },
+          { symbol: "O(g(x))", meaning: "Upper bound class: |f(x)| ≤ C|g(x)| for large x" },
+          { symbol: "C", meaning: "Some positive constant (doesn't matter which)" },
+          { symbol: "x → ∞", meaning: "As the input grows without bound" }
+        ]
+      },
+      {
+        equation: "f(x) = o(g(x)) ⟺ lim_{x→∞} f(x)/g(x) = 0",
+        description: "Little-o notation — f grows strictly slower than g. Stronger than Big-O.",
+        symbols: [
+          { symbol: "f(x)", meaning: "The dominated function" },
+          { symbol: "o(g(x))", meaning: "Strict upper bound: f is negligible compared to g" },
+          { symbol: "lim → 0", meaning: "The ratio vanishes — f is infinitely smaller than g" }
+        ]
+      }
+    ],
     stemUsageTable: [
-      { field: "Computer Science", meaning: "Big-O complexity (Latin O)", formula: "O(n log n)" },
-      { field: "Analysis", meaning: "Little-o (Latin o)", formula: "f(x) = o(g(x))" },
-      { field: "General", meaning: "Almost never used as Greek omicron", formula: "—" }
+      { field: "Computer Science", meaning: "Big-O complexity (Latin O)", formula: "O(n log n), O(n²), O(2ⁿ)" },
+      { field: "Analysis", meaning: "Little-o asymptotic", formula: "f(x) = o(g(x)) ⟹ f/g → 0" },
+      { field: "Analysis", meaning: "Big-O asymptotic bound", formula: "f(x) = O(g(x)): |f| ≤ C|g|" },
+      { field: "Astronomy", meaning: "Bayer star designation", formula: "ο Persei, ο Ceti (Mira)" },
+      { field: "Greek Numerals", meaning: "Numeral 70", formula: "ο' = 70 (with keraia mark)" },
+      { field: "Complexity Theory", meaning: "Theta notation (tight bound)", formula: "Θ(n) ⊂ O(n) (Theta uses Θ, not O)" }
     ],
     confusionChart: [
-      { char: "O", name: "Latin O", difference: "Literally identical — this is why omicron is avoided" },
-      { char: "0", name: "Zero", difference: "0 may have a diagonal slash (Ø) to distinguish from O/ο" },
-      { char: "ω", name: "Omega", difference: "Omicron is the 'small o'; omega is the 'big o' — different sounds in ancient Greek" }
+      { char: "O", name: "Latin O", difference: "Literally identical — this is why omicron is avoided in STEM" },
+      { char: "0", name: "Zero", difference: "0 may have a diagonal slash (Ø) or dot to distinguish from O/ο" },
+      { char: "ω", name: "Omega", difference: "Omicron is the 'small o' (o mikron); omega is the 'big o' (o mega) — different sounds in ancient Greek" },
+      { char: "Θ", name: "Theta", difference: "Θ has a horizontal crossbar; O/ο does not" },
+      { char: "Φ", name: "Phi", difference: "Φ has a vertical line through it; ο is an empty circle" }
     ],
     timeline: [
-      { year: "~800 BCE", event: "Adopted from Phoenician 'ayin' (eye)", person: "Greeks" },
+      { year: "~800 BCE", event: "Adopted from Phoenician 'ayin' (eye) — a circular pictogram", person: "Greeks" },
+      { year: "~400 BCE", event: "Greek numerical system assigns ο = 70", person: "Attic/Ionic Greeks" },
+      { year: "1894", event: "Big-O notation introduced using Latin O (not omicron)", person: "Paul Bachmann" },
+      { year: "1909", event: "Little-o notation introduced alongside Big-O", person: "Edmund Landau" },
+      { year: "1603", event: "Bayer uses ο for star designations (Uranometria)", person: "Johann Bayer" },
       { year: "2021", event: "Omicron becomes globally famous as COVID-19 variant B.1.1.529", person: "WHO" }
     ],
     contextBridges: [
-      { fromField: "Linguistics", toField: "Mathematics", insight: "Omicron means 'little o' and omega means 'big o' — this size distinction is echoed in Big-O vs little-o notation in algorithmic analysis, though both use Latin O." }
+      { fromField: "Linguistics", toField: "Mathematics", insight: "Omicron means 'little o' and omega means 'big o' — this size distinction is echoed in Big-O vs little-o notation in algorithmic analysis, though both use Latin O. The Greek naming convention anticipates the mathematical concept by 2400 years." },
+      { fromField: "Astronomy", toField: "Mathematics", insight: "Bayer designations use omicron for the 15th-brightest star in a constellation. Mira (ο Ceti) was the first recognized variable star — its discovery in 1596 launched stellar variability studies." },
+      { fromField: "Computer Science", toField: "Mathematics", insight: "Big-O notation O(n²) bounds algorithm runtime, while big-Θ notation Θ(n) gives tight bounds. The notation system evolved from pure mathematical analysis to become the universal language of computational efficiency." }
     ],
     relatedSymbols: [
-      { char: "ω", slug: "omega", relationship: "Omicron = 'small o' vs omega = 'big o' in ancient Greek" },
-      { char: "O", slug: "omicron", relationship: "Latin O took over all STEM roles that omicron would fill" }
+      { char: "ω", slug: "omega", relationship: "Omicron = 'small o' vs omega = 'big o' in ancient Greek — the long/short vowel distinction" },
+      { char: "Θ", slug: "theta", relationship: "Θ(n) tight-bound notation vs O(n) upper-bound notation in CS" },
+      { char: "π", slug: "pi", relationship: "Adjacent in the Greek alphabet — π inherited all the mathematical glory omicron missed" }
     ],
-    etymology: "From Phoenician 'ayin' (𐤏), meaning 'eye.' The name omicron literally means 'small o' (ο μικρόν) — distinguishing it from omega (ω μέγα, 'big o').",
-    culturalNote: "Before November 2021, omicron was the most obscure Greek letter — unknown outside linguistics and classics departments. The COVID-19 Omicron variant made it a household word overnight, arguably making it the most famous Greek letter among the general public.",
-    historicalNote: "Omicron means 'small o' (o-mikron) as opposed to omega which means 'big o' (o-mega).",
-    funFact: "Omicron went from the least recognized Greek letter to one of the most searched words on the internet in 48 hours when the WHO designated the Omicron variant in November 2021. Google Trends showed a 10,000% spike."
+    etymology: "From Phoenician 'ayin' (𐤏), meaning 'eye.' The name omicron literally means 'small o' (ο μικρόν) — distinguishing it from omega (ω μέγα, 'big o'). The circular shape preserves the eye pictogram across 3000 years.",
+    culturalNote: "Before November 2021, omicron was the most obscure Greek letter — unknown outside linguistics and classics departments. The COVID-19 Omicron variant (B.1.1.529) made it a household word overnight, demonstrating how a pandemic could turn a forgotten letter into global vocabulary. Ironically, the most unused letter in STEM became the most spoken.",
+    confusionWarning: "Omicron is virtually never used in STEM notation because it's indistinguishable from Latin O and numeral 0.",
+    historicalNote: "Omicron means 'small o' (o-mikron) as opposed to omega which means 'big o' (o-mega). Big-O notation uses Latin O, established by Bachmann in 1894.",
+    funFact: "Omicron went from the least recognized Greek letter to one of the most searched words on the internet in 48 hours when the WHO designated the Omicron variant in November 2021. Google Trends showed a 10,000%+ spike. It's also the only Greek letter with no dedicated LaTeX command — you just type 'o'."
   },
   {
     slug: "pi",
@@ -1722,57 +1830,94 @@ export const greekLetters: GreekLetter[] = [
     unicodeHex: "U+03C5",
     latexCode: "\\upsilon",
     htmlEntity: "&upsilon;",
-    description: "Mainly seen in particle physics for the upsilon meson (Υ), a bound state of bottom quark and antiquark. Its discovery confirmed the bottom quark. Rarely used elsewhere due to similarity with Latin u, v, and ν.",
+    description: "Mainly known for the upsilon meson (Υ), a bound state of bottom quark and antiquark whose discovery confirmed the existence of the bottom (beauty) quark — the fifth quark. In linguistics, upsilon is the ancestor of Latin U, V, W, Y, and F. Despite its limited STEM use, it occupies a pivotal position in the story of matter and the Standard Model.",
     typicalUses: [
       "Upsilon meson Υ(bb̄) in particle physics",
-      "Rarely used elsewhere in STEM",
-      "Sometimes for specific volume in older texts",
-      "Occasionally as a generic function variable"
+      "Specific volume in older thermodynamic texts (υ = V/m)",
+      "Occasionally for velocity (in fluid dynamics, to avoid v/ν confusion)",
+      "Generic function variable when other letters are exhausted",
+      "Four-velocity in special relativity (uᵘ, sometimes written υ)",
+      "Frequency in some European physics traditions",
+      "Astronomical object naming (Υ Andromedae — planetary system)"
     ],
-    domainTags: ["physics"],
-    formulaExamples: ["Υ(1S): mass ≈ 9.46 GeV/c²", "Υ(bb̄) — bottom-antibottom bound state"],
-    audioText: "Upsilon. Mainly seen in particle physics for the upsilon meson.",
+    domainTags: ["physics", "astronomy"],
+    formulaExamples: ["Υ(1S): mass ≈ 9.46 GeV/c²", "Υ(bb̄) — bottom-antibottom bound state", "Υ → e⁺e⁻ (leptonic decay)", "υ = V/m (specific volume)", "Υ(4S) → B⁰B̄⁰ (B-factory)"],
+    audioText: "Upsilon. Known for the upsilon meson in particle physics. Ancestor of Latin letters U, V, W, and Y.",
     latinEquivalents: [
-      { char: "u", name: "u (lowercase)", stemUses: ["Velocity component (x-direction, in fluid dynamics)", "Atomic mass unit (u ≈ 1.661×10⁻²⁷ kg)", "Internal energy per unit mass"] },
-      { char: "U", name: "U (uppercase)", stemUses: ["Internal energy (thermodynamics)", "Potential energy", "Uranium (element)", "Unitary matrix"] }
+      { char: "u", name: "u (lowercase)", stemUses: ["Velocity component (x-direction in fluid dynamics)", "Atomic mass unit (u ≈ 1.661×10⁻²⁷ kg)", "Internal energy per unit mass", "Displacement (elasticity)"] },
+      { char: "U", name: "U (uppercase)", stemUses: ["Internal energy (thermodynamics)", "Potential energy", "Uranium (element)", "Unitary matrix U(n)", "CKM matrix element"] },
+      { char: "V", name: "V (uppercase)", stemUses: ["Volume", "Voltage / electric potential", "Volt (unit)"] },
+      { char: "Y", name: "Y (uppercase)", stemUses: ["Young's modulus (Y or E)", "Hypercharge in particle physics", "Yttrium (element)"] }
     ],
     equationBreakdowns: [
       {
         equation: "Υ(1S) → e⁺e⁻ or μ⁺μ⁻",
-        description: "The upsilon meson can decay into lepton-antilepton pairs — a key signature used to discover it.",
+        description: "The upsilon meson decays into lepton-antilepton pairs via the electromagnetic force — a key signature used to discover and study it.",
         symbols: [
-          { symbol: "Υ(1S)", meaning: "Ground state upsilon meson (bb̄ bound state)" },
-          { symbol: "e⁺e⁻", meaning: "Electron-positron pair" },
-          { symbol: "μ⁺μ⁻", meaning: "Muon-antimuon pair" }
+          { symbol: "Υ(1S)", meaning: "Ground state upsilon meson (bb̄ bound state, mass ≈ 9.46 GeV/c²)" },
+          { symbol: "e⁺e⁻", meaning: "Electron-positron pair (leptonic decay)" },
+          { symbol: "μ⁺μ⁻", meaning: "Muon-antimuon pair (alternative leptonic channel)" }
+        ]
+      },
+      {
+        equation: "Υ(4S) → B⁰B̄⁰ — the B-factory reaction",
+        description: "The Υ(4S) resonance sits just above the threshold for producing B-meson pairs, making it the ideal 'B-factory' for studying CP violation.",
+        symbols: [
+          { symbol: "Υ(4S)", meaning: "Fourth excited state of upsilon (mass ≈ 10.58 GeV/c²)" },
+          { symbol: "B⁰", meaning: "Neutral B-meson (contains a bottom quark)" },
+          { symbol: "B̄⁰", meaning: "Anti-B-meson (contains an anti-bottom quark)" }
+        ]
+      },
+      {
+        equation: "E_binding(Υ) = 2m_b − m_Υ ≈ 1.1 GeV",
+        description: "The binding energy of the bb̄ system — reveals the strength of the strong force at the scale of heavy quarks.",
+        symbols: [
+          { symbol: "E_binding", meaning: "Energy holding the quarks together" },
+          { symbol: "m_b", meaning: "Bottom quark mass (≈ 4.18 GeV/c²)" },
+          { symbol: "m_Υ", meaning: "Upsilon meson mass (≈ 9.46 GeV/c²)" }
         ]
       }
     ],
     stemUsageTable: [
-      { field: "Particle Physics", meaning: "Upsilon meson", formula: "Υ(1S): mass ≈ 9.46 GeV/c²" },
-      { field: "Particle Physics", meaning: "Bottom quark confirmation", formula: "Υ = bb̄ bound state" },
-      { field: "Thermodynamics", meaning: "Specific volume (rare)", formula: "υ = V/m (older notation)" }
+      { field: "Particle Physics", meaning: "Upsilon meson (bb̄)", formula: "Υ(1S): mass ≈ 9.46 GeV/c²" },
+      { field: "Particle Physics", meaning: "B-factory production", formula: "Υ(4S) → B⁰B̄⁰" },
+      { field: "Particle Physics", meaning: "Bottom quark confirmation", formula: "Υ = bb̄ bound state (discovered 1977)" },
+      { field: "QCD", meaning: "Heavy quarkonium spectroscopy", formula: "Υ(1S), Υ(2S), Υ(3S) — excited states" },
+      { field: "Thermodynamics", meaning: "Specific volume (older notation)", formula: "υ = V/m = 1/ρ" },
+      { field: "Astronomy", meaning: "Star/system naming", formula: "Υ Andromedae (exoplanetary system)" },
+      { field: "Linguistics", meaning: "Ancestor of five Latin letters", formula: "Υ → U, V, W, Y, F" }
     ],
     confusionChart: [
-      { char: "ν", name: "Nu", difference: "ν is V-shaped; υ is U-shaped (rounder bottom)" },
-      { char: "v", name: "Latin v", difference: "v has a sharp point; υ is rounded" },
-      { char: "u", name: "Latin u", difference: "u and υ are nearly identical in many fonts" },
-      { char: "Y", name: "Latin Y", difference: "Uppercase Υ and Y look very similar" }
+      { char: "ν", name: "Nu", difference: "ν is V-shaped with a sharp point; υ is U-shaped with a rounded bottom" },
+      { char: "v", name: "Latin v", difference: "v has a sharp point; υ is rounded — but nearly identical in many fonts" },
+      { char: "u", name: "Latin u", difference: "u and υ are virtually identical in most modern typefaces" },
+      { char: "Y", name: "Latin Y", difference: "Uppercase Υ and Y are very similar — Y descends from Υ historically" },
+      { char: "γ", name: "Gamma", difference: "γ dips below baseline; υ sits on it" }
     ],
     timeline: [
-      { year: "~800 BCE", event: "From Phoenician 'waw' (hook)", person: "Phoenicians" },
-      { year: "1977", event: "Υ meson discovered at Fermilab, confirming bottom quark", person: "Leon Lederman et al." }
+      { year: "~1000 BCE", event: "Derived from Phoenician 'waw' (hook/nail)", person: "Phoenicians" },
+      { year: "~700 BCE", event: "Etruscans borrow Υ, eventually producing Latin V, then U, W, Y, F", person: "Etruscans/Romans" },
+      { year: "1977", event: "Υ meson discovered at Fermilab, confirming the bottom quark", person: "Leon Lederman et al." },
+      { year: "1977", event: "False alarm: 'Oops-Leon' bump at 6 GeV retracted weeks before real discovery", person: "Leon Lederman" },
+      { year: "1999", event: "Υ(4S) used at B-factories (BaBar, Belle) to study CP violation", person: "SLAC & KEK" },
+      { year: "2001", event: "CP violation in B-meson system confirmed using Υ(4S) decays", person: "BaBar & Belle (Nobel 2008)" }
     ],
     contextBridges: [
-      { fromField: "Particle Physics", toField: "Cosmology", insight: "The upsilon meson's existence confirmed the third generation of quarks — essential for understanding matter-antimatter asymmetry and why the universe has any matter at all." }
+      { fromField: "Particle Physics", toField: "Cosmology", insight: "The upsilon meson's existence confirmed the third generation of quarks — essential for CP violation, which explains the matter-antimatter asymmetry and ultimately why the universe has any matter at all." },
+      { fromField: "Particle Physics", toField: "QCD", insight: "Υ spectroscopy (Υ(1S), Υ(2S), Υ(3S)...) provides precision tests of QCD — the spacing of these excited states maps the strong force potential between heavy quarks, analogous to hydrogen's spectral lines for electromagnetism." },
+      { fromField: "Linguistics", toField: "Typography", insight: "Upsilon is the most genealogically productive Greek letter: it spawned Latin U, V, W, Y, and (via Etruscan digamma) F. Five of the 26 English letters trace back to this single Greek ancestor." }
     ],
     relatedSymbols: [
-      { char: "ν", slug: "nu", relationship: "Visually very similar — often confused" },
-      { char: "μ", slug: "mu", relationship: "Upsilon decays into muon pairs (Υ → μ⁺μ⁻)" }
+      { char: "ν", slug: "nu", relationship: "Visually very similar — the most commonly confused Greek letter pair" },
+      { char: "μ", slug: "mu", relationship: "Upsilon decays into muon pairs (Υ → μ⁺μ⁻)" },
+      { char: "β", slug: "beta", relationship: "Bottom quark was predicted by extending the α/β/γ pattern to a third generation" },
+      { char: "ψ", slug: "psi", relationship: "J/ψ meson (cc̄) is the charm analog of Υ (bb̄) — both are heavy quarkonium" }
     ],
-    etymology: "From Phoenician 'waw' (𐤅), meaning 'hook' or 'nail.' The name 'upsilon' means 'simple u' (ύ ψιλόν) — distinguishing it from diphthongs.",
-    culturalNote: "Leon Lederman initially called the upsilon meson 'Oops-Leon' (a pun on his name and 'upsilon') after a false discovery claim was retracted — before the real particle was confirmed shortly after.",
-    confusionWarning: "υ (upsilon) is easily confused with ν (nu), v (Latin v), and u (Latin u). Context is essential.",
-    funFact: "Lederman's team initially announced the discovery of the Υ as a bump at 6 GeV — which turned out to be a statistical fluctuation. The real Υ was found weeks later at 9.46 GeV. The false alarm was nicknamed the 'Oops-Leon' particle."
+    etymology: "From Phoenician 'waw' (𐤅), meaning 'hook' or 'nail.' The name 'upsilon' means 'simple u' (ύ ψιλόν) — distinguishing it from diphthongs that sounded similar. It's the most genealogically productive Greek letter, spawning five Latin letters: U, V, W, Y, and (indirectly) F.",
+    culturalNote: "Leon Lederman initially nicknamed the upsilon meson 'Oops-Leon' (a pun on his name and 'upsilon') after a false discovery claim at 6 GeV was retracted — before the real particle was confirmed at 9.46 GeV weeks later. The name became a cautionary tale about premature announcements in physics. Lederman later won the Nobel Prize (1988) for the muon neutrino, not the upsilon.",
+    confusionWarning: "υ (upsilon) is easily confused with ν (nu), v (Latin v), and u (Latin u). In handwriting, make υ distinctly rounded at the bottom. The mnemonic: 'upsilon is U-shaped.'",
+    historicalNote: "The Υ meson discovery at Fermilab in 1977 by Lederman's team confirmed the existence of the bottom (beauty) quark — the fifth of six quarks in the Standard Model.",
+    funFact: "Upsilon is the ancestor of FIVE modern Latin letters: U (from V, which came from Υ), V (the original Latin form of Υ), W ('double U'), Y (borrowed directly from Υ by the Romans), and F (via the Etruscan adaptation of digamma, itself related to waw/Υ). No other Greek letter has been so prolific in spawning descendants."
   },
   {
     slug: "phi",
