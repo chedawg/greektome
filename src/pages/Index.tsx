@@ -448,16 +448,16 @@ const Index = () => {
               ∂ ∫ ∇ ∑ ∏ ∀ ∃ ∈ ∪ ∩ ⊂ ⊕ ≡ ≈ ∞ √
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              {mathSymbols.length}+ Symbols. One Reference.
+              {t("sections.catalogueTitle", { count: mathSymbols.length })}
             </h2>
             <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-              Search, filter, and explore every mathematical operator, relation, and notation — with LaTeX codes, history, and equation breakdowns.
+              {t("sections.catalogueSubtitle")}
             </p>
             <Link
               to="/symbols"
               className="inline-flex items-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 active:scale-95"
             >
-              Browse the full catalogue →
+              {t("sections.browseCatalogue")}
             </Link>
           </motion.div>
         </div>
