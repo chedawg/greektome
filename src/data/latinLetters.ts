@@ -273,7 +273,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("t", { latex: "t", mathJax: "t", lean: "t", ascii: "t" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Galileo Galilei", year: 1638, context: "Used time as the independent variable in kinematic equations in Discorsi, establishing t for time in physics." },
+      { person: "Isaac Newton", year: 1687, context: "Made time the fundamental parameter in his laws of motion, writing positions and velocities as functions of t." },
+      { person: "William Sealy Gosset", year: 1908, context: "Introduced the t-distribution and t-test under the pseudonym 'Student', giving T its statistical meaning." },
+    ],
   },
   {
     slug: "a-variable",
