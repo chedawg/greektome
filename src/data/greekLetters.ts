@@ -405,6 +405,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "f(x)", meaning: "Any continuous function" },
           { symbol: "f(a)", meaning: "The value 'sifted' out by the delta" }
         ]
+      },
+      {
+        equation: "δS = 0 → Euler-Lagrange: ∂L/∂q − d/dt(∂L/∂q̇) = 0",
+        description: "Hamilton's principle of stationary action — physical systems follow paths where the action S = ∫L dt is extremized, yielding the Euler-Lagrange equation.",
+        symbols: [
+          { symbol: "δS", meaning: "Variation of the action (first-order change)" },
+          { symbol: "L", meaning: "Lagrangian = T − V (kinetic minus potential energy)" },
+          { symbol: "q", meaning: "Generalized coordinate (position-like variable)" },
+          { symbol: "q̇", meaning: "Time derivative of q (velocity-like variable)" }
+        ]
       }
     ],
     stemUsageTable: [
@@ -497,6 +507,15 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "ΔL", meaning: "Change in length" },
           { symbol: "L₀", meaning: "Original length" }
         ]
+      },
+      {
+        equation: "c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s",
+        description: "The speed of light derived from electromagnetic constants — Maxwell's triumph, showing light is an electromagnetic wave.",
+        symbols: [
+          { symbol: "c", meaning: "Speed of light in vacuum" },
+          { symbol: "μ₀", meaning: "Permeability of free space (magnetic constant)" },
+          { symbol: "ε₀", meaning: "Permittivity of free space ≈ 8.854 × 10⁻¹² F/m" }
+        ]
       }
     ],
     stemUsageTable: [
@@ -583,6 +602,15 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "ωₙ", meaning: "Natural frequency" },
           { symbol: "ωd", meaning: "Damped frequency = ωₙ√(1−ζ²)" }
         ]
+      },
+      {
+        equation: "ζ(2) = 1 + 1/4 + 1/9 + 1/16 + ⋯ = π²/6",
+        description: "The Basel problem — Euler's legendary 1735 proof that the sum of reciprocal squares equals π²/6, connecting number theory to geometry.",
+        symbols: [
+          { symbol: "ζ(2)", meaning: "Zeta function at s = 2" },
+          { symbol: "1/n²", meaning: "Reciprocal of perfect squares (1, 1/4, 1/9, ...)" },
+          { symbol: "π²/6", meaning: "≈ 1.6449 — pi appears from seemingly unrelated arithmetic" }
+        ]
       }
     ],
     stemUsageTable: [
@@ -664,6 +692,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "τ", meaning: "Shear stress (Pa)" },
           { symbol: "η", meaning: "Dynamic viscosity (Pa·s)" },
           { symbol: "dv/dy", meaning: "Velocity gradient (strain rate)" }
+        ]
+      },
+      {
+        equation: "θₜ₊₁ = θₜ − η · (1/m)Σᵢ∇L(θₜ, xᵢ)",
+        description: "Mini-batch stochastic gradient descent — the learning rate η controls the step size in the parameter update.",
+        symbols: [
+          { symbol: "θ", meaning: "Model parameters (weights)" },
+          { symbol: "η", meaning: "Learning rate — too large → diverge, too small → slow" },
+          { symbol: "m", meaning: "Mini-batch size" },
+          { symbol: "∇L", meaning: "Gradient of loss function with respect to θ" }
         ]
       }
     ],
@@ -943,6 +981,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "y″", meaning: "Second derivative of y (acceleration of curve)" },
           { symbol: "y′", meaning: "First derivative (slope of curve)" }
         ]
+      },
+      {
+        equation: "κ(A) = ‖A‖ · ‖A⁻¹‖",
+        description: "The condition number of a matrix — measures how sensitive the solution of Ax = b is to perturbations. High κ means numerical instability.",
+        symbols: [
+          { symbol: "κ(A)", meaning: "Condition number of matrix A" },
+          { symbol: "‖A‖", meaning: "Matrix norm (e.g., spectral norm)" },
+          { symbol: "‖A⁻¹‖", meaning: "Norm of the inverse matrix" },
+          { symbol: "κ → ∞", meaning: "Singular matrix — system is unsolvable" }
+        ]
       }
     ],
     stemUsageTable: [
@@ -1211,6 +1259,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "v", meaning: "Flow velocity" },
           { symbol: "L", meaning: "Characteristic length" },
           { symbol: "ν", meaning: "Kinematic viscosity = μ/ρ (m²/s)" }
+        ]
+      },
+      {
+        equation: "ε_lateral = −ν · ε_axial",
+        description: "Poisson's ratio — when you stretch a material lengthwise (axial strain), it contracts sideways. ν measures this lateral contraction.",
+        symbols: [
+          { symbol: "ν", meaning: "Poisson's ratio (dimensionless, typically 0 to 0.5)" },
+          { symbol: "ε_lateral", meaning: "Strain perpendicular to the applied load" },
+          { symbol: "ε_axial", meaning: "Strain parallel to the applied load" },
+          { symbol: "−", meaning: "Negative sign: material contracts when stretched" }
         ]
       }
     ],
@@ -1595,6 +1653,17 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "g", meaning: "Gravitational acceleration" },
           { symbol: "h", meaning: "Height above reference" }
         ]
+      },
+      {
+        equation: "ρ(X,Y) = Cov(X,Y) / (σₓ · σᵧ)",
+        description: "Pearson's correlation coefficient — measures linear association between two variables, normalized to [−1, 1].",
+        symbols: [
+          { symbol: "ρ", meaning: "Population correlation coefficient" },
+          { symbol: "Cov(X,Y)", meaning: "Covariance — joint variability of X and Y" },
+          { symbol: "σₓ, σᵧ", meaning: "Standard deviations of X and Y respectively" },
+          { symbol: "ρ = 1", meaning: "Perfect positive linear relationship" },
+          { symbol: "ρ = −1", meaning: "Perfect negative linear relationship" }
+        ]
       }
     ],
     stemUsageTable: [
@@ -1781,6 +1850,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "r", meaning: "Distance from pivot to force application point" },
           { symbol: "F", meaning: "Applied force" },
           { symbol: "θ", meaning: "Angle between r and F vectors" }
+        ]
+      },
+      {
+        equation: "dτ² = dt² − (dx² + dy² + dz²)/c²",
+        description: "Proper time interval in special relativity — the time experienced by a moving clock, always shorter than coordinate time (time dilation).",
+        symbols: [
+          { symbol: "dτ", meaning: "Proper time interval (invariant, measured by moving clock)" },
+          { symbol: "dt", meaning: "Coordinate time interval (measured by stationary observer)" },
+          { symbol: "dx, dy, dz", meaning: "Spatial displacements" },
+          { symbol: "c", meaning: "Speed of light" }
         ]
       }
     ],
@@ -2054,6 +2133,17 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "E", meaning: "Number of edges" },
           { symbol: "F", meaning: "Number of faces" }
         ]
+      },
+      {
+        equation: "P = ε₀χₑE → D = ε₀(1 + χₑ)E = ε₀εᵣE",
+        description: "Electric susceptibility — χₑ measures how easily a dielectric material polarizes in an electric field, directly determining the relative permittivity εᵣ.",
+        symbols: [
+          { symbol: "P", meaning: "Polarization density (electric dipole moment per unit volume)" },
+          { symbol: "χₑ", meaning: "Electric susceptibility (dimensionless)" },
+          { symbol: "ε₀", meaning: "Permittivity of free space" },
+          { symbol: "εᵣ", meaning: "Relative permittivity = 1 + χₑ" },
+          { symbol: "D", meaning: "Electric displacement field" }
+        ]
       }
     ],
     stemUsageTable: [
@@ -2136,6 +2226,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "|ψ(x)|²", meaning: "Probability density at position x" },
           { symbol: "∫", meaning: "Integral over all space" },
           { symbol: "1", meaning: "Certainty — particle exists somewhere" }
+        ]
+      },
+      {
+        equation: "u = ∂ψ/∂y, v = −∂ψ/∂x",
+        description: "The stream function in 2D incompressible flow — velocity components are derived from ψ, automatically satisfying continuity (∇·v = 0).",
+        symbols: [
+          { symbol: "ψ", meaning: "Stream function (lines of constant ψ are streamlines)" },
+          { symbol: "u", meaning: "Horizontal velocity component" },
+          { symbol: "v", meaning: "Vertical velocity component" },
+          { symbol: "∂/∂x, ∂/∂y", meaning: "Partial derivatives with respect to spatial coordinates" }
         ]
       }
     ],
