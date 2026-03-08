@@ -190,8 +190,8 @@ const iconicEquations: IconicEquation[] = [
     year: "1755",
     field: "Analytical Mechanics",
     symbols: [
-      { char: "L", meaning: "Lagrangian (T − V)", link: "/latin/l" },
-      { char: "q", meaning: "Generalized coordinate", link: "/latin/q" },
+      { char: "L", meaning: "Lagrangian (T − V)", link: "/latin/l-variable" },
+      { char: "q", meaning: "Generalized coordinate", link: "/latin/q-variable" },
       { char: "∂", meaning: "Partial derivative", link: "/symbol/partial-derivative" },
     ],
     significance: "Reformulates all of mechanics through energy rather than force — the gateway to quantum field theory and the Standard Model.",
