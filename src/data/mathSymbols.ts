@@ -269,7 +269,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Joseph-Louis Lagrange", year: 1788, context: "Used triple integrals extensively in Mécanique Analytique for computing physical quantities." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "M = ∭ᵥ ρ(x,y,z) dV",
+        name: "Mass of a Solid Body",
+        description: "The total mass of a three-dimensional object is the triple integral of its density function over its volume.",
+        symbols: [
+          { symbol: "M", meaning: "Total mass" },
+          { symbol: "ρ(x,y,z)", meaning: "Density function at point (x,y,z)" },
+          { symbol: "dV", meaning: "Infinitesimal volume element" },
+        ],
+      },
+    ],
     latexCode: "\\iiint",
   },
   {
