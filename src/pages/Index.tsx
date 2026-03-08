@@ -10,48 +10,7 @@ import { useI18n } from "@/i18n/I18nContext";
 
 // ═══════ DATA ═══════
 
-const historicalQuotes = [
-  {
-    text: "By relieving the brain of all unnecessary work, a good notation sets it free to concentrate on more advanced problems.",
-    author: "Alfred North Whitehead",
-    source: "An Introduction to Mathematics (1911)",
-  },
-  {
-    text: "The miracle of the appropriateness of the language of mathematics for the formulation of the laws of physics is a wonderful gift which we neither understand nor deserve.",
-    author: "Eugene Wigner",
-    source: "The Unreasonable Effectiveness of Mathematics (1960)",
-  },
-  {
-    text: "Mathematical notation no more IS mathematics than musical notation IS music.",
-    author: "Hal Abelson",
-    source: "Structure and Interpretation of Computer Programs (1985)",
-  },
-  {
-    text: "Symbolism is useful because it makes things difficult. What we wish to know is, what can be deduced from what.",
-    author: "Bertrand Russell",
-    source: "Introduction to Mathematical Philosophy (1919)",
-  },
-  {
-    text: "In mathematics the art of proposing a question must be held of higher value than solving it.",
-    author: "Georg Cantor",
-    source: "Doctoral thesis (1867)",
-  },
-  {
-    text: "The only way to learn mathematics is to do mathematics.",
-    author: "Paul Halmos",
-    source: "A Hilbert Space Problem Book (1982)",
-  },
-  {
-    text: "Mathematics is the language in which God has written the universe.",
-    author: "Galileo Galilei",
-    source: "Il Saggiatore (1623)",
-  },
-  {
-    text: "Algebra is the offer made by the devil to the mathematician. The devil says: I will give you this powerful machine, and it will answer any question you like. All you need to do is give me your soul.",
-    author: "Michael Atiyah",
-    source: "Fields Medal Lecture (2004)",
-  },
-];
+const QUOTE_COUNT = 8;
 
 const heroGlyphs = ["∫", "∂", "∇", "Σ", "∞", "√", "π", "∀", "⊕", "≡"];
 
@@ -112,7 +71,7 @@ function useRotatingIndex(length: number, interval: number) {
 const Index = () => {
   const factIndex = useRotatingIndex(funFacts.length, 5000);
   const eqIndex = useRotatingIndex(iconicEquations.length, 4000);
-  const quoteIndex = useRotatingIndex(historicalQuotes.length, 10000);
+  const quoteIndex = useRotatingIndex(QUOTE_COUNT, 10000);
   const { t } = useI18n();
 
   const featuredGreek = greekLetters.filter((l) =>
@@ -142,11 +101,11 @@ const Index = () => {
               transition={{ duration: 0.8 }}
             >
               <p className="text-sm md:text-base italic text-muted-foreground leading-relaxed">
-                "{historicalQuotes[quoteIndex].text}"
+                "{t(`quotes.q${quoteIndex + 1}`)}"
               </p>
               <cite className="text-xs text-primary/70 mt-2 block not-italic">
-                — {historicalQuotes[quoteIndex].author},{" "}
-                <span className="text-muted-foreground">{historicalQuotes[quoteIndex].source}</span>
+                — {t(`quotes.q${quoteIndex + 1}author`)},{" "}
+                <span className="text-muted-foreground">{t(`quotes.q${quoteIndex + 1}source`)}</span>
               </cite>
             </motion.blockquote>
           </div>

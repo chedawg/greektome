@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback, ReactNode, useEffect } from "react";
 
-export type Locale = "en" | "es" | "fr" | "de" | "zh";
+export type Locale = "en" | "es" | "fr" | "de" | "zh" | "it" | "ko" | "ja" | "hi";
 
 export interface LocaleInfo {
   code: Locale;
@@ -15,6 +15,10 @@ export const LOCALES: LocaleInfo[] = [
   { code: "fr", label: "French", nativeLabel: "Français", flag: "🇫🇷" },
   { code: "de", label: "German", nativeLabel: "Deutsch", flag: "🇩🇪" },
   { code: "zh", label: "Chinese", nativeLabel: "中文", flag: "🇨🇳" },
+  { code: "it", label: "Italian", nativeLabel: "Italiano", flag: "🇮🇹" },
+  { code: "ko", label: "Korean", nativeLabel: "한국어", flag: "🇰🇷" },
+  { code: "ja", label: "Japanese", nativeLabel: "日本語", flag: "🇯🇵" },
+  { code: "hi", label: "Hindi", nativeLabel: "हिन्दी", flag: "🇮🇳" },
 ];
 
 // Flat dot-notation key access
@@ -45,6 +49,10 @@ const translationModules: Record<Locale, () => Promise<{ default: NestedRecord }
   fr: () => import("@/i18n/fr"),
   de: () => import("@/i18n/de"),
   zh: () => import("@/i18n/zh"),
+  it: () => import("@/i18n/it"),
+  ko: () => import("@/i18n/ko"),
+  ja: () => import("@/i18n/ja"),
+  hi: () => import("@/i18n/hi"),
 };
 
 export function I18nProvider({ children }: { children: ReactNode }) {

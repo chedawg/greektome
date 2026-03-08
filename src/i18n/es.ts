@@ -131,6 +131,32 @@ const es = {
   language: {
     switchLabel: "Idioma",
   },
+  quotes: {
+    q1: "Al liberar al cerebro de todo trabajo innecesario, una buena notación lo deja libre para concentrarse en problemas más avanzados.",
+    q1author: "Alfred North Whitehead",
+    q1source: "An Introduction to Mathematics (1911)",
+    q2: "El milagro de la adecuación del lenguaje de las matemáticas para la formulación de las leyes de la física es un don maravilloso que no comprendemos ni merecemos.",
+    q2author: "Eugene Wigner",
+    q2source: "The Unreasonable Effectiveness of Mathematics (1960)",
+    q3: "La notación matemática no ES las matemáticas más de lo que la notación musical ES la música.",
+    q3author: "Hal Abelson",
+    q3source: "Structure and Interpretation of Computer Programs (1985)",
+    q4: "El simbolismo es útil porque hace las cosas difíciles. Lo que deseamos saber es qué se puede deducir de qué.",
+    q4author: "Bertrand Russell",
+    q4source: "Introduction to Mathematical Philosophy (1919)",
+    q5: "En matemáticas, el arte de proponer una pregunta debe considerarse de mayor valor que resolverla.",
+    q5author: "Georg Cantor",
+    q5source: "Tesis doctoral (1867)",
+    q6: "La única forma de aprender matemáticas es hacer matemáticas.",
+    q6author: "Paul Halmos",
+    q6source: "A Hilbert Space Problem Book (1982)",
+    q7: "Las matemáticas son el lenguaje en el que Dios escribió el universo.",
+    q7author: "Galileo Galilei",
+    q7source: "Il Saggiatore (1623)",
+    q8: "El álgebra es la oferta que el diablo le hace al matemático. El diablo dice: te daré esta máquina poderosa, y responderá cualquier pregunta. Solo tienes que darme tu alma.",
+    q8author: "Michael Atiyah",
+    q8source: "Fields Medal Lecture (2004)",
+  },
 };
 
 export default es;
