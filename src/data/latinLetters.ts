@@ -627,7 +627,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("v", { latex: "v", mathJax: "v", lean: "v", ascii: "v" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Galileo Galilei", year: 1638, context: "Described velocity as the rate of change of position in Discorsi, establishing v for velocity." },
+      { person: "Alessandro Volta", year: 1800, context: "The unit 'volt' (V) was named after him, making V the standard symbol for electric potential." },
+      { person: "Hermann Grassmann", year: 1844, context: "Introduced abstract vector spaces (Ausdehnungslehre), with V later becoming the standard notation for a vector space." },
+    ],
   },
   {
     slug: "m-variable",
