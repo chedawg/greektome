@@ -2056,8 +2056,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["1, 2, 3, ⋯, n", "Matrix row continuation"],
     relatedSymbols: ["vertical-ellipsis"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "John Wallis", year: 1655, context: "Early use of ⋯ in Arithmetica Infinitorum to denote infinite continuation in series." },
+    ],
+    equations: [
+      {
+        equation: "1 + 2 + 3 + ⋯ + n = n(n+1)/2",
+        name: "Sum of First n Integers",
+        description: "The horizontal ellipsis indicates the pattern continues from 3 up to n.",
+        symbols: [
+          { symbol: "⋯", meaning: "Continuation of the pattern" },
+          { symbol: "n(n+1)/2", meaning: "Closed-form result (Gauss's formula)" },
+        ],
+      },
+    ],
     latexCode: "\\cdots",
   },
   {
