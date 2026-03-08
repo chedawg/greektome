@@ -468,10 +468,10 @@ const Index = () => {
         <div className="mx-auto max-w-5xl px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-glyph text-xl text-primary">∂∫∇</span>
-            <span className="text-sm font-medium text-foreground">STEM Symbols</span>
+            <span className="text-sm font-medium text-foreground">{t("footer.brand")}</span>
           </div>
           <p className="text-xs text-muted-foreground">
-            The complete reference for every symbol in mathematics and science.
+            {t("footer.tagline")}
           </p>
         </div>
       </footer>
