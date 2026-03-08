@@ -1851,6 +1851,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "F", meaning: "Applied force" },
           { symbol: "θ", meaning: "Angle between r and F vectors" }
         ]
+      },
+      {
+        equation: "dτ² = dt² − (dx² + dy² + dz²)/c²",
+        description: "Proper time interval in special relativity — the time experienced by a moving clock, always shorter than coordinate time (time dilation).",
+        symbols: [
+          { symbol: "dτ", meaning: "Proper time interval (invariant, measured by moving clock)" },
+          { symbol: "dt", meaning: "Coordinate time interval (measured by stationary observer)" },
+          { symbol: "dx, dy, dz", meaning: "Spatial displacements" },
+          { symbol: "c", meaning: "Speed of light" }
+        ]
       }
     ],
     stemUsageTable: [
