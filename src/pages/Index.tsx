@@ -113,6 +113,7 @@ const Index = () => {
   const factIndex = useRotatingIndex(funFacts.length, 5000);
   const eqIndex = useRotatingIndex(iconicEquations.length, 4000);
   const quoteIndex = useRotatingIndex(historicalQuotes.length, 10000);
+  const { t } = useI18n();
 
   const featuredGreek = greekLetters.filter((l) =>
     ["theta", "lambda", "sigma", "delta", "pi", "omega"].includes(l.slug)
