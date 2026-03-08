@@ -1184,7 +1184,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Pierre Bouguer", year: 1734, context: "Introduced ≤ and ≥ as refinements of < and >." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "f(n) ≤ c·g(n) for all n ≥ n₀",
+        name: "Big-O Definition",
+        description: "A function f is O(g) if there exists a constant c and threshold n₀ such that f(n) ≤ c·g(n) for all n beyond n₀ — the foundation of algorithmic complexity.",
+        symbols: [
+          { symbol: "≤", meaning: "Less than or equal to" },
+          { symbol: "c", meaning: "Constant multiplier" },
+          { symbol: "n₀", meaning: "Threshold beyond which the bound holds" },
+        ],
+      },
+    ],
     latexCode: "\\leq",
     htmlEntity: "&le;",
   },
