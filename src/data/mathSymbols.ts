@@ -922,7 +922,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Ernst Schröder", year: 1890, context: "Introduced subset notation in Vorlesungen über die Algebra der Logik." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ",
+        name: "Number Set Tower",
+        description: "The chain of strict inclusions from natural numbers through complex numbers — one of the most fundamental hierarchies in mathematics.",
+        symbols: [
+          { symbol: "⊂", meaning: "Is a proper subset of" },
+          { symbol: "ℕ, ℤ, ℚ, ℝ, ℂ", meaning: "Natural, integer, rational, real, complex numbers" },
+        ],
+      },
+    ],
     latexCode: "\\subset",
     htmlEntity: "&sub;",
   },
