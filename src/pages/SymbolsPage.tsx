@@ -14,6 +14,8 @@ export default function SymbolsPage() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<SymbolCategory | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "compact">("grid");
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const { favorites, isFavorite, toggleFavorite } = useFavorites();
 
   const filtered = useMemo(() => {
     return allMathSymbols.filter((s) => {
