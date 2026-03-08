@@ -178,6 +178,44 @@ export default function SymbolsPage() {
           </div>
         )}
       </div>
+
+      {/* Footer CTA */}
+      <div className="border-t border-border bg-card/50">
+        <div className="mx-auto max-w-4xl px-4 py-12 text-center">
+          <div className="font-glyph text-3xl text-primary/30 mb-3 select-none" aria-hidden>
+            α → ∞
+          </div>
+          <p className="text-muted-foreground mb-6 text-sm max-w-lg mx-auto">
+            348+ math symbols, 24 Greek letters, and the iconic equations that shaped human knowledge — with pronunciations, history, and real-world breakdowns.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              to="/alphabet"
+              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            >
+              Greek Letters
+            </Link>
+            <Link
+              to="/timeline"
+              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            >
+              Timeline
+            </Link>
+            <Link
+              to="/latin"
+              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            >
+              Latin Letters
+            </Link>
+            <Link
+              to="/quiz"
+              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            >
+              Quiz
+            </Link>
+          </div>
+        </div>
+      </div>
     </main>
   );
 }
