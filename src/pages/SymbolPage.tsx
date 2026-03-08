@@ -198,9 +198,14 @@ export default function SymbolPage() {
           </motion.section>
         )}
 
-        {/* Related Symbols */}
+        {/* Related Symbols Graph */}
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.4 }}>
+          <RelatedSymbolsGraph symbol={symbol} />
+        </motion.div>
+
+        {/* Related Symbols List */}
         {relatedSymbols.length > 0 && (
-          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.4 }} className={section}>
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.4 }} className={section}>
             <h2 className="text-lg font-semibold text-foreground mb-4">Related Symbols</h2>
             <div className="flex flex-wrap gap-3">
               {relatedSymbols.map((rs) => rs && (
