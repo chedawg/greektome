@@ -5,6 +5,8 @@ import { mathSymbols, symbolCategories } from "@/data/mathSymbols";
 import { useState, useEffect, useCallback } from "react";
 import UnifiedSearch from "@/components/UnifiedSearch";
 import MatrixRain from "@/components/MatrixRain";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useI18n } from "@/i18n/I18nContext";
 
 // ═══════ DATA ═══════
 
