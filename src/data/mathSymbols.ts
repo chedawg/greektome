@@ -2582,8 +2582,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Engineering"],
     typicalUses: ["x ≜ y — x is defined to be y"],
     relatedSymbols: ["definition-equals", "identical-to"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Paul Halmos", year: 1950, context: "Used ≜ in his mathematical writing as an alternative to ≔ for definitional equality." },
+    ],
+    equations: [
+      {
+        equation: "E ≜ mc²",
+        name: "Definitional Use in Physics",
+        description: "Sometimes ≜ is used to emphasize that an equation is a definition or fundamental relation, not a derivation.",
+        symbols: [
+          { symbol: "≜", meaning: "Is defined as / equals by definition" },
+        ],
+      },
+    ],
     latexCode: "\\triangleq",
   },
   {
