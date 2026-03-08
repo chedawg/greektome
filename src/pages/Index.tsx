@@ -35,6 +35,7 @@ const domainShowcase = [
   { domain: "Calculus & Analysis", icon: "∫", description: "Derivatives, integrals, and limits — the language of change.", symbols: ["∂", "∫", "∇", "∞", "∆"], link: "/symbols" },
   { domain: "Logic & Proofs", icon: "∀", description: "Quantifiers, connectives, and the foundations of reasoning.", symbols: ["∀", "∃", "∧", "∨", "∴"], link: "/symbols" },
   { domain: "Set Theory", icon: "∈", description: "Membership, unions, intersections — the bedrock of modern math.", symbols: ["∈", "∪", "∩", "⊂", "∅"], link: "/symbols" },
+  { domain: "Latin Alphabet", icon: "x", description: "26 letters with dozens of meanings each — from x for unknowns to c for the speed of light.", symbols: ["x", "e", "F", "π", "i"], link: "/latin" },
   { domain: "Greek Alphabet", icon: "α", description: "24 letters powering every equation in physics, stats, and engineering.", symbols: ["α", "β", "γ", "δ", "Σ"], link: "/alphabet" },
 ];
 

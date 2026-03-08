@@ -4,9 +4,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { greekLetters } from "@/data/greekLetters";
 import { mathSymbols } from "@/data/mathSymbols";
+import { latinLetters } from "@/data/latinLetters";
 
 interface SearchResult {
-  type: "symbol" | "letter";
+  type: "symbol" | "letter" | "latin";
   char: string;
   name: string;
   slug: string;
@@ -29,6 +30,14 @@ const allItems: SearchResult[] = [
     name: l.nameEn,
     slug: l.slug,
     category: "Greek Alphabet",
+    description: l.description,
+  })),
+  ...latinLetters.map((l) => ({
+    type: "latin" as const,
+    char: `${l.upper} ${l.lower}`,
+    name: l.name,
+    slug: l.slug,
+    category: l.category,
     description: l.description,
   })),
 ];
@@ -98,7 +107,7 @@ export default function UnifiedSearch() {
               {results.map((r) => (
                 <Link
                   key={`${r.type}-${r.slug}`}
-                  to={r.type === "symbol" ? `/symbol/${r.slug}` : `/letter/${r.slug}`}
+                  to={r.type === "symbol" ? `/symbol/${r.slug}` : r.type === "latin" ? `/latin/${r.slug}` : `/letter/${r.slug}`}
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-secondary/60 transition-colors group"
                 >
@@ -114,7 +123,7 @@ export default function UnifiedSearch() {
                     </div>
                   </div>
                   <span className="text-[10px] uppercase tracking-wider text-muted-foreground/60 shrink-0">
-                    {r.type === "symbol" ? "sym" : "α"}
+                    {r.type === "symbol" ? "sym" : r.type === "latin" ? "Aa" : "α"}
                   </span>
                 </Link>
               ))}

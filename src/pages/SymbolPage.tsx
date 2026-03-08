@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { getSymbolBySlug, allMathSymbols, getCategoryColor } from "@/data/mathSymbols";
+import { CodeReferencePanel } from "@/components/CodeReferencePanel";
 
 export default function SymbolPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -25,6 +26,12 @@ export default function SymbolPage() {
   const relatedSymbols = symbol.relatedSymbols
     .map((rs) => allMathSymbols.find((s) => s.slug === rs))
     .filter(Boolean);
+
+  // Build code reference data from the symbol's char
+  const cp = symbol.char.codePointAt(0) ?? 0;
+  const hex = cp.toString(16).toUpperCase().padStart(4, "0");
+  const encoder = new TextEncoder();
+  const utf8Bytes = Array.from(encoder.encode(symbol.char)).map(b => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
 
   return (
     <main className="min-h-screen bg-background">
@@ -79,6 +86,19 @@ export default function SymbolPage() {
               )}
             </div>
           )}
+        </motion.div>
+
+        {/* Code Reference Panel */}
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03, duration: 0.4 }}>
+          <CodeReferencePanel
+            char={symbol.char}
+            unicodeCodepoint={`U+${hex}`}
+            hexCode={`0x${hex}`}
+            decCode={cp}
+            utf8Bytes={utf8Bytes}
+            latexCode={symbol.latexCode}
+            htmlEntity={symbol.htmlEntity}
+          />
         </motion.div>
 
         {/* Description */}
