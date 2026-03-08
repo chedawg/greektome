@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { allMathSymbols, symbolCategories, type SymbolCategory, getCategoryColor } from "@/data/mathSymbols";
 import { SymbolCard } from "@/components/SymbolCard";
 import { useI18n } from "@/i18n/I18nContext";
+import { useFavorites } from "@/hooks/useFavorites";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.02 } } };
 const item = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.3 } } };
