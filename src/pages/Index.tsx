@@ -4,6 +4,7 @@ import { greekLetters } from "@/data/greekLetters";
 import { mathSymbols, symbolCategories } from "@/data/mathSymbols";
 import { useState, useEffect, useCallback } from "react";
 import UnifiedSearch from "@/components/UnifiedSearch";
+import MatrixRain from "@/components/MatrixRain";
 
 // ═══════ DATA ═══════
 
