@@ -408,9 +408,12 @@ export const latinLetters: LatinLetter[] = [
     },
     relatedSymbols: ["infinity", "pi-constant"],
     history: [
-      { person: "Leonhard Euler", year: 1736, context: "Adopted e as the base of natural logarithm in Mechanica." },
-      { person: "Jacob Bernoulli", year: 1683, context: "Discovered the constant through compound interest calculations." },
+      { person: "Jacob Bernoulli", year: 1683, context: "Discovered the constant e ≈ 2.718 through compound interest calculations: lim(1 + 1/n)ⁿ." },
+      { person: "Leonhard Euler", year: 1736, context: "Adopted the letter e (possibly from 'exponential') as the base of natural logarithms in Mechanica." },
+      { person: "Charles Hermite", year: 1873, context: "Proved that e is transcendental — it cannot be the root of any polynomial with rational coefficients." },
+      { person: "Benjamin Peirce", year: 1882, context: "Called Euler's identity e^(iπ) + 1 = 0 'the most remarkable formula in mathematics' in a Harvard lecture." },
     ],
+    confusionWarning: "Lowercase e for Euler's number vs uppercase E for energy, expected value, or electric field. In engineering, e sometimes denotes the electron charge.",
   },
   {
     slug: "i-imaginary",
