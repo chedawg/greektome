@@ -334,7 +334,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("b", { latex: "b", mathJax: "b", lean: "b", ascii: "b" }),
     },
     relatedSymbols: ["a-variable", "c-variable"],
-    history: [],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Used b as the second known constant alongside a and c in polynomial equations." },
+      { person: "James Clerk Maxwell", year: 1865, context: "Used B for the magnetic flux density (magnetic field) in his electromagnetic theory." },
+      { person: "Euclid", year: "~300 BC", context: "Labeled geometric bases and sides with sequential letters in the Elements, a precursor to algebraic b for 'base'." },
+    ],
   },
   {
     slug: "c-variable",
