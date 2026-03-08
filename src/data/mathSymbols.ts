@@ -712,7 +712,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Georg Cantor", year: 1874, context: "Formalized set operations including complementation in his set theory work." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "P(∁A) = 1 − P(A)",
+        name: "Complement Probability Rule",
+        description: "The probability of the complement of an event equals 1 minus the probability of the event. Fundamental to probability theory.",
+        symbols: [
+          { symbol: "∁A", meaning: "Complement of event A" },
+          { symbol: "P", meaning: "Probability measure" },
+        ],
+      },
+    ],
     latexCode: "\\complement",
   },
 
