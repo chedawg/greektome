@@ -852,8 +852,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math"],
     typicalUses: ["ℝ ⊃ ℚ — reals contain all rationals"],
     relatedSymbols: ["subset-of", "superset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Schröder", year: 1890, context: "Used superset notation alongside subset in his systematic treatment of algebraic logic." },
+    ],
+    equations: [
+      {
+        equation: "ℂ ⊃ ℝ ⊃ ℚ ⊃ ℤ ⊃ ℕ",
+        name: "Number Set Hierarchy",
+        description: "The nested containment of standard number systems — each strictly contains the previous.",
+        symbols: [{ symbol: "⊃", meaning: "Strict superset" }],
+      },
+    ],
     latexCode: "\\supset",
     htmlEntity: "&sup;",
   },
@@ -867,8 +876,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math", "CS"],
     typicalUses: ["A ⊆ A (reflexive)", "A ⊆ B ∧ B ⊆ A ⟹ A = B"],
     relatedSymbols: ["subset-of", "superset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Schröder", year: 1890, context: "Formalized subset-or-equal in Vorlesungen über die Algebra der Logik." },
+      { person: "Felix Hausdorff", year: 1914, context: "Used ⊆ extensively in Grundzüge der Mengenlehre, establishing it as the default subset relation." },
+    ],
+    equations: [
+      {
+        equation: "A ⊆ B ∧ B ⊆ A ⟹ A = B",
+        name: "Axiom of Extensionality",
+        description: "Two sets are equal if and only if each is a subset of the other.",
+        symbols: [{ symbol: "⊆", meaning: "Subset or equal" }, { symbol: "⟹", meaning: "Implies" }],
+      },
+    ],
     latexCode: "\\subseteq",
     htmlEntity: "&sube;",
   },
@@ -882,7 +901,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math"],
     typicalUses: ["Reverse of ⊆"],
     relatedSymbols: ["superset-of", "subset-or-equal"],
-    history: [],
+    history: [
+      { person: "Ernst Schröder", year: 1890, context: "Introduced as the reverse relation of ⊆ in his algebraic logic framework." },
+    ],
     equations: [],
     latexCode: "\\supseteq",
     htmlEntity: "&supe;",
