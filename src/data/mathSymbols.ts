@@ -1321,7 +1321,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Gottfried Leibniz", year: 1679, context: "Introduced an early form of the congruence symbol." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "G/ker(φ) ≅ im(φ)",
+        name: "First Isomorphism Theorem",
+        description: "For a group homomorphism φ: G → H, the quotient of G by the kernel of φ is isomorphic to the image of φ. A cornerstone of abstract algebra.",
+        symbols: [
+          { symbol: "≅", meaning: "Is isomorphic to" },
+          { symbol: "ker(φ)", meaning: "Kernel of the homomorphism" },
+          { symbol: "im(φ)", meaning: "Image of the homomorphism" },
+        ],
+      },
+    ],
     latexCode: "\\cong",
   },
 
