@@ -2359,8 +2359,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry", "Navigation"],
     typicalUses: ["Spherical geometry", "Astronomical calculations"],
     relatedSymbols: ["angle", "measured-angle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Leonhard Euler", year: 1748, context: "Developed the theory of spherical trigonometry and spherical angles in Introductio in analysin infinitorum." },
+    ],
+    equations: [
+      {
+        equation: "Area = (∢A + ∢B + ∢C − π) × r²",
+        name: "Spherical Triangle Area (Girard's Theorem)",
+        description: "The area of a spherical triangle equals its angular excess (sum of angles minus π) times the square of the sphere's radius.",
+        symbols: [
+          { symbol: "∢", meaning: "Spherical angle" },
+          { symbol: "r", meaning: "Radius of the sphere" },
+        ],
+      },
+    ],
     latexCode: "\\sphericalangle",
   },
   {
