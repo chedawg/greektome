@@ -181,7 +181,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("z", { latex: "z", mathJax: "z", lean: "z", ascii: "z" }),
     },
     relatedSymbols: ["x-variable", "y-variable", "integers"],
-    history: [{ person: "René Descartes", year: 1637, context: "Third of the unknowns convention x, y, z." }],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Third of the unknowns convention x, y, z in La Géométrie." },
+      { person: "Carl Friedrich Gauss", year: 1799, context: "Used z = x + iy as the standard complex variable in his doctoral thesis on the fundamental theorem of algebra." },
+      { person: "Karl Pearson", year: 1900, context: "Introduced the z-score (standard score) for measuring deviations from the mean in statistical analysis." },
+    ],
   },
   {
     slug: "n-variable",
