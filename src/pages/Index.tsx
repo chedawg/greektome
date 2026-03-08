@@ -9,7 +9,9 @@ import BrandTicker from "@/components/BrandTicker";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useFavorites } from "@/hooks/useFavorites";
+import EquationTickerCarousel, { type IconicEquation } from "@/components/EquationTickerCarousel";
 import { useI18n } from "@/i18n/I18nContext";
+import "katex/dist/katex.min.css";
 
 // ═══════ DATA ═══════
 
