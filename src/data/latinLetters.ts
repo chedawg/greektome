@@ -242,7 +242,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("k", { latex: "k", mathJax: "k", lean: "k", ascii: "k" }),
     },
     relatedSymbols: ["n-variable", "binomial-coefficient"],
-    history: [],
+    history: [
+      { person: "Robert Hooke", year: 1678, context: "Published 'ut tensio, sic vis' (as the extension, so the force), later written F = −kx with k as the spring constant." },
+      { person: "Ludwig Boltzmann", year: 1877, context: "Introduced k_B (Boltzmann's constant) connecting temperature to energy at the microscopic scale." },
+      { person: "Ernst Steinitz", year: 1910, context: "Used k (from German 'Körper', meaning 'field') as the standard symbol for an algebraic field in abstract algebra." },
+    ],
   },
   {
     slug: "t-variable",
