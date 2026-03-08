@@ -2096,8 +2096,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Linear Algebra"],
     typicalUses: ["Diagonal matrix: diag(a₁, a₂, ⋱, aₙ)", "Identity matrix notation"],
     relatedSymbols: ["diagonal-ellipsis-up", "vertical-ellipsis"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Arthur Cayley", year: 1858, context: "Matrix notation in his memoir required diagonal ellipsis to represent diagonal patterns compactly." },
+    ],
+    equations: [
+      {
+        equation: "I = [1  0  ⋯  0; 0  1  ⋯  0; ⋮  ⋮  ⋱  ⋮; 0  0  ⋯  1]",
+        name: "Identity Matrix",
+        description: "The n×n identity matrix: 1s on the diagonal (shown with ⋱) and 0s elsewhere.",
+        symbols: [
+          { symbol: "⋱", meaning: "Diagonal continuation of 1s" },
+          { symbol: "I", meaning: "Identity matrix" },
+        ],
+      },
+    ],
     latexCode: "\\ddots",
   },
 
