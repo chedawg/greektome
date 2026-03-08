@@ -4,9 +4,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { greekLetters } from "@/data/greekLetters";
 import { mathSymbols } from "@/data/mathSymbols";
+import { latinLetters } from "@/data/latinLetters";
 
 interface SearchResult {
-  type: "symbol" | "letter";
+  type: "symbol" | "letter" | "latin";
   char: string;
   name: string;
   slug: string;
@@ -29,6 +30,14 @@ const allItems: SearchResult[] = [
     name: l.nameEn,
     slug: l.slug,
     category: "Greek Alphabet",
+    description: l.description,
+  })),
+  ...latinLetters.map((l) => ({
+    type: "latin" as const,
+    char: `${l.upper} ${l.lower}`,
+    name: l.name,
+    slug: l.slug,
+    category: l.category,
     description: l.description,
   })),
 ];
