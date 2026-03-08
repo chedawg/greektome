@@ -822,7 +822,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("q", { latex: "q", mathJax: "q", lean: "q", ascii: "q" }),
     },
     relatedSymbols: ["rationals"],
-    history: [],
+    history: [
+      { person: "Charles-Augustin de Coulomb", year: 1785, context: "Used q for charge ('quantité d'électricité') in his law of electrostatic force." },
+      { person: "Joseph-Louis Lagrange", year: 1788, context: "Introduced q for generalized coordinates in Mécanique analytique, now fundamental to Hamiltonian and Lagrangian mechanics." },
+      { person: "Rudolf Clausius", year: 1850, context: "Used Q for heat transfer in his formulation of the second law of thermodynamics." },
+    ],
   },
 ];
 
