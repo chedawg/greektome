@@ -148,7 +148,7 @@ export default function SymbolsPage() {
           >
             {filtered.map((sym, i) => (
               <motion.div key={sym.slug} variants={item}>
-                <SymbolCard symbol={sym} index={i} />
+                <SymbolCard symbol={sym} index={i} isFavorite={isFavorite(sym.slug)} onToggleFavorite={() => toggleFavorite(sym.slug)} />
               </motion.div>
             ))}
           </motion.div>

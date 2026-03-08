@@ -180,8 +180,9 @@ const Index = () => {
     <div className="min-h-screen bg-background overflow-x-hidden">
       {/* ═══════ HERO ═══════ */}
       <div className="relative overflow-hidden">
-        {/* Language switcher - top right */}
-        <div className="absolute top-4 right-4 z-20">
+        {/* Top right controls */}
+        <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
+          <ThemeToggle />
           <LanguageSwitcher />
         </div>
         {/* Matrix rain background */}
