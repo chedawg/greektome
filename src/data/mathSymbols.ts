@@ -2332,8 +2332,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Measured angles in geometric diagrams"],
     relatedSymbols: ["angle", "right-angle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Christian Huygen", year: 1673, context: "Used measured angles in optical experiments on refraction and reflection." },
+    ],
+    equations: [
+      {
+        equation: "∡ABC = arctan(|AB⃗ × BC⃗| / (AB⃗ · BC⃗))",
+        name: "Angle via Cross and Dot Product",
+        description: "The measured angle between two vectors can be computed using the relationship between cross product magnitude and dot product.",
+        symbols: [
+          { symbol: "∡", meaning: "Measured angle" },
+          { symbol: "×", meaning: "Cross product" },
+          { symbol: "·", meaning: "Dot product" },
+        ],
+      },
+    ],
     latexCode: "\\measuredangle",
   },
   {
