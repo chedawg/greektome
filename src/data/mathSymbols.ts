@@ -2151,8 +2151,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Physics", "Engineering"],
     typicalUses: ["Volume integral in fluid dynamics"],
     relatedSymbols: ["triple-integral", "surface-integral-closed"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "George Gabriel Stokes", year: 1845, context: "Volume integrals over closed regions featured in Stokes's foundational work on fluid mechanics." },
+    ],
+    equations: [
+      {
+        equation: "∰ᵥ (∇·F⃗) dV = ∯ₛ F⃗·dA⃗",
+        name: "Divergence Theorem",
+        description: "The volume integral of a vector field's divergence equals the surface integral of the field over the enclosing surface.",
+        symbols: [
+          { symbol: "∰", meaning: "Volume integral over closed region" },
+          { symbol: "∯", meaning: "Surface integral over closed surface" },
+          { symbol: "∇·F⃗", meaning: "Divergence of F" },
+        ],
+      },
+    ],
     latexCode: "\\oiiint",
   },
 
