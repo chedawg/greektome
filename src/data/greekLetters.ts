@@ -1260,6 +1260,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "L", meaning: "Characteristic length" },
           { symbol: "ν", meaning: "Kinematic viscosity = μ/ρ (m²/s)" }
         ]
+      },
+      {
+        equation: "ε_lateral = −ν · ε_axial",
+        description: "Poisson's ratio — when you stretch a material lengthwise (axial strain), it contracts sideways. ν measures this lateral contraction.",
+        symbols: [
+          { symbol: "ν", meaning: "Poisson's ratio (dimensionless, typically 0 to 0.5)" },
+          { symbol: "ε_lateral", meaning: "Strain perpendicular to the applied load" },
+          { symbol: "ε_axial", meaning: "Strain parallel to the applied load" },
+          { symbol: "−", meaning: "Negative sign: material contracts when stretched" }
+        ]
       }
     ],
     stemUsageTable: [
