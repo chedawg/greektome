@@ -2133,6 +2133,17 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "E", meaning: "Number of edges" },
           { symbol: "F", meaning: "Number of faces" }
         ]
+      },
+      {
+        equation: "P = ε₀χₑE → D = ε₀(1 + χₑ)E = ε₀εᵣE",
+        description: "Electric susceptibility — χₑ measures how easily a dielectric material polarizes in an electric field, directly determining the relative permittivity εᵣ.",
+        symbols: [
+          { symbol: "P", meaning: "Polarization density (electric dipole moment per unit volume)" },
+          { symbol: "χₑ", meaning: "Electric susceptibility (dimensionless)" },
+          { symbol: "ε₀", meaning: "Permittivity of free space" },
+          { symbol: "εᵣ", meaning: "Relative permittivity = 1 + χₑ" },
+          { symbol: "D", meaning: "Electric displacement field" }
+        ]
       }
     ],
     stemUsageTable: [
