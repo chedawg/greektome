@@ -1830,57 +1830,94 @@ export const greekLetters: GreekLetter[] = [
     unicodeHex: "U+03C5",
     latexCode: "\\upsilon",
     htmlEntity: "&upsilon;",
-    description: "Mainly seen in particle physics for the upsilon meson (Υ), a bound state of bottom quark and antiquark. Its discovery confirmed the bottom quark. Rarely used elsewhere due to similarity with Latin u, v, and ν.",
+    description: "Mainly known for the upsilon meson (Υ), a bound state of bottom quark and antiquark whose discovery confirmed the existence of the bottom (beauty) quark — the fifth quark. In linguistics, upsilon is the ancestor of Latin U, V, W, Y, and F. Despite its limited STEM use, it occupies a pivotal position in the story of matter and the Standard Model.",
     typicalUses: [
       "Upsilon meson Υ(bb̄) in particle physics",
-      "Rarely used elsewhere in STEM",
-      "Sometimes for specific volume in older texts",
-      "Occasionally as a generic function variable"
+      "Specific volume in older thermodynamic texts (υ = V/m)",
+      "Occasionally for velocity (in fluid dynamics, to avoid v/ν confusion)",
+      "Generic function variable when other letters are exhausted",
+      "Four-velocity in special relativity (uᵘ, sometimes written υ)",
+      "Frequency in some European physics traditions",
+      "Astronomical object naming (Υ Andromedae — planetary system)"
     ],
-    domainTags: ["physics"],
-    formulaExamples: ["Υ(1S): mass ≈ 9.46 GeV/c²", "Υ(bb̄) — bottom-antibottom bound state"],
-    audioText: "Upsilon. Mainly seen in particle physics for the upsilon meson.",
+    domainTags: ["physics", "astronomy"],
+    formulaExamples: ["Υ(1S): mass ≈ 9.46 GeV/c²", "Υ(bb̄) — bottom-antibottom bound state", "Υ → e⁺e⁻ (leptonic decay)", "υ = V/m (specific volume)", "Υ(4S) → B⁰B̄⁰ (B-factory)"],
+    audioText: "Upsilon. Known for the upsilon meson in particle physics. Ancestor of Latin letters U, V, W, and Y.",
     latinEquivalents: [
-      { char: "u", name: "u (lowercase)", stemUses: ["Velocity component (x-direction, in fluid dynamics)", "Atomic mass unit (u ≈ 1.661×10⁻²⁷ kg)", "Internal energy per unit mass"] },
-      { char: "U", name: "U (uppercase)", stemUses: ["Internal energy (thermodynamics)", "Potential energy", "Uranium (element)", "Unitary matrix"] }
+      { char: "u", name: "u (lowercase)", stemUses: ["Velocity component (x-direction in fluid dynamics)", "Atomic mass unit (u ≈ 1.661×10⁻²⁷ kg)", "Internal energy per unit mass", "Displacement (elasticity)"] },
+      { char: "U", name: "U (uppercase)", stemUses: ["Internal energy (thermodynamics)", "Potential energy", "Uranium (element)", "Unitary matrix U(n)", "CKM matrix element"] },
+      { char: "V", name: "V (uppercase)", stemUses: ["Volume", "Voltage / electric potential", "Volt (unit)"] },
+      { char: "Y", name: "Y (uppercase)", stemUses: ["Young's modulus (Y or E)", "Hypercharge in particle physics", "Yttrium (element)"] }
     ],
     equationBreakdowns: [
       {
         equation: "Υ(1S) → e⁺e⁻ or μ⁺μ⁻",
-        description: "The upsilon meson can decay into lepton-antilepton pairs — a key signature used to discover it.",
+        description: "The upsilon meson decays into lepton-antilepton pairs via the electromagnetic force — a key signature used to discover and study it.",
         symbols: [
-          { symbol: "Υ(1S)", meaning: "Ground state upsilon meson (bb̄ bound state)" },
-          { symbol: "e⁺e⁻", meaning: "Electron-positron pair" },
-          { symbol: "μ⁺μ⁻", meaning: "Muon-antimuon pair" }
+          { symbol: "Υ(1S)", meaning: "Ground state upsilon meson (bb̄ bound state, mass ≈ 9.46 GeV/c²)" },
+          { symbol: "e⁺e⁻", meaning: "Electron-positron pair (leptonic decay)" },
+          { symbol: "μ⁺μ⁻", meaning: "Muon-antimuon pair (alternative leptonic channel)" }
+        ]
+      },
+      {
+        equation: "Υ(4S) → B⁰B̄⁰ — the B-factory reaction",
+        description: "The Υ(4S) resonance sits just above the threshold for producing B-meson pairs, making it the ideal 'B-factory' for studying CP violation.",
+        symbols: [
+          { symbol: "Υ(4S)", meaning: "Fourth excited state of upsilon (mass ≈ 10.58 GeV/c²)" },
+          { symbol: "B⁰", meaning: "Neutral B-meson (contains a bottom quark)" },
+          { symbol: "B̄⁰", meaning: "Anti-B-meson (contains an anti-bottom quark)" }
+        ]
+      },
+      {
+        equation: "E_binding(Υ) = 2m_b − m_Υ ≈ 1.1 GeV",
+        description: "The binding energy of the bb̄ system — reveals the strength of the strong force at the scale of heavy quarks.",
+        symbols: [
+          { symbol: "E_binding", meaning: "Energy holding the quarks together" },
+          { symbol: "m_b", meaning: "Bottom quark mass (≈ 4.18 GeV/c²)" },
+          { symbol: "m_Υ", meaning: "Upsilon meson mass (≈ 9.46 GeV/c²)" }
         ]
       }
     ],
     stemUsageTable: [
-      { field: "Particle Physics", meaning: "Upsilon meson", formula: "Υ(1S): mass ≈ 9.46 GeV/c²" },
-      { field: "Particle Physics", meaning: "Bottom quark confirmation", formula: "Υ = bb̄ bound state" },
-      { field: "Thermodynamics", meaning: "Specific volume (rare)", formula: "υ = V/m (older notation)" }
+      { field: "Particle Physics", meaning: "Upsilon meson (bb̄)", formula: "Υ(1S): mass ≈ 9.46 GeV/c²" },
+      { field: "Particle Physics", meaning: "B-factory production", formula: "Υ(4S) → B⁰B̄⁰" },
+      { field: "Particle Physics", meaning: "Bottom quark confirmation", formula: "Υ = bb̄ bound state (discovered 1977)" },
+      { field: "QCD", meaning: "Heavy quarkonium spectroscopy", formula: "Υ(1S), Υ(2S), Υ(3S) — excited states" },
+      { field: "Thermodynamics", meaning: "Specific volume (older notation)", formula: "υ = V/m = 1/ρ" },
+      { field: "Astronomy", meaning: "Star/system naming", formula: "Υ Andromedae (exoplanetary system)" },
+      { field: "Linguistics", meaning: "Ancestor of five Latin letters", formula: "Υ → U, V, W, Y, F" }
     ],
     confusionChart: [
-      { char: "ν", name: "Nu", difference: "ν is V-shaped; υ is U-shaped (rounder bottom)" },
-      { char: "v", name: "Latin v", difference: "v has a sharp point; υ is rounded" },
-      { char: "u", name: "Latin u", difference: "u and υ are nearly identical in many fonts" },
-      { char: "Y", name: "Latin Y", difference: "Uppercase Υ and Y look very similar" }
+      { char: "ν", name: "Nu", difference: "ν is V-shaped with a sharp point; υ is U-shaped with a rounded bottom" },
+      { char: "v", name: "Latin v", difference: "v has a sharp point; υ is rounded — but nearly identical in many fonts" },
+      { char: "u", name: "Latin u", difference: "u and υ are virtually identical in most modern typefaces" },
+      { char: "Y", name: "Latin Y", difference: "Uppercase Υ and Y are very similar — Y descends from Υ historically" },
+      { char: "γ", name: "Gamma", difference: "γ dips below baseline; υ sits on it" }
     ],
     timeline: [
-      { year: "~800 BCE", event: "From Phoenician 'waw' (hook)", person: "Phoenicians" },
-      { year: "1977", event: "Υ meson discovered at Fermilab, confirming bottom quark", person: "Leon Lederman et al." }
+      { year: "~1000 BCE", event: "Derived from Phoenician 'waw' (hook/nail)", person: "Phoenicians" },
+      { year: "~700 BCE", event: "Etruscans borrow Υ, eventually producing Latin V, then U, W, Y, F", person: "Etruscans/Romans" },
+      { year: "1977", event: "Υ meson discovered at Fermilab, confirming the bottom quark", person: "Leon Lederman et al." },
+      { year: "1977", event: "False alarm: 'Oops-Leon' bump at 6 GeV retracted weeks before real discovery", person: "Leon Lederman" },
+      { year: "1999", event: "Υ(4S) used at B-factories (BaBar, Belle) to study CP violation", person: "SLAC & KEK" },
+      { year: "2001", event: "CP violation in B-meson system confirmed using Υ(4S) decays", person: "BaBar & Belle (Nobel 2008)" }
     ],
     contextBridges: [
-      { fromField: "Particle Physics", toField: "Cosmology", insight: "The upsilon meson's existence confirmed the third generation of quarks — essential for understanding matter-antimatter asymmetry and why the universe has any matter at all." }
+      { fromField: "Particle Physics", toField: "Cosmology", insight: "The upsilon meson's existence confirmed the third generation of quarks — essential for CP violation, which explains the matter-antimatter asymmetry and ultimately why the universe has any matter at all." },
+      { fromField: "Particle Physics", toField: "QCD", insight: "Υ spectroscopy (Υ(1S), Υ(2S), Υ(3S)...) provides precision tests of QCD — the spacing of these excited states maps the strong force potential between heavy quarks, analogous to hydrogen's spectral lines for electromagnetism." },
+      { fromField: "Linguistics", toField: "Typography", insight: "Upsilon is the most genealogically productive Greek letter: it spawned Latin U, V, W, Y, and (via Etruscan digamma) F. Five of the 26 English letters trace back to this single Greek ancestor." }
     ],
     relatedSymbols: [
-      { char: "ν", slug: "nu", relationship: "Visually very similar — often confused" },
-      { char: "μ", slug: "mu", relationship: "Upsilon decays into muon pairs (Υ → μ⁺μ⁻)" }
+      { char: "ν", slug: "nu", relationship: "Visually very similar — the most commonly confused Greek letter pair" },
+      { char: "μ", slug: "mu", relationship: "Upsilon decays into muon pairs (Υ → μ⁺μ⁻)" },
+      { char: "β", slug: "beta", relationship: "Bottom quark was predicted by extending the α/β/γ pattern to a third generation" },
+      { char: "ψ", slug: "psi", relationship: "J/ψ meson (cc̄) is the charm analog of Υ (bb̄) — both are heavy quarkonium" }
     ],
-    etymology: "From Phoenician 'waw' (𐤅), meaning 'hook' or 'nail.' The name 'upsilon' means 'simple u' (ύ ψιλόν) — distinguishing it from diphthongs.",
-    culturalNote: "Leon Lederman initially called the upsilon meson 'Oops-Leon' (a pun on his name and 'upsilon') after a false discovery claim was retracted — before the real particle was confirmed shortly after.",
-    confusionWarning: "υ (upsilon) is easily confused with ν (nu), v (Latin v), and u (Latin u). Context is essential.",
-    funFact: "Lederman's team initially announced the discovery of the Υ as a bump at 6 GeV — which turned out to be a statistical fluctuation. The real Υ was found weeks later at 9.46 GeV. The false alarm was nicknamed the 'Oops-Leon' particle."
+    etymology: "From Phoenician 'waw' (𐤅), meaning 'hook' or 'nail.' The name 'upsilon' means 'simple u' (ύ ψιλόν) — distinguishing it from diphthongs that sounded similar. It's the most genealogically productive Greek letter, spawning five Latin letters: U, V, W, Y, and (indirectly) F.",
+    culturalNote: "Leon Lederman initially nicknamed the upsilon meson 'Oops-Leon' (a pun on his name and 'upsilon') after a false discovery claim at 6 GeV was retracted — before the real particle was confirmed at 9.46 GeV weeks later. The name became a cautionary tale about premature announcements in physics. Lederman later won the Nobel Prize (1988) for the muon neutrino, not the upsilon.",
+    confusionWarning: "υ (upsilon) is easily confused with ν (nu), v (Latin v), and u (Latin u). In handwriting, make υ distinctly rounded at the bottom. The mnemonic: 'upsilon is U-shaped.'",
+    historicalNote: "The Υ meson discovery at Fermilab in 1977 by Lederman's team confirmed the existence of the bottom (beauty) quark — the fifth of six quarks in the Standard Model.",
+    funFact: "Upsilon is the ancestor of FIVE modern Latin letters: U (from V, which came from Υ), V (the original Latin form of Υ), W ('double U'), Y (borrowed directly from Υ by the Romans), and F (via the Etruscan adaptation of digamma, itself related to waw/Υ). No other Greek letter has been so prolific in spawning descendants."
   },
   {
     slug: "phi",
