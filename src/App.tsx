@@ -12,6 +12,7 @@ import LatinPage from "./pages/LatinPage";
 import LatinDetailPage from "./pages/LatinDetailPage";
 import NotFound from "./pages/NotFound";
 import QuizPage from "./pages/QuizPage";
+import TimelinePage from "./pages/TimelinePage";
 
 const queryClient = new QueryClient();
 
