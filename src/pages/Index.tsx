@@ -309,6 +309,32 @@ const Index = () => {
         </div>
       </div>
 
+      {/* ═══════ FAVORITES SECTION ═══════ */}
+      {favoriteSymbols.length > 0 && (
+        <section className="border-y border-border bg-gradient-to-r from-primary/5 via-transparent to-primary/5">
+          <div className="mx-auto max-w-5xl px-4 py-10">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-bold text-foreground">★ My Favorites</h2>
+              <Link to="/symbols" className="text-sm text-primary hover:text-primary/80 transition-colors">
+                View all →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+              {favoriteSymbols.map((sym) => (
+                <Link
+                  key={sym.slug}
+                  to={`/symbol/${sym.slug}`}
+                  className="group flex flex-col items-center rounded-xl border border-border bg-card p-3 text-center transition-all hover:border-primary/50 card-glow hover:card-glow-hover"
+                >
+                  <div className="font-glyph text-2xl text-glyph group-hover:scale-110 transition-transform">{sym.char}</div>
+                  <div className="text-[10px] text-muted-foreground mt-1 truncate w-full">{sym.name}</div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ═══════ SYMBOL OF THE DAY ═══════ */}
       <section className="border-y border-border bg-gradient-to-r from-primary/5 via-transparent to-primary/5">
         <div className="mx-auto max-w-5xl px-4 py-10">
