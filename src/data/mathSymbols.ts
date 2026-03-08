@@ -2201,8 +2201,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math"],
     typicalUses: ["A ∖ B — elements in A not in B", "ℝ ∖ ℚ — irrational numbers"],
     relatedSymbols: ["complement", "union", "intersection"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1874, context: "Set difference emerged from Cantor's formalization of set operations in his foundational work on set theory." },
+    ],
+    equations: [
+      {
+        equation: "ℝ ∖ ℚ = set of irrational numbers",
+        name: "Irrationals as Set Difference",
+        description: "The irrational numbers are precisely the real numbers that are not rational — elegantly expressed as a set difference.",
+        symbols: [
+          { symbol: "∖", meaning: "Set minus (set difference)" },
+          { symbol: "ℝ", meaning: "Real numbers" },
+          { symbol: "ℚ", meaning: "Rational numbers" },
+        ],
+      },
+    ],
     latexCode: "\\setminus",
   },
   {
