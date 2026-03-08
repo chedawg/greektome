@@ -460,12 +460,20 @@ export const latinLetters: LatinLetter[] = [
       { domain: "Analysis", meaning: "Appears in integrals", example: "∫₋∞^∞ e^(−x²) dx = √π" },
       { domain: "Physics", meaning: "Ubiquitous constant", example: "T = 2π√(L/g)" },
     ],
-    equations: [{
-      equation: "A = πr²",
-      name: "Circle Area",
-      description: "Area of a circle with radius r.",
-      symbols: [{ symbol: "π", meaning: "Pi ≈ 3.14159…" }, { symbol: "r", meaning: "Radius" }],
-    }],
+    equations: [
+      {
+        equation: "A = πr²",
+        name: "Circle Area",
+        description: "Area of a circle with radius r.",
+        symbols: [{ symbol: "π", meaning: "Pi ≈ 3.14159…" }, { symbol: "r", meaning: "Radius" }],
+      },
+      {
+        equation: "∫₋∞^∞ e^(−x²) dx = √π",
+        name: "Gaussian Integral",
+        description: "The integral of the Gaussian function, fundamental to probability and statistics.",
+        symbols: [{ symbol: "π", meaning: "Pi" }, { symbol: "e", meaning: "Euler's number" }, { symbol: "x", meaning: "Variable of integration" }],
+      },
+    ],
     codes: {
       upper: makeCodeRef("Π", { latex: "\\Pi", mathJax: "\\Pi", lean: "Real.pi", ascii: "Pi", htmlEntity: "&Pi;" }),
       lower: makeCodeRef("π", { latex: "\\pi", mathJax: "\\pi", lean: "Real.pi", ascii: "pi", htmlEntity: "&pi;" }),
