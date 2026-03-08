@@ -1336,7 +1336,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "Math"],
     typicalUses: ["∵ x > 0, we can take √x", "Justifying steps in proofs"],
     relatedSymbols: ["therefore"],
-    history: [],
+    history: [
+      { person: "Johann Rahn", year: 1659, context: "While Rahn introduced ∴, the inverted ∵ appeared shortly after as its natural companion in proof writing." },
+    ],
     equations: [],
     latexCode: "\\because",
   },
@@ -1355,9 +1357,17 @@ export const mathSymbols: MathSymbol[] = [
     ],
     relatedSymbols: ["double-turnstile"],
     history: [
-      { person: "Gottlob Frege", year: 1879, context: "Introduced the Urteilsstrich (judgment stroke) in Begriffsschrift, which evolved into ⊢." },
+      { person: "Gottlob Frege", year: 1879, context: "Introduced the judgment stroke in Begriffsschrift, which evolved into ⊢." },
+      { person: "Gerhard Gentzen", year: 1935, context: "Used ⊢ systematically in his natural deduction and sequent calculus, giving it its modern meaning." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "Γ ⊢ A → B  and  Γ ⊢ A  ⟹  Γ ⊢ B",
+        name: "Modus Ponens",
+        description: "The fundamental rule of inference: if we can prove an implication and its antecedent, we can prove the consequent.",
+        symbols: [{ symbol: "⊢", meaning: "Proves / derives" }, { symbol: "→", meaning: "Implies" }, { symbol: "Γ", meaning: "Set of assumptions" }],
+      },
+    ],
     latexCode: "\\vdash",
   },
   {
@@ -1373,8 +1383,18 @@ export const mathSymbols: MathSymbol[] = [
       "M ⊨ φ — model M satisfies formula φ",
     ],
     relatedSymbols: ["turnstile"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Alfred Tarski", year: 1936, context: "Formalized semantic truth and the satisfaction relation (⊨) in his work on truth in formalized languages." },
+      { person: "Kurt Gödel", year: 1930, context: "The completeness theorem connects ⊨ with ⊢, showing they coincide in first-order logic." },
+    ],
+    equations: [
+      {
+        equation: "Γ ⊢ φ ⟺ Γ ⊨ φ",
+        name: "Gödel's Completeness Theorem",
+        description: "In first-order logic, syntactic provability and semantic truth coincide.",
+        symbols: [{ symbol: "⊨", meaning: "Semantic entailment" }, { symbol: "⊢", meaning: "Syntactic provability" }],
+      },
+    ],
     latexCode: "\\models",
   },
 
