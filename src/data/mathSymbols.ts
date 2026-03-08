@@ -1797,8 +1797,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Physics"],
     typicalUses: ["cos(α ± β) = cos α cos β ∓ sin α sin β"],
     relatedSymbols: ["plus-minus"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "William Oughtred", year: 1631, context: "Introduced ∓ as the companion to ± in Clavis Mathematicae." },
+    ],
+    equations: [
+      {
+        equation: "cos(α ± β) = cos α cos β ∓ sin α sin β",
+        name: "Cosine Addition Identity",
+        description: "The ∓ symbol pairs with ± to indicate opposite sign choices in trigonometric identities.",
+        symbols: [
+          { symbol: "∓", meaning: "Minus when ± is plus, and vice versa" },
+          { symbol: "±", meaning: "Plus or minus" },
+        ],
+      },
+    ],
     latexCode: "\\mp",
   },
 
