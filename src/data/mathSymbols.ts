@@ -453,8 +453,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["∜x = x^(1/4)", "Stefan-Boltzmann law rearrangements", "Signal processing"],
     relatedSymbols: ["square-root", "cube-root"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Josef Stefan", year: 1879, context: "The Stefan-Boltzmann law (T = ∜(P/σA)) requires fourth roots when solving for temperature from radiated power." },
+    ],
+    equations: [
+      {
+        equation: "T = ∜(P / σA)",
+        name: "Temperature from Radiated Power",
+        description: "Rearranging the Stefan-Boltzmann law to find temperature from total radiated power.",
+        symbols: [{ symbol: "∜", meaning: "Fourth root" }, { symbol: "P", meaning: "Radiated power" }, { symbol: "σ", meaning: "Stefan-Boltzmann constant" }, { symbol: "A", meaning: "Surface area" }],
+      },
+    ],
     latexCode: "\\sqrt[4]{}",
   },
   {
@@ -630,8 +639,17 @@ export const mathSymbols: MathSymbol[] = [
       "Impossibility proofs",
     ],
     relatedSymbols: ["there-exists", "for-all"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1897, context: "The negation of ∃ followed naturally from Peano's logical notation system in Formulaire de Mathématiques." },
+    ],
+    equations: [
+      {
+        equation: "∄x ∈ ℚ : x² = 2",
+        name: "Irrationality of √2",
+        description: "There is no rational number whose square is 2 — one of the oldest impossibility results in mathematics.",
+        symbols: [{ symbol: "∄", meaning: "There does not exist" }, { symbol: "ℚ", meaning: "Rational numbers" }],
+      },
+    ],
     latexCode: "\\nexists",
   },
   {
@@ -712,8 +730,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math"],
     typicalUses: ["√2 ∉ ℚ — √2 is not rational", "0 ∉ ℕ (in some conventions)"],
     relatedSymbols: ["element-of"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1889, context: "Negation of ∈ followed from Peano's set membership notation, using a strike-through to indicate exclusion." },
+    ],
+    equations: [
+      {
+        equation: "√2 ∉ ℚ",
+        name: "Irrationality of √2",
+        description: "The square root of 2 is not a member of the rational numbers — proved by the ancient Greeks via contradiction.",
+        symbols: [{ symbol: "∉", meaning: "Is not an element of" }, { symbol: "ℚ", meaning: "Rational numbers" }],
+      },
+    ],
     latexCode: "\\notin",
     htmlEntity: "&notin;",
   },
@@ -727,7 +754,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["ℝ ∋ π — the reals contain pi", "Used when the set comes first in the expression"],
     relatedSymbols: ["element-of", "not-element-of"],
-    history: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1889, context: "Introduced as the reverse of ∈ when it was more natural to place the set before the element." },
+    ],
     equations: [],
     latexCode: "\\ni",
     htmlEntity: "&ni;",
@@ -823,8 +852,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math"],
     typicalUses: ["ℝ ⊃ ℚ — reals contain all rationals"],
     relatedSymbols: ["subset-of", "superset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Schröder", year: 1890, context: "Used superset notation alongside subset in his systematic treatment of algebraic logic." },
+    ],
+    equations: [
+      {
+        equation: "ℂ ⊃ ℝ ⊃ ℚ ⊃ ℤ ⊃ ℕ",
+        name: "Number Set Hierarchy",
+        description: "The nested containment of standard number systems — each strictly contains the previous.",
+        symbols: [{ symbol: "⊃", meaning: "Strict superset" }],
+      },
+    ],
     latexCode: "\\supset",
     htmlEntity: "&sup;",
   },
@@ -838,8 +876,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math", "CS"],
     typicalUses: ["A ⊆ A (reflexive)", "A ⊆ B ∧ B ⊆ A ⟹ A = B"],
     relatedSymbols: ["subset-of", "superset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Schröder", year: 1890, context: "Formalized subset-or-equal in Vorlesungen über die Algebra der Logik." },
+      { person: "Felix Hausdorff", year: 1914, context: "Used ⊆ extensively in Grundzüge der Mengenlehre, establishing it as the default subset relation." },
+    ],
+    equations: [
+      {
+        equation: "A ⊆ B ∧ B ⊆ A ⟹ A = B",
+        name: "Axiom of Extensionality",
+        description: "Two sets are equal if and only if each is a subset of the other.",
+        symbols: [{ symbol: "⊆", meaning: "Subset or equal" }, { symbol: "⟹", meaning: "Implies" }],
+      },
+    ],
     latexCode: "\\subseteq",
     htmlEntity: "&sube;",
   },
@@ -853,7 +901,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math"],
     typicalUses: ["Reverse of ⊆"],
     relatedSymbols: ["superset-of", "subset-or-equal"],
-    history: [],
+    history: [
+      { person: "Ernst Schröder", year: 1890, context: "Introduced as the reverse relation of ⊆ in his algebraic logic framework." },
+    ],
     equations: [],
     latexCode: "\\supseteq",
     htmlEntity: "&supe;",
@@ -1002,8 +1052,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "CS", "Engineering"],
     typicalUses: ["Constraints and bounds", "n ≥ 0 — non-negative integers"],
     relatedSymbols: ["less-than-or-equal", "much-greater-than"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Pierre Bouguer", year: 1734, context: "Introduced ≥ alongside ≤ as refinements of the strict inequality signs." },
+    ],
+    equations: [
+      {
+        equation: "n! ≥ 2^(n−1) for n ≥ 1",
+        name: "Factorial Growth Bound",
+        description: "Factorial grows at least as fast as exponential — a fundamental inequality in combinatorics.",
+        symbols: [{ symbol: "≥", meaning: "Greater than or equal to" }, { symbol: "n!", meaning: "n factorial" }],
+      },
+    ],
     latexCode: "\\geq",
     htmlEntity: "&ge;",
   },
@@ -1021,8 +1080,18 @@ export const mathSymbols: MathSymbol[] = [
       "Asymptotic analysis and approximations",
     ],
     relatedSymbols: ["much-greater-than", "less-than-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Edmund Landau", year: 1909, context: "Used ≪ in analytic number theory (Vinogradov notation) to mean 'is bounded by a constant times'." },
+      { person: "Ivan Vinogradov", year: 1930, context: "Popularized ≪ as an alternative to Big-O notation in number-theoretic estimates." },
+    ],
+    equations: [
+      {
+        equation: "v ≪ c ⟹ γ ≈ 1",
+        name: "Classical Limit of Relativity",
+        description: "When velocity is much less than the speed of light, the Lorentz factor approaches 1.",
+        symbols: [{ symbol: "≪", meaning: "Much less than" }, { symbol: "c", meaning: "Speed of light" }, { symbol: "γ", meaning: "Lorentz factor" }],
+      },
+    ],
     latexCode: "\\ll",
   },
   {
@@ -1031,12 +1100,21 @@ export const mathSymbols: MathSymbol[] = [
     name: "Much Greater Than",
     unicodeName: "MUCH GREATER-THAN",
     category: "Relations & Ordering",
-    description: "Indicates one quantity is vastly larger than another.",
+    description: "Indicates one quantity is vastly larger than another. Essential for asymptotic arguments and physical approximations.",
     domainTags: ["Physics", "Math"],
     typicalUses: ["n ≫ 1 — large sample size", "R ≫ r — one radius dominates"],
     relatedSymbols: ["much-less-than", "greater-than-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Edmund Landau", year: 1909, context: "Used alongside ≪ in analytic number theory as a compact way to express asymptotic dominance." },
+    ],
+    equations: [
+      {
+        equation: "kT ≫ ℏω ⟹ classical regime",
+        name: "Classical Limit of Quantum Systems",
+        description: "When thermal energy far exceeds quantum energy spacing, quantum effects become negligible.",
+        symbols: [{ symbol: "≫", meaning: "Much greater than" }, { symbol: "kT", meaning: "Thermal energy" }, { symbol: "ℏω", meaning: "Quantum energy spacing" }],
+      },
+    ],
     latexCode: "\\gg",
   },
   {
@@ -1112,8 +1190,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry", "Engineering"],
     typicalUses: ["Indicating perpendicularity", "Right triangles", "Architectural plans"],
     relatedSymbols: ["angle", "perpendicular"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Defined the right angle as the angle formed when a straight line meets another so that adjacent angles are equal (Book I, Definition 10)." },
+    ],
+    equations: [
+      {
+        equation: "a² + b² = c²",
+        name: "Pythagorean Theorem",
+        description: "In a right triangle (containing ∟), the square of the hypotenuse equals the sum of the squares of the other two sides.",
+        symbols: [{ symbol: "a, b", meaning: "Legs of the right triangle" }, { symbol: "c", meaning: "Hypotenuse" }],
+      },
+    ],
   },
   {
     char: "∥",
@@ -1129,8 +1216,18 @@ export const mathSymbols: MathSymbol[] = [
       "Parallel transport in differential geometry",
     ],
     relatedSymbols: ["perpendicular", "angle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "The parallel postulate (Postulate 5) of Euclid's Elements became one of the most debated axioms in mathematical history." },
+      { person: "Nikolai Lobachevsky", year: 1829, context: "Showed that denying the parallel postulate leads to consistent non-Euclidean geometry." },
+    ],
+    equations: [
+      {
+        equation: "1/R_total = 1/R₁ + 1/R₂",
+        name: "Parallel Resistance",
+        description: "Total resistance of resistors in parallel — a fundamental circuit analysis formula.",
+        symbols: [{ symbol: "∥", meaning: "In parallel" }, { symbol: "R", meaning: "Resistance" }],
+      },
+    ],
     latexCode: "\\parallel",
   },
   {
@@ -1148,8 +1245,18 @@ export const mathSymbols: MathSymbol[] = [
       "Statistical independence: X ⊥ Y",
     ],
     relatedSymbols: ["parallel", "top"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Perpendicularity was central to Euclidean constructions throughout the Elements." },
+      { person: "Gottlob Frege", year: 1879, context: "⊥ adopted in logic to represent absurdity/falsehood, the dual of truth (⊤)." },
+    ],
+    equations: [
+      {
+        equation: "u · v = 0 ⟺ u ⊥ v",
+        name: "Orthogonality Condition",
+        description: "Two vectors are perpendicular if and only if their dot product is zero.",
+        symbols: [{ symbol: "⊥", meaning: "Perpendicular / orthogonal" }, { symbol: "·", meaning: "Dot product" }],
+      },
+    ],
     latexCode: "\\perp",
     htmlEntity: "&perp;",
   },
@@ -1163,8 +1270,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "CS", "Type Theory"],
     typicalUses: ["⊤ — logical true", "Tautology in proof theory", "Top type in type theory"],
     relatedSymbols: ["perpendicular"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Gottlob Frege", year: 1879, context: "The concept of tautology/truth as a logical constant was implicit in Frege's Begriffsschrift." },
+      { person: "Ludwig Wittgenstein", year: 1921, context: "Formally defined 'tautology' in Tractatus Logico-Philosophicus as a proposition true under all possible truth assignments." },
+    ],
+    equations: [
+      {
+        equation: "P ∨ ¬P = ⊤",
+        name: "Law of Excluded Middle",
+        description: "A proposition or its negation is always true — a tautology in classical logic.",
+        symbols: [{ symbol: "⊤", meaning: "True / tautology" }, { symbol: "∨", meaning: "Logical OR" }, { symbol: "¬", meaning: "Negation" }],
+      },
+    ],
     latexCode: "\\top",
   },
 
@@ -1219,7 +1336,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "Math"],
     typicalUses: ["∵ x > 0, we can take √x", "Justifying steps in proofs"],
     relatedSymbols: ["therefore"],
-    history: [],
+    history: [
+      { person: "Johann Rahn", year: 1659, context: "While Rahn introduced ∴, the inverted ∵ appeared shortly after as its natural companion in proof writing." },
+    ],
     equations: [],
     latexCode: "\\because",
   },
@@ -1238,9 +1357,17 @@ export const mathSymbols: MathSymbol[] = [
     ],
     relatedSymbols: ["double-turnstile"],
     history: [
-      { person: "Gottlob Frege", year: 1879, context: "Introduced the Urteilsstrich (judgment stroke) in Begriffsschrift, which evolved into ⊢." },
+      { person: "Gottlob Frege", year: 1879, context: "Introduced the judgment stroke in Begriffsschrift, which evolved into ⊢." },
+      { person: "Gerhard Gentzen", year: 1935, context: "Used ⊢ systematically in his natural deduction and sequent calculus, giving it its modern meaning." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "Γ ⊢ A → B  and  Γ ⊢ A  ⟹  Γ ⊢ B",
+        name: "Modus Ponens",
+        description: "The fundamental rule of inference: if we can prove an implication and its antecedent, we can prove the consequent.",
+        symbols: [{ symbol: "⊢", meaning: "Proves / derives" }, { symbol: "→", meaning: "Implies" }, { symbol: "Γ", meaning: "Set of assumptions" }],
+      },
+    ],
     latexCode: "\\vdash",
   },
   {
@@ -1256,8 +1383,18 @@ export const mathSymbols: MathSymbol[] = [
       "M ⊨ φ — model M satisfies formula φ",
     ],
     relatedSymbols: ["turnstile"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Alfred Tarski", year: 1936, context: "Formalized semantic truth and the satisfaction relation (⊨) in his work on truth in formalized languages." },
+      { person: "Kurt Gödel", year: 1930, context: "The completeness theorem connects ⊨ with ⊢, showing they coincide in first-order logic." },
+    ],
+    equations: [
+      {
+        equation: "Γ ⊢ φ ⟺ Γ ⊨ φ",
+        name: "Gödel's Completeness Theorem",
+        description: "In first-order logic, syntactic provability and semantic truth coincide.",
+        symbols: [{ symbol: "⊨", meaning: "Semantic entailment" }, { symbol: "⊢", meaning: "Syntactic provability" }],
+      },
+    ],
     latexCode: "\\models",
   },
 
@@ -1268,35 +1405,54 @@ export const mathSymbols: MathSymbol[] = [
     name: "Direct Sum / XOR",
     unicodeName: "CIRCLED PLUS",
     category: "Operators",
-    description: "A plus inside a circle. In algebra, the direct sum of groups/spaces. In logic and CS, exclusive OR (XOR). In physics, used for various circled operations.",
-    domainTags: ["Abstract Algebra", "CS", "Linear Algebra", "Logic"],
+    description: "In algebra, the direct sum of groups, rings, or vector spaces. In Boolean logic and CS, represents exclusive OR (XOR). The circle distinguishes it from ordinary addition.",
+    domainTags: ["Abstract Algebra", "CS", "Cryptography", "Linear Algebra"],
     typicalUses: [
-      "V ⊕ W — direct sum of vector spaces",
-      "A ⊕ B — exclusive or (XOR) in Boolean logic",
-      "ℤ₂ ⊕ ℤ₃ ≅ ℤ₆ — direct sum of cyclic groups",
-      "Bitwise XOR in cryptography",
+      "V = V₁ ⊕ V₂ — direct sum decomposition",
+      "XOR in Boolean logic and bitwise operations",
+      "One-time pad encryption: ciphertext = plaintext ⊕ key",
     ],
     relatedSymbols: ["tensor-product", "circled-minus"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Emmy Noether", year: 1929, context: "Used direct sums in her foundational work on module theory and abstract algebra." },
+      { person: "Claude Shannon", year: 1949, context: "XOR (⊕) became fundamental to information theory and cryptography in Shannon's Communication Theory of Secrecy Systems." },
+    ],
+    equations: [
+      {
+        equation: "ℝ³ = span{e₁} ⊕ span{e₂} ⊕ span{e₃}",
+        name: "Direct Sum Decomposition",
+        description: "3D space decomposes as the direct sum of three 1-dimensional subspaces along the standard basis.",
+        symbols: [{ symbol: "⊕", meaning: "Direct sum" }, { symbol: "span", meaning: "Linear span" }],
+      },
+    ],
     latexCode: "\\oplus",
   },
   {
     char: "⊗",
     slug: "tensor-product",
-    name: "Tensor Product / Circled Times",
+    name: "Tensor Product",
     unicodeName: "CIRCLED TIMES",
     category: "Operators",
-    description: "A times inside a circle. Denotes the tensor product in linear algebra, the Kronecker product of matrices, or the XNOR operation.",
-    domainTags: ["Linear Algebra", "Quantum Mechanics", "CS"],
+    description: "The tensor product of vector spaces, modules, or algebras. Also used for the Kronecker product of matrices. Fundamental to quantum mechanics, differential geometry, and multilinear algebra.",
+    domainTags: ["Linear Algebra", "Physics", "Quantum Mechanics"],
     typicalUses: [
       "V ⊗ W — tensor product of vector spaces",
-      "A ⊗ B — Kronecker product of matrices",
-      "|ψ⟩ ⊗ |φ⟩ — tensor product of quantum states",
+      "Kronecker product of matrices: A ⊗ B",
+      "Quantum entanglement: |ψ⟩ ⊗ |φ⟩",
     ],
     relatedSymbols: ["direct-sum"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Hassler Whitney", year: 1938, context: "Formalized the tensor product of vector spaces in his work on differential geometry and topology." },
+      { person: "Werner Heisenberg", year: 1925, context: "Tensor products became essential in quantum mechanics for describing composite quantum systems." },
+    ],
+    equations: [
+      {
+        equation: "|ψ⟩_AB = |0⟩_A ⊗ |1⟩_B",
+        name: "Quantum Composite State",
+        description: "The state of a two-particle system is the tensor product of individual particle states.",
+        symbols: [{ symbol: "⊗", meaning: "Tensor product" }, { symbol: "|⟩", meaning: "Quantum state (ket)" }],
+      },
+    ],
     latexCode: "\\otimes",
   },
   {
