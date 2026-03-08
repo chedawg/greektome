@@ -125,21 +125,24 @@ const Index = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background pointer-events-none z-[1]" />
 
         <div className="mx-auto max-w-5xl px-4 py-24 md:py-32 text-center relative z-10">
-          {/* Historical quote */}
-          <motion.blockquote
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2 }}
-            className="mb-8 max-w-2xl mx-auto"
-          >
-            <p className="text-sm md:text-base italic text-muted-foreground leading-relaxed">
-              "By relieving the brain of all unnecessary work, a good notation sets it free to concentrate
-              on more advanced problems."
-            </p>
-            <cite className="text-xs text-primary/70 mt-2 block not-italic">
-              — Alfred North Whitehead, <span className="text-muted-foreground">An Introduction to Mathematics (1911)</span>
-            </cite>
-          </motion.blockquote>
+          {/* Rotating historical quote */}
+          <div className="mb-8 max-w-2xl mx-auto min-h-[80px] flex items-center justify-center">
+            <motion.blockquote
+              key={quoteIndex}
+              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+              transition={{ duration: 0.8 }}
+            >
+              <p className="text-sm md:text-base italic text-muted-foreground leading-relaxed">
+                "{historicalQuotes[quoteIndex].text}"
+              </p>
+              <cite className="text-xs text-primary/70 mt-2 block not-italic">
+                — {historicalQuotes[quoteIndex].author},{" "}
+                <span className="text-muted-foreground">{historicalQuotes[quoteIndex].source}</span>
+              </cite>
+            </motion.blockquote>
+          </div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
