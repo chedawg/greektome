@@ -2057,8 +2057,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Physics", "Vector Calculus"],
     typicalUses: ["Gauss's law: ∯ E·dA = Q/ε₀", "Magnetic flux through a closed surface"],
     relatedSymbols: ["double-integral", "contour-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Carl Friedrich Gauss", year: 1813, context: "Gauss's law relating electric flux through a closed surface to enclosed charge laid the foundation for this integral's usage." },
+    ],
+    equations: [
+      {
+        equation: "∯ₛ E⃗·dA⃗ = Q/ε₀",
+        name: "Gauss's Law (Integral Form)",
+        description: "The total electric flux through a closed surface equals the enclosed charge divided by the permittivity of free space.",
+        symbols: [
+          { symbol: "∯", meaning: "Surface integral over a closed surface" },
+          { symbol: "E⃗", meaning: "Electric field vector" },
+          { symbol: "ε₀", meaning: "Permittivity of free space" },
+        ],
+      },
+    ],
     latexCode: "\\oiint",
   },
   {
