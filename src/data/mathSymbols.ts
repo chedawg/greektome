@@ -401,7 +401,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Saunders Mac Lane", year: 1945, context: "Formalized coproducts as part of category theory alongside Samuel Eilenberg." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "A ∐ B = (A × {0}) ∪ (B × {1})",
+        name: "Disjoint Union Construction",
+        description: "The disjoint union tags each element with its source set, ensuring elements from A and B remain distinguishable even if A and B overlap.",
+        symbols: [
+          { symbol: "∐", meaning: "Disjoint union (coproduct)" },
+          { symbol: "×", meaning: "Cartesian product" },
+          { symbol: "∪", meaning: "Set union" },
+        ],
+      },
+    ],
     latexCode: "\\coprod",
   },
   {
