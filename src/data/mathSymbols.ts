@@ -1190,8 +1190,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry", "Engineering"],
     typicalUses: ["Indicating perpendicularity", "Right triangles", "Architectural plans"],
     relatedSymbols: ["angle", "perpendicular"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Defined the right angle as the angle formed when a straight line meets another so that adjacent angles are equal (Book I, Definition 10)." },
+    ],
+    equations: [
+      {
+        equation: "a² + b² = c²",
+        name: "Pythagorean Theorem",
+        description: "In a right triangle (containing ∟), the square of the hypotenuse equals the sum of the squares of the other two sides.",
+        symbols: [{ symbol: "a, b", meaning: "Legs of the right triangle" }, { symbol: "c", meaning: "Hypotenuse" }],
+      },
+    ],
   },
   {
     char: "∥",
@@ -1207,8 +1216,18 @@ export const mathSymbols: MathSymbol[] = [
       "Parallel transport in differential geometry",
     ],
     relatedSymbols: ["perpendicular", "angle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "The parallel postulate (Postulate 5) of Euclid's Elements became one of the most debated axioms in mathematical history." },
+      { person: "Nikolai Lobachevsky", year: 1829, context: "Showed that denying the parallel postulate leads to consistent non-Euclidean geometry." },
+    ],
+    equations: [
+      {
+        equation: "1/R_total = 1/R₁ + 1/R₂",
+        name: "Parallel Resistance",
+        description: "Total resistance of resistors in parallel — a fundamental circuit analysis formula.",
+        symbols: [{ symbol: "∥", meaning: "In parallel" }, { symbol: "R", meaning: "Resistance" }],
+      },
+    ],
     latexCode: "\\parallel",
   },
   {
@@ -1226,8 +1245,18 @@ export const mathSymbols: MathSymbol[] = [
       "Statistical independence: X ⊥ Y",
     ],
     relatedSymbols: ["parallel", "top"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Perpendicularity was central to Euclidean constructions throughout the Elements." },
+      { person: "Gottlob Frege", year: 1879, context: "⊥ adopted in logic to represent absurdity/falsehood, the dual of truth (⊤)." },
+    ],
+    equations: [
+      {
+        equation: "u · v = 0 ⟺ u ⊥ v",
+        name: "Orthogonality Condition",
+        description: "Two vectors are perpendicular if and only if their dot product is zero.",
+        symbols: [{ symbol: "⊥", meaning: "Perpendicular / orthogonal" }, { symbol: "·", meaning: "Dot product" }],
+      },
+    ],
     latexCode: "\\perp",
     htmlEntity: "&perp;",
   },
@@ -1241,8 +1270,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "CS", "Type Theory"],
     typicalUses: ["⊤ — logical true", "Tautology in proof theory", "Top type in type theory"],
     relatedSymbols: ["perpendicular"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Gottlob Frege", year: 1879, context: "The concept of tautology/truth as a logical constant was implicit in Frege's Begriffsschrift." },
+      { person: "Ludwig Wittgenstein", year: 1921, context: "Formally defined 'tautology' in Tractatus Logico-Philosophicus as a proposition true under all possible truth assignments." },
+    ],
+    equations: [
+      {
+        equation: "P ∨ ¬P = ⊤",
+        name: "Law of Excluded Middle",
+        description: "A proposition or its negation is always true — a tautology in classical logic.",
+        symbols: [{ symbol: "⊤", meaning: "True / tautology" }, { symbol: "∨", meaning: "Logical OR" }, { symbol: "¬", meaning: "Negation" }],
+      },
+    ],
     latexCode: "\\top",
   },
 
