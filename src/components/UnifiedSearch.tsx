@@ -107,7 +107,7 @@ export default function UnifiedSearch() {
               {results.map((r) => (
                 <Link
                   key={`${r.type}-${r.slug}`}
-                  to={r.type === "symbol" ? `/symbol/${r.slug}` : `/letter/${r.slug}`}
+                  to={r.type === "symbol" ? `/symbol/${r.slug}` : r.type === "latin" ? `/latin/${r.slug}` : `/letter/${r.slug}`}
                   onClick={() => setOpen(false)}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-secondary/60 transition-colors group"
                 >
