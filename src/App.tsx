@@ -14,6 +14,7 @@ import LatinDetailPage from "./pages/LatinDetailPage";
 import NotFound from "./pages/NotFound";
 import QuizPage from "./pages/QuizPage";
 import TimelinePage from "./pages/TimelinePage";
+import KeyboardPage from "./pages/KeyboardPage";
 
 const queryClient = new QueryClient();
 
