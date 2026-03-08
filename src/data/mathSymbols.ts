@@ -75,6 +75,9 @@ export function getCategoryColor(cat: SymbolCategory): string {
     "Proof & Semantics": "bg-[hsl(var(--tag-cs))]",
     "Arithmetic": "bg-[hsl(var(--tag-thermo))]",
     "Constants": "bg-[hsl(var(--tag-chemistry))]",
+    "Algebra & Number Theory": "bg-[hsl(var(--tag-math))]",
+    "Discrete Math": "bg-[hsl(var(--tag-cs))]",
+    "Category Theory": "bg-[hsl(var(--tag-em))]",
     "Dots & Misc": "bg-[hsl(var(--tag-bg))]",
   };
   return map[cat] ?? "bg-[hsl(var(--tag-bg))]";
