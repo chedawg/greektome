@@ -430,7 +430,7 @@ const Index = () => {
               to="/alphabet"
               className="inline-flex items-center rounded-full border border-border px-6 py-2.5 text-sm font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
             >
-              View all 24 letters →
+              {t("sections.viewAllLetters")}
             </Link>
           </div>
         </div>
