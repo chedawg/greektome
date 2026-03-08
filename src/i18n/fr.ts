@@ -131,6 +131,32 @@ const fr = {
   language: {
     switchLabel: "Langue",
   },
+  quotes: {
+    q1: "En libérant le cerveau de tout travail inutile, une bonne notation le rend libre de se concentrer sur des problèmes plus avancés.",
+    q1author: "Alfred North Whitehead",
+    q1source: "An Introduction to Mathematics (1911)",
+    q2: "Le miracle de l'adéquation du langage mathématique pour la formulation des lois de la physique est un don merveilleux que nous ne comprenons ni ne méritons.",
+    q2author: "Eugene Wigner",
+    q2source: "The Unreasonable Effectiveness of Mathematics (1960)",
+    q3: "La notation mathématique n'EST pas les mathématiques, pas plus que la notation musicale n'EST la musique.",
+    q3author: "Hal Abelson",
+    q3source: "Structure and Interpretation of Computer Programs (1985)",
+    q4: "Le symbolisme est utile parce qu'il rend les choses difficiles. Ce que nous voulons savoir, c'est ce qui peut être déduit de quoi.",
+    q4author: "Bertrand Russell",
+    q4source: "Introduction to Mathematical Philosophy (1919)",
+    q5: "En mathématiques, l'art de poser une question doit être considéré comme ayant plus de valeur que de la résoudre.",
+    q5author: "Georg Cantor",
+    q5source: "Thèse de doctorat (1867)",
+    q6: "La seule façon d'apprendre les mathématiques est de faire des mathématiques.",
+    q6author: "Paul Halmos",
+    q6source: "A Hilbert Space Problem Book (1982)",
+    q7: "Les mathématiques sont le langage dans lequel Dieu a écrit l'univers.",
+    q7author: "Galileo Galilei",
+    q7source: "Il Saggiatore (1623)",
+    q8: "L'algèbre est l'offre faite par le diable au mathématicien. Le diable dit : je te donnerai cette machine puissante, et elle répondra à toutes tes questions. Tout ce que tu dois faire, c'est me donner ton âme.",
+    q8author: "Michael Atiyah",
+    q8source: "Fields Medal Lecture (2004)",
+  },
 };
 
 export default fr;

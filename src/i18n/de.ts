@@ -131,6 +131,32 @@ const de = {
   language: {
     switchLabel: "Sprache",
   },
+  quotes: {
+    q1: "Indem sie das Gehirn von aller unnötigen Arbeit befreit, macht eine gute Notation es frei, sich auf fortgeschrittenere Probleme zu konzentrieren.",
+    q1author: "Alfred North Whitehead",
+    q1source: "An Introduction to Mathematics (1911)",
+    q2: "Das Wunder der Angemessenheit der Sprache der Mathematik für die Formulierung der Gesetze der Physik ist ein wunderbares Geschenk, das wir weder verstehen noch verdienen.",
+    q2author: "Eugene Wigner",
+    q2source: "The Unreasonable Effectiveness of Mathematics (1960)",
+    q3: "Mathematische Notation IST nicht Mathematik, genauso wenig wie Musiknotation Musik IST.",
+    q3author: "Hal Abelson",
+    q3source: "Structure and Interpretation of Computer Programs (1985)",
+    q4: "Symbolismus ist nützlich, weil er Dinge schwierig macht. Was wir wissen wollen, ist, was aus was abgeleitet werden kann.",
+    q4author: "Bertrand Russell",
+    q4source: "Introduction to Mathematical Philosophy (1919)",
+    q5: "In der Mathematik muss die Kunst, eine Frage zu stellen, höher bewertet werden als sie zu lösen.",
+    q5author: "Georg Cantor",
+    q5source: "Doktorarbeit (1867)",
+    q6: "Der einzige Weg, Mathematik zu lernen, ist Mathematik zu machen.",
+    q6author: "Paul Halmos",
+    q6source: "A Hilbert Space Problem Book (1982)",
+    q7: "Mathematik ist die Sprache, in der Gott das Universum geschrieben hat.",
+    q7author: "Galileo Galilei",
+    q7source: "Il Saggiatore (1623)",
+    q8: "Algebra ist das Angebot des Teufels an den Mathematiker. Der Teufel sagt: Ich gebe dir diese mächtige Maschine, und sie wird jede Frage beantworten. Alles, was du tun musst, ist mir deine Seele zu geben.",
+    q8author: "Michael Atiyah",
+    q8source: "Fields Medal Lecture (2004)",
+  },
 };
 
 export default de;
