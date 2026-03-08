@@ -831,7 +831,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Giuseppe Peano", year: 1889, context: "Introduced as the reverse of ∈ when it was more natural to place the set before the element." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "A ∋ x ⟺ x ∈ A",
+        name: "Reverse Membership",
+        description: "∋ is simply the reverse notation of ∈. The set is written first for readability in certain expressions.",
+        symbols: [
+          { symbol: "∋", meaning: "Contains as member" },
+          { symbol: "∈", meaning: "Is an element of" },
+        ],
+      },
+    ],
     latexCode: "\\ni",
     htmlEntity: "&ni;",
   },
