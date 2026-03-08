@@ -1093,7 +1093,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Leonhard Euler", year: 1734, context: "Used early forms of inequality notation in his writings." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "a ≠ b ⟺ ¬(a = b)",
+        name: "Definition of Inequality",
+        description: "Two values are not equal if and only if their equality is false. The most basic relation in all of mathematics.",
+        symbols: [
+          { symbol: "≠", meaning: "Not equal to" },
+          { symbol: "¬", meaning: "Negation" },
+        ],
+      },
+    ],
     latexCode: "\\neq",
     htmlEntity: "&ne;",
   },
