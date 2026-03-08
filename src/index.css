@@ -64,6 +64,63 @@
     --formula-bg: 222 35% 11%;
     --formula-text: 187 30% 75%;
   }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 187 72% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 222 30% 30%;
+
+    --muted: 220 14% 95%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 187 72% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 187 72% 38%;
+
+    --sidebar-background: 0 0% 97%;
+    --sidebar-foreground: 222 30% 30%;
+    --sidebar-primary: 187 72% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 92%;
+    --sidebar-accent-foreground: 222 30% 30%;
+    --sidebar-border: 220 13% 87%;
+    --sidebar-ring: 187 72% 38%;
+
+    --glyph: 222 47% 15%;
+    --glyph-muted: 215 16% 47%;
+    --card-hover-border: 187 72% 45%;
+    --card-glow: 187 72% 38%;
+    --tag-bg: 187 40% 92%;
+    --tag-text: 187 60% 30%;
+    --tag-mechanics: 28 70% 50%;
+    --tag-em: 260 55% 55%;
+    --tag-stats: 340 60% 50%;
+    --tag-thermo: 15 75% 50%;
+    --tag-chemistry: 140 50% 40%;
+    --tag-math: 210 60% 50%;
+    --tag-physics: 45 75% 45%;
+    --tag-cs: 290 50% 50%;
+    --tag-engineering: 200 55% 45%;
+    --formula-bg: 220 14% 95%;
+    --formula-text: 187 30% 35%;
+  }
 }
 
 @layer base {
