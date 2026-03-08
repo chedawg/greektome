@@ -2627,7 +2627,18 @@ export const mathSymbols: MathSymbol[] = [
     typicalUses: ["G ≀ H — wreath product of groups G and H", "Symmetry groups of trees", "Sylow subgroup constructions"],
     relatedSymbols: ["cross-product", "direct-sum"],
     history: [{ person: "Augustin-Louis Cauchy", year: 1844, context: "Early work on permutation groups that led to the wreath product concept." }],
-    equations: [],
+    equations: [
+      {
+        equation: "Sₙ ≅ ℤ₂ ≀ Sₙ₋₁ (hyperoctahedral group)",
+        name: "Hyperoctahedral Group",
+        description: "The symmetry group of the n-cube can be expressed as the wreath product of ℤ₂ with the symmetric group.",
+        symbols: [
+          { symbol: "≀", meaning: "Wreath product" },
+          { symbol: "ℤ₂", meaning: "Cyclic group of order 2" },
+          { symbol: "Sₙ", meaning: "Symmetric group on n elements" },
+        ],
+      },
+    ],
     latexCode: "\\wr",
   },
   {
