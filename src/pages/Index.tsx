@@ -260,10 +260,10 @@ const Index = () => {
       <section className="mx-auto max-w-5xl px-4 py-20">
         <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-            Equations That Changed the World
+            {t("sections.equationsTitle")}
           </h2>
           <p className="text-muted-foreground">
-            The most important formulas in human history — and the symbols that make them work.
+            {t("sections.equationsSubtitle")}
           </p>
         </div>
 
