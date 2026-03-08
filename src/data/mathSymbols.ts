@@ -1031,7 +1031,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Giuseppe Peano", year: 1889, context: "Used ∧ for conjunction in his logical notation." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "¬(p ∧ q) ≡ ¬p ∨ ¬q",
+        name: "De Morgan's Law (Conjunction)",
+        description: "The negation of a conjunction is the disjunction of the negations — one of the most important identities in logic and circuit design.",
+        symbols: [
+          { symbol: "∧", meaning: "Logical AND" },
+          { symbol: "∨", meaning: "Logical OR" },
+          { symbol: "¬", meaning: "Negation" },
+        ],
+      },
+    ],
     latexCode: "\\wedge \\land",
     htmlEntity: "&and;",
   },
