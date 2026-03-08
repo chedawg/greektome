@@ -2193,17 +2193,22 @@ export const greekLetters: GreekLetter[] = [
     ],
     timeline: [
       { year: "~800 BCE", event: "Adopted into Greek alphabet", person: "Greeks" },
-      { year: "1900", event: "Chi-squared test introduced", person: "Karl Pearson" },
-      { year: "1752", event: "Euler's formula V − E + F = 2 published", person: "Leonhard Euler" }
+      { year: "1752", event: "Euler's formula V − E + F = 2 published", person: "Leonhard Euler" },
+      { year: "1837", event: "Magnetic susceptibility concept formalized", person: "Siméon Denis Poisson" },
+      { year: "1900", event: "Chi-squared test introduced as first formal goodness-of-fit test", person: "Karl Pearson" },
+      { year: "1922", event: "Chi-squared distribution tables published for practical use", person: "R. A. Fisher" },
+      { year: "1960s", event: "χ used for nonlinear optical susceptibility (second harmonic generation)", person: "Bloembergen et al. (Nobel 1981)" }
     ],
     contextBridges: [
       { fromField: "Statistics", toField: "Physics", insight: "χ² measures the 'mismatch' between data and theory. Magnetic susceptibility χ measures a material's 'response' to a field. Both quantify how strongly something deviates from a reference state." },
-      { fromField: "Topology", toField: "Physics", insight: "The Euler characteristic χ classifies surfaces by 'topology' (sphere = 2, torus = 0). In physics, topological invariants like χ govern quantum Hall states and topological insulators." }
+      { fromField: "Topology", toField: "Physics", insight: "The Euler characteristic χ classifies surfaces by 'topology' (sphere = 2, torus = 0). In physics, topological invariants like χ govern quantum Hall states and topological insulators." },
+      { fromField: "Linear Optics", toField: "Nonlinear Optics", insight: "χ⁽¹⁾ gives refractive index (linear response), while χ⁽²⁾ and χ⁽³⁾ enable frequency doubling and self-focusing — extending 'response to stimulus' from proportional to nonlinear." }
     ],
     relatedSymbols: [
       { char: "ν", slug: "nu", relationship: "χ² distribution has ν degrees of freedom" },
-      { char: "ε", slug: "epsilon", relationship: "P = ε₀χE — susceptibility and permittivity" },
-      { char: "Γ", slug: "gamma", relationship: "χ² distribution is a special case of the Gamma distribution" }
+      { char: "ε", slug: "epsilon", relationship: "P = ε₀χE — susceptibility and permittivity; εᵣ = 1 + χ" },
+      { char: "Γ", slug: "gamma", relationship: "χ² distribution is a special case of the Gamma distribution" },
+      { char: "σ", slug: "sigma", relationship: "Both used in hypothesis testing — σ for normal, χ² for categorical data" }
     ],
     etymology: "Chi may derive from a Phoenician letter or be a Greek innovation. It represented the /kh/ sound (aspirated k), which is why it's pronounced 'kye,' not 'chee.'",
     culturalNote: "Chi-Rho (☧) — the monogram of Christ using the first two letters of ΧΡΙΣΤΟΣ (Christos) — is one of the most ancient Christian symbols. Emperor Constantine placed it on his soldiers' shields before the Battle of the Milvian Bridge (312 CE).",
