@@ -437,7 +437,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("i", { latex: "i", mathJax: "i", lean: "Complex.I", ascii: "i" }),
     },
     relatedSymbols: ["complex-numbers", "e-constant"],
-    history: [{ person: "Leonhard Euler", year: 1777, context: "Introduced the notation i for √(−1)." }],
+    history: [
+      { person: "Leonhard Euler", year: 1777, context: "Introduced the notation i for √(−1) in a memoir to the St. Petersburg Academy." },
+      { person: "Carl Friedrich Gauss", year: 1831, context: "Popularized the use of i and established complex numbers as legitimate mathematical objects in Theoria residuorum." },
+      { person: "Rafael Bombelli", year: 1572, context: "First systematically worked with √(−1) in L'Algebra, using 'più di meno' before modern i notation existed." },
+      { person: "William Rowan Hamilton", year: 1843, context: "Extended complex i into quaternions with i, j, k, each satisfying i² = j² = k² = ijk = −1." },
+    ],
   },
   {
     slug: "pi-constant",
