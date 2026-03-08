@@ -15,6 +15,10 @@ export const LOCALES: LocaleInfo[] = [
   { code: "fr", label: "French", nativeLabel: "Français", flag: "🇫🇷" },
   { code: "de", label: "German", nativeLabel: "Deutsch", flag: "🇩🇪" },
   { code: "zh", label: "Chinese", nativeLabel: "中文", flag: "🇨🇳" },
+  { code: "it", label: "Italian", nativeLabel: "Italiano", flag: "🇮🇹" },
+  { code: "ko", label: "Korean", nativeLabel: "한국어", flag: "🇰🇷" },
+  { code: "ja", label: "Japanese", nativeLabel: "日本語", flag: "🇯🇵" },
+  { code: "hi", label: "Hindi", nativeLabel: "हिन्दी", flag: "🇮🇳" },
 ];
 
 // Flat dot-notation key access
