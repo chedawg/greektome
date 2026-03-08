@@ -92,25 +92,16 @@ const Index = () => {
         <MatrixRain />
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background pointer-events-none z-[1]" />
 
-        <div className="mx-auto max-w-5xl px-4 py-24 md:py-32 text-center relative z-10">
-          {/* Rotating historical quote */}
-          <div className="mb-8 max-w-2xl mx-auto min-h-[80px] flex items-center justify-center">
-            <motion.blockquote
-              key={quoteIndex}
-              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
-              transition={{ duration: 0.8 }}
-            >
-              <p className="text-sm md:text-base italic text-muted-foreground leading-relaxed">
-                "{t(`quotes.q${quoteIndex + 1}`)}"
-              </p>
-              <cite className="text-xs text-primary/70 mt-2 block not-italic">
-                — {t(`quotes.q${quoteIndex + 1}author`)},{" "}
-                <span className="text-muted-foreground">{t(`quotes.q${quoteIndex + 1}source`)}</span>
-              </cite>
-            </motion.blockquote>
-          </div>
+        <div className="mx-auto max-w-5xl px-4 py-20 md:py-28 text-center relative z-10">
+          {/* Brand Ticker Logogram */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+            className="mb-8"
+          >
+            <BrandTicker />
+          </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -126,10 +117,29 @@ const Index = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.5 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed"
           >
             {t("hero.subtitle", { count: mathSymbols.length })}
           </motion.p>
+
+          {/* Rotating historical quote — below subtitle */}
+          <div className="mb-10 max-w-2xl mx-auto min-h-[72px] flex items-center justify-center">
+            <motion.blockquote
+              key={quoteIndex}
+              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+              transition={{ duration: 0.8 }}
+            >
+              <p className="text-sm md:text-base italic text-muted-foreground/80 leading-relaxed">
+                "{t(`quotes.q${quoteIndex + 1}`)}"
+              </p>
+              <cite className="text-xs text-primary/70 mt-2 block not-italic">
+                — {t(`quotes.q${quoteIndex + 1}author`)},{" "}
+                <span className="text-muted-foreground">{t(`quotes.q${quoteIndex + 1}source`)}</span>
+              </cite>
+            </motion.blockquote>
+          </div>
 
           {/* Unified Search */}
           <motion.div
