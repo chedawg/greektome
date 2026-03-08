@@ -746,7 +746,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "André Weil / Nicolas Bourbaki", year: 1939, context: "Introduced the ∅ symbol (a zero with a slash), likely inspired by the Norwegian alphabet's Ø." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "∅ ⊆ A for every set A",
+        name: "Empty Set Subset Axiom",
+        description: "The empty set is a subset of every set. This is vacuously true: every element of ∅ (there are none) is trivially in A.",
+        symbols: [
+          { symbol: "∅", meaning: "The empty set" },
+          { symbol: "⊆", meaning: "Is a subset of" },
+        ],
+      },
+    ],
     latexCode: "\\emptyset",
     htmlEntity: "&empty;",
     confusionWarning: "Don't confuse ∅ (empty set) with Ø (Scandinavian letter) or φ (Greek phi). They look similar but mean very different things.",
