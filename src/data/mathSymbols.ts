@@ -639,8 +639,17 @@ export const mathSymbols: MathSymbol[] = [
       "Impossibility proofs",
     ],
     relatedSymbols: ["there-exists", "for-all"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1897, context: "The negation of ∃ followed naturally from Peano's logical notation system in Formulaire de Mathématiques." },
+    ],
+    equations: [
+      {
+        equation: "∄x ∈ ℚ : x² = 2",
+        name: "Irrationality of √2",
+        description: "There is no rational number whose square is 2 — one of the oldest impossibility results in mathematics.",
+        symbols: [{ symbol: "∄", meaning: "There does not exist" }, { symbol: "ℚ", meaning: "Rational numbers" }],
+      },
+    ],
     latexCode: "\\nexists",
   },
   {
