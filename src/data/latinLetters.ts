@@ -1,0 +1,755 @@
+// ═══════════════════════════════════════════════════════════════
+// Latin Letters in Mathematics & Science
+// ═══════════════════════════════════════════════════════════════
+
+export interface CodeReference {
+  latex?: string;
+  mathJax?: string;
+  lean?: string;
+  ascii?: string;
+  unicodeCodepoint: string;
+  hexCode: string;
+  decCode: number;
+  utf8Bytes: string;
+  htmlEntity?: string;
+}
+
+export interface LatinLetterUse {
+  domain: string;
+  meaning: string;
+  example: string;
+}
+
+export interface LatinEquationShowcase {
+  equation: string;
+  name: string;
+  description: string;
+  symbols: { symbol: string; meaning: string }[];
+}
+
+export interface LatinLetter {
+  slug: string;
+  upper: string;
+  lower: string;
+  name: string;
+  category: LatinCategory;
+  description: string;
+  uses: LatinLetterUse[];
+  equations: LatinEquationShowcase[];
+  codes: {
+    upper: CodeReference;
+    lower: CodeReference;
+  };
+  relatedSymbols: string[];
+  history: { person: string; year: number | string; context: string }[];
+  confusionWarning?: string;
+  variants?: string[];
+}
+
+export type LatinCategory =
+  | "Variables & Unknowns"
+  | "Constants & Numbers"
+  | "Functions & Operators"
+  | "Vectors & Matrices"
+  | "Units & Dimensions"
+  | "Sets & Spaces";
+
+export const latinCategories: LatinCategory[] = [
+  "Variables & Unknowns",
+  "Constants & Numbers",
+  "Functions & Operators",
+  "Vectors & Matrices",
+  "Units & Dimensions",
+  "Sets & Spaces",
+];
+
+export function getLatinCategoryColor(cat: LatinCategory): string {
+  const map: Record<LatinCategory, string> = {
+    "Variables & Unknowns": "bg-[hsl(var(--tag-math))]",
+    "Constants & Numbers": "bg-[hsl(var(--tag-physics))]",
+    "Functions & Operators": "bg-[hsl(var(--tag-em))]",
+    "Vectors & Matrices": "bg-[hsl(var(--tag-mechanics))]",
+    "Units & Dimensions": "bg-[hsl(var(--tag-engineering))]",
+    "Sets & Spaces": "bg-[hsl(var(--tag-stats))]",
+  };
+  return map[cat] ?? "bg-[hsl(var(--tag-bg))]";
+}
+
+function makeCodeRef(char: string, opts: Partial<CodeReference> = {}): CodeReference {
+  const cp = char.codePointAt(0) ?? 0;
+  const hex = cp.toString(16).toUpperCase().padStart(4, "0");
+  const encoder = new TextEncoder();
+  const bytes = Array.from(encoder.encode(char)).map(b => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+  return {
+    unicodeCodepoint: `U+${hex}`,
+    hexCode: `0x${hex}`,
+    decCode: cp,
+    utf8Bytes: bytes,
+    htmlEntity: opts.htmlEntity,
+    latex: opts.latex,
+    mathJax: opts.mathJax,
+    lean: opts.lean,
+    ascii: opts.ascii,
+  };
+}
+
+export const latinLetters: LatinLetter[] = [
+  // ═══ VARIABLES & UNKNOWNS ═══
+  {
+    slug: "x-variable",
+    upper: "X",
+    lower: "x",
+    name: "X",
+    category: "Variables & Unknowns",
+    description: "The most universal unknown in mathematics. From al-Khwārizmī's 'shay' (thing) through Spanish 'xay', x became the default symbol for an unknown quantity in algebra.",
+    uses: [
+      { domain: "Algebra", meaning: "Unknown variable", example: "x² + 2x + 1 = 0" },
+      { domain: "Calculus", meaning: "Independent variable", example: "f(x) = sin(x)" },
+      { domain: "Statistics", meaning: "Random variable", example: "X ~ N(μ, σ²)" },
+      { domain: "Linear Algebra", meaning: "Solution vector", example: "Ax = b" },
+      { domain: "Physics", meaning: "Position / displacement", example: "x(t) = x₀ + v₀t + ½at²" },
+    ],
+    equations: [{
+      equation: "x = (−b ± √(b²−4ac)) / 2a",
+      name: "Quadratic Formula",
+      description: "Solves ax² + bx + c = 0 for the unknown x.",
+      symbols: [{ symbol: "x", meaning: "Unknown variable" }, { symbol: "a,b,c", meaning: "Coefficients" }],
+    }],
+    codes: {
+      upper: makeCodeRef("X", { latex: "X", mathJax: "X", lean: "X", ascii: "X", htmlEntity: "&#88;" }),
+      lower: makeCodeRef("x", { latex: "x", mathJax: "x", lean: "x", ascii: "x", htmlEntity: "&#120;" }),
+    },
+    relatedSymbols: ["y-variable", "z-variable"],
+    history: [{ person: "René Descartes", year: 1637, context: "Established the convention of using x, y, z for unknowns and a, b, c for knowns in La Géométrie." }],
+  },
+  {
+    slug: "y-variable",
+    upper: "Y",
+    lower: "y",
+    name: "Y",
+    category: "Variables & Unknowns",
+    description: "Second unknown or dependent variable. In functions y = f(x), y represents the output. In statistics, the response variable.",
+    uses: [
+      { domain: "Algebra", meaning: "Second unknown", example: "2x + 3y = 7" },
+      { domain: "Calculus", meaning: "Dependent variable", example: "y = f(x)" },
+      { domain: "Statistics", meaning: "Response/dependent variable", example: "Y = β₀ + β₁X + ε" },
+      { domain: "Physics", meaning: "Vertical position", example: "y(t) = v₀t − ½gt²" },
+    ],
+    equations: [{
+      equation: "y = mx + b",
+      name: "Slope-Intercept Form",
+      description: "Equation of a line with slope m and y-intercept b.",
+      symbols: [{ symbol: "y", meaning: "Dependent variable" }, { symbol: "m", meaning: "Slope" }, { symbol: "b", meaning: "y-intercept" }],
+    }],
+    codes: {
+      upper: makeCodeRef("Y", { latex: "Y", mathJax: "Y", lean: "Y", ascii: "Y" }),
+      lower: makeCodeRef("y", { latex: "y", mathJax: "y", lean: "y", ascii: "y" }),
+    },
+    relatedSymbols: ["x-variable", "z-variable"],
+    history: [{ person: "René Descartes", year: 1637, context: "Used alongside x in coordinate geometry." }],
+  },
+  {
+    slug: "z-variable",
+    upper: "Z",
+    lower: "z",
+    name: "Z",
+    category: "Variables & Unknowns",
+    description: "Third unknown variable, complex number, or z-score. In 3D geometry, the third coordinate axis. In complex analysis, z = x + iy is the standard complex variable.",
+    uses: [
+      { domain: "Complex Analysis", meaning: "Complex variable", example: "z = x + iy, |z| = √(x²+y²)" },
+      { domain: "Statistics", meaning: "Z-score / standard score", example: "z = (x − μ) / σ" },
+      { domain: "3D Geometry", meaning: "Third coordinate", example: "(x, y, z) ∈ ℝ³" },
+      { domain: "Physics", meaning: "Atomic number", example: "Z = number of protons" },
+    ],
+    equations: [{
+      equation: "z = (X − μ) / σ",
+      name: "Z-Score",
+      description: "Standard score measuring how many standard deviations a value is from the mean.",
+      symbols: [{ symbol: "z", meaning: "Standard score" }, { symbol: "μ", meaning: "Population mean" }, { symbol: "σ", meaning: "Standard deviation" }],
+    }],
+    codes: {
+      upper: makeCodeRef("Z", { latex: "Z", mathJax: "Z", lean: "Z", ascii: "Z" }),
+      lower: makeCodeRef("z", { latex: "z", mathJax: "z", lean: "z", ascii: "z" }),
+    },
+    relatedSymbols: ["x-variable", "y-variable", "integers"],
+    history: [{ person: "René Descartes", year: 1637, context: "Third of the unknowns convention x, y, z." }],
+  },
+  {
+    slug: "n-variable",
+    upper: "N",
+    lower: "n",
+    name: "N",
+    category: "Variables & Unknowns",
+    description: "Natural number index, count, or sample size. One of the most overloaded letters — N for population size, n for sample size, n for generic natural numbers.",
+    uses: [
+      { domain: "Statistics", meaning: "Sample size", example: "n = 100 observations" },
+      { domain: "Combinatorics", meaning: "Count / natural number", example: "n! = n × (n−1) × ⋯ × 1" },
+      { domain: "Physics", meaning: "Number of particles / quantum number", example: "N = Avogadro's number" },
+      { domain: "Sequences", meaning: "Index variable", example: "aₙ = aₙ₋₁ + d" },
+    ],
+    equations: [{
+      equation: "n! = n × (n−1) × (n−2) × ⋯ × 1",
+      name: "Factorial",
+      description: "Product of all positive integers up to n.",
+      symbols: [{ symbol: "n", meaning: "Positive integer" }, { symbol: "!", meaning: "Factorial operator" }],
+    }],
+    codes: {
+      upper: makeCodeRef("N", { latex: "N", mathJax: "N", lean: "N", ascii: "N" }),
+      lower: makeCodeRef("n", { latex: "n", mathJax: "n", lean: "n", ascii: "n" }),
+    },
+    relatedSymbols: ["natural-numbers", "summation"],
+    history: [{ person: "Leonhard Euler", year: 1748, context: "Used n extensively for counting and indexing in Introductio." }],
+  },
+  {
+    slug: "k-variable",
+    upper: "K",
+    lower: "k",
+    name: "K",
+    category: "Variables & Unknowns",
+    description: "Index variable, constant, or field in algebra. In combinatorics k often denotes 'choose k from n'. In physics, spring constant or Boltzmann constant.",
+    uses: [
+      { domain: "Combinatorics", meaning: "Selection count", example: "C(n,k) = n! / (k!(n−k)!)" },
+      { domain: "Physics", meaning: "Spring constant / wave number", example: "F = −kx (Hooke's law)" },
+      { domain: "Algebra", meaning: "Field", example: "k-vector space V over field k" },
+      { domain: "Thermodynamics", meaning: "Boltzmann constant", example: "k_B = 1.381 × 10⁻²³ J/K" },
+    ],
+    equations: [{
+      equation: "F = −kx",
+      name: "Hooke's Law",
+      description: "Restoring force of a spring proportional to displacement.",
+      symbols: [{ symbol: "k", meaning: "Spring constant" }, { symbol: "x", meaning: "Displacement" }, { symbol: "F", meaning: "Force" }],
+    }],
+    codes: {
+      upper: makeCodeRef("K", { latex: "K", mathJax: "K", lean: "K", ascii: "K" }),
+      lower: makeCodeRef("k", { latex: "k", mathJax: "k", lean: "k", ascii: "k" }),
+    },
+    relatedSymbols: ["n-variable", "binomial-coefficient"],
+    history: [],
+  },
+  {
+    slug: "t-variable",
+    upper: "T",
+    lower: "t",
+    name: "T",
+    category: "Variables & Unknowns",
+    description: "Time variable or temperature. In physics, t is the universal symbol for time; T for period, temperature, or a linear transformation.",
+    uses: [
+      { domain: "Physics", meaning: "Time", example: "x(t) = x₀ + v₀t" },
+      { domain: "Physics", meaning: "Temperature (uppercase)", example: "PV = nRT" },
+      { domain: "Physics", meaning: "Period of oscillation", example: "T = 2π/ω" },
+      { domain: "Statistics", meaning: "t-statistic / t-distribution", example: "t = (x̄ − μ) / (s/√n)" },
+      { domain: "Linear Algebra", meaning: "Linear transformation", example: "T: V → W" },
+    ],
+    equations: [{
+      equation: "T = 2π√(L/g)",
+      name: "Simple Pendulum Period",
+      description: "Period of a simple pendulum of length L under gravity g.",
+      symbols: [{ symbol: "T", meaning: "Period" }, { symbol: "L", meaning: "Pendulum length" }, { symbol: "g", meaning: "Gravitational acceleration" }],
+    }],
+    codes: {
+      upper: makeCodeRef("T", { latex: "T", mathJax: "T", lean: "T", ascii: "T" }),
+      lower: makeCodeRef("t", { latex: "t", mathJax: "t", lean: "t", ascii: "t" }),
+    },
+    relatedSymbols: [],
+    history: [],
+  },
+  {
+    slug: "a-variable",
+    upper: "A",
+    lower: "a",
+    name: "A",
+    category: "Variables & Unknowns",
+    description: "First known constant or coefficient in Descartes' convention. Also used for area, amplitude, and matrices.",
+    uses: [
+      { domain: "Algebra", meaning: "Coefficient / known constant", example: "ax² + bx + c = 0" },
+      { domain: "Geometry", meaning: "Area", example: "A = πr²" },
+      { domain: "Physics", meaning: "Amplitude", example: "x(t) = A sin(ωt)" },
+      { domain: "Linear Algebra", meaning: "Matrix", example: "Ax = b" },
+      { domain: "Physics", meaning: "Acceleration (lowercase)", example: "F = ma" },
+    ],
+    equations: [{
+      equation: "A = πr²",
+      name: "Area of a Circle",
+      description: "The area enclosed by a circle of radius r.",
+      symbols: [{ symbol: "A", meaning: "Area" }, { symbol: "π", meaning: "Pi ≈ 3.14159" }, { symbol: "r", meaning: "Radius" }],
+    }],
+    codes: {
+      upper: makeCodeRef("A", { latex: "A", mathJax: "A", lean: "A", ascii: "A" }),
+      lower: makeCodeRef("a", { latex: "a", mathJax: "a", lean: "a", ascii: "a" }),
+    },
+    relatedSymbols: ["b-variable", "c-variable"],
+    history: [{ person: "René Descartes", year: 1637, context: "Convention: a, b, c for known quantities." }],
+  },
+  {
+    slug: "b-variable",
+    upper: "B",
+    lower: "b",
+    name: "B",
+    category: "Variables & Unknowns",
+    description: "Second coefficient, magnetic field strength, or base. In geometry, often the base of a triangle or parallelogram.",
+    uses: [
+      { domain: "Algebra", meaning: "Second coefficient", example: "ax² + bx + c = 0" },
+      { domain: "Physics", meaning: "Magnetic field", example: "F = qv × B" },
+      { domain: "Geometry", meaning: "Base length", example: "A = ½bh" },
+      { domain: "Logarithms", meaning: "Base", example: "log_b(x)" },
+    ],
+    equations: [{
+      equation: "A = ½bh",
+      name: "Triangle Area",
+      description: "Area of a triangle with base b and height h.",
+      symbols: [{ symbol: "b", meaning: "Base" }, { symbol: "h", meaning: "Height" }],
+    }],
+    codes: {
+      upper: makeCodeRef("B", { latex: "B", mathJax: "B", lean: "B", ascii: "B" }),
+      lower: makeCodeRef("b", { latex: "b", mathJax: "b", lean: "b", ascii: "b" }),
+    },
+    relatedSymbols: ["a-variable", "c-variable"],
+    history: [],
+  },
+  {
+    slug: "c-variable",
+    upper: "C",
+    lower: "c",
+    name: "C",
+    category: "Variables & Unknowns",
+    description: "Third coefficient, speed of light, concentration, or integration constant. One of the most context-dependent letters in STEM.",
+    uses: [
+      { domain: "Physics", meaning: "Speed of light", example: "c = 299,792,458 m/s" },
+      { domain: "Chemistry", meaning: "Concentration", example: "C = n/V (molarity)" },
+      { domain: "Calculus", meaning: "Constant of integration", example: "∫ dx = x + C" },
+      { domain: "Algebra", meaning: "Third coefficient", example: "ax² + bx + c = 0" },
+      { domain: "Thermodynamics", meaning: "Heat capacity", example: "Q = mcΔT" },
+    ],
+    equations: [{
+      equation: "E = mc²",
+      name: "Mass-Energy Equivalence",
+      description: "Energy equals mass times the speed of light squared.",
+      symbols: [{ symbol: "c", meaning: "Speed of light" }, { symbol: "E", meaning: "Energy" }, { symbol: "m", meaning: "Mass" }],
+    }],
+    codes: {
+      upper: makeCodeRef("C", { latex: "C", mathJax: "C", lean: "C", ascii: "C" }),
+      lower: makeCodeRef("c", { latex: "c", mathJax: "c", lean: "c", ascii: "c" }),
+    },
+    relatedSymbols: ["a-variable", "b-variable"],
+    history: [{ person: "Albert Einstein", year: 1905, context: "c for 'celeritas' (Latin for swiftness) in special relativity." }],
+  },
+
+  // ═══ CONSTANTS & NUMBERS ═══
+  {
+    slug: "e-constant",
+    upper: "E",
+    lower: "e",
+    name: "E / e",
+    category: "Constants & Numbers",
+    description: "Euler's number e ≈ 2.71828… is the base of the natural logarithm. Uppercase E is used for energy, expected value, and electric field.",
+    uses: [
+      { domain: "Analysis", meaning: "Base of natural logarithm", example: "e = lim(1 + 1/n)ⁿ as n → ∞" },
+      { domain: "Physics", meaning: "Energy (uppercase)", example: "E = mc², E = hf" },
+      { domain: "Statistics", meaning: "Expected value (uppercase)", example: "E[X] = Σ xᵢpᵢ" },
+      { domain: "Calculus", meaning: "Exponential function", example: "d/dx eˣ = eˣ" },
+      { domain: "Physics", meaning: "Electric field (uppercase)", example: "F = qE" },
+    ],
+    equations: [
+      {
+        equation: "e = lim_{n→∞} (1 + 1/n)ⁿ",
+        name: "Definition of e",
+        description: "Euler's number defined as a limit of compound interest.",
+        symbols: [{ symbol: "e", meaning: "Euler's number ≈ 2.71828" }, { symbol: "n", meaning: "Number of compounding periods" }],
+      },
+      {
+        equation: "e^(iπ) + 1 = 0",
+        name: "Euler's Identity",
+        description: "Connects the five most important constants: e, i, π, 1, 0.",
+        symbols: [{ symbol: "e", meaning: "Euler's number" }, { symbol: "i", meaning: "Imaginary unit" }, { symbol: "π", meaning: "Pi" }],
+      },
+    ],
+    codes: {
+      upper: makeCodeRef("E", { latex: "E", mathJax: "E", lean: "E", ascii: "E" }),
+      lower: makeCodeRef("e", { latex: "e", mathJax: "e", lean: "e", ascii: "e" }),
+    },
+    relatedSymbols: ["infinity", "pi-constant"],
+    history: [
+      { person: "Leonhard Euler", year: 1736, context: "Adopted e as the base of natural logarithm in Mechanica." },
+      { person: "Jacob Bernoulli", year: 1683, context: "Discovered the constant through compound interest calculations." },
+    ],
+  },
+  {
+    slug: "i-imaginary",
+    upper: "I",
+    lower: "i",
+    name: "I / i",
+    category: "Constants & Numbers",
+    description: "The imaginary unit i = √(−1). Uppercase I for identity matrix, electric current, or moment of inertia.",
+    uses: [
+      { domain: "Complex Analysis", meaning: "Imaginary unit", example: "i² = −1, z = a + bi" },
+      { domain: "Linear Algebra", meaning: "Identity matrix (uppercase)", example: "AI = IA = A" },
+      { domain: "Physics", meaning: "Electric current (uppercase)", example: "V = IR" },
+      { domain: "Physics", meaning: "Moment of inertia (uppercase)", example: "τ = Iα" },
+      { domain: "Sequences", meaning: "Index variable", example: "Σᵢ₌₁ⁿ aᵢ" },
+    ],
+    equations: [{
+      equation: "i² = −1",
+      name: "Definition of Imaginary Unit",
+      description: "i is defined as the square root of negative one.",
+      symbols: [{ symbol: "i", meaning: "Imaginary unit" }],
+    }],
+    codes: {
+      upper: makeCodeRef("I", { latex: "I", mathJax: "I", lean: "I", ascii: "I" }),
+      lower: makeCodeRef("i", { latex: "i", mathJax: "i", lean: "Complex.I", ascii: "i" }),
+    },
+    relatedSymbols: ["complex-numbers", "e-constant"],
+    history: [{ person: "Leonhard Euler", year: 1777, context: "Introduced the notation i for √(−1)." }],
+  },
+  {
+    slug: "pi-constant",
+    upper: "Π",
+    lower: "π",
+    name: "Pi",
+    category: "Constants & Numbers",
+    description: "The ratio of a circle's circumference to its diameter, π ≈ 3.14159…. Irrational and transcendental. Appears across all of mathematics.",
+    uses: [
+      { domain: "Geometry", meaning: "Circle ratio", example: "C = 2πr, A = πr²" },
+      { domain: "Trigonometry", meaning: "Half-period of sine", example: "sin(π) = 0" },
+      { domain: "Analysis", meaning: "Appears in integrals", example: "∫₋∞^∞ e^(−x²) dx = √π" },
+      { domain: "Physics", meaning: "Ubiquitous constant", example: "T = 2π√(L/g)" },
+    ],
+    equations: [{
+      equation: "A = πr²",
+      name: "Circle Area",
+      description: "Area of a circle with radius r.",
+      symbols: [{ symbol: "π", meaning: "Pi ≈ 3.14159…" }, { symbol: "r", meaning: "Radius" }],
+    }],
+    codes: {
+      upper: makeCodeRef("Π", { latex: "\\Pi", mathJax: "\\Pi", lean: "Real.pi", ascii: "Pi", htmlEntity: "&Pi;" }),
+      lower: makeCodeRef("π", { latex: "\\pi", mathJax: "\\pi", lean: "Real.pi", ascii: "pi", htmlEntity: "&pi;" }),
+    },
+    relatedSymbols: ["e-constant", "infinity"],
+    history: [
+      { person: "William Jones", year: 1706, context: "First used π for the circle ratio." },
+      { person: "Leonhard Euler", year: 1736, context: "Popularized π notation." },
+      { person: "Archimedes", year: "~250 BC", context: "Approximated π between 3 10/71 and 3 1/7." },
+    ],
+  },
+
+  // ═══ FUNCTIONS & OPERATORS ═══
+  {
+    slug: "f-function",
+    upper: "F",
+    lower: "f",
+    name: "F / f",
+    category: "Functions & Operators",
+    description: "The default letter for functions. f(x) is the most common function notation. Uppercase F for force, antiderivatives, or cumulative distribution functions.",
+    uses: [
+      { domain: "Calculus", meaning: "Generic function", example: "f(x) = x² + 1" },
+      { domain: "Physics", meaning: "Force (uppercase)", example: "F = ma" },
+      { domain: "Calculus", meaning: "Antiderivative (uppercase)", example: "F'(x) = f(x)" },
+      { domain: "Statistics", meaning: "CDF (uppercase)", example: "F(x) = P(X ≤ x)" },
+      { domain: "Physics", meaning: "Frequency (lowercase)", example: "E = hf" },
+    ],
+    equations: [{
+      equation: "F = ma",
+      name: "Newton's Second Law",
+      description: "Force equals mass times acceleration.",
+      symbols: [{ symbol: "F", meaning: "Net force" }, { symbol: "m", meaning: "Mass" }, { symbol: "a", meaning: "Acceleration" }],
+    }],
+    codes: {
+      upper: makeCodeRef("F", { latex: "F", mathJax: "F", lean: "F", ascii: "F" }),
+      lower: makeCodeRef("f", { latex: "f", mathJax: "f", lean: "f", ascii: "f" }),
+    },
+    relatedSymbols: ["g-function"],
+    history: [{ person: "Leonhard Euler", year: 1734, context: "Introduced f(x) notation for functions." }],
+  },
+  {
+    slug: "g-function",
+    upper: "G",
+    lower: "g",
+    name: "G / g",
+    category: "Functions & Operators",
+    description: "Second function or gravitational constant. g ≈ 9.81 m/s² for Earth's surface gravity. G is Newton's gravitational constant.",
+    uses: [
+      { domain: "Calculus", meaning: "Second function", example: "f ∘ g — composition" },
+      { domain: "Physics", meaning: "Gravitational acceleration", example: "g ≈ 9.81 m/s²" },
+      { domain: "Physics", meaning: "Gravitational constant (uppercase)", example: "F = GMm/r²" },
+      { domain: "Group Theory", meaning: "Group (uppercase)", example: "G = (S, ·)" },
+    ],
+    equations: [{
+      equation: "F = GMm/r²",
+      name: "Newton's Law of Gravitation",
+      description: "Gravitational force between two masses.",
+      symbols: [{ symbol: "G", meaning: "Gravitational constant" }, { symbol: "M,m", meaning: "Masses" }, { symbol: "r", meaning: "Distance" }],
+    }],
+    codes: {
+      upper: makeCodeRef("G", { latex: "G", mathJax: "G", lean: "G", ascii: "G" }),
+      lower: makeCodeRef("g", { latex: "g", mathJax: "g", lean: "g", ascii: "g" }),
+    },
+    relatedSymbols: ["f-function"],
+    history: [{ person: "Isaac Newton", year: 1687, context: "Established gravitational theory in Principia." }],
+  },
+  {
+    slug: "p-variable",
+    upper: "P",
+    lower: "p",
+    name: "P / p",
+    category: "Functions & Operators",
+    description: "Probability, pressure, momentum, or polynomial. P(A) for probability of event A; p for momentum, prime number, or p-value.",
+    uses: [
+      { domain: "Probability", meaning: "Probability", example: "P(A ∩ B) = P(A)P(B|A)" },
+      { domain: "Physics", meaning: "Momentum (lowercase)", example: "p = mv" },
+      { domain: "Physics", meaning: "Pressure (uppercase)", example: "PV = nRT" },
+      { domain: "Statistics", meaning: "p-value", example: "p < 0.05 → reject H₀" },
+      { domain: "Number Theory", meaning: "Prime number", example: "p | ab ⟹ p | a or p | b" },
+    ],
+    equations: [{
+      equation: "PV = nRT",
+      name: "Ideal Gas Law",
+      description: "Relates pressure, volume, amount, and temperature of an ideal gas.",
+      symbols: [{ symbol: "P", meaning: "Pressure" }, { symbol: "V", meaning: "Volume" }, { symbol: "n", meaning: "Amount (moles)" }, { symbol: "R", meaning: "Gas constant" }, { symbol: "T", meaning: "Temperature" }],
+    }],
+    codes: {
+      upper: makeCodeRef("P", { latex: "P", mathJax: "P", lean: "P", ascii: "P" }),
+      lower: makeCodeRef("p", { latex: "p", mathJax: "p", lean: "p", ascii: "p" }),
+    },
+    relatedSymbols: [],
+    history: [],
+  },
+  {
+    slug: "r-variable",
+    upper: "R",
+    lower: "r",
+    name: "R / r",
+    category: "Variables & Unknowns",
+    description: "Radius, correlation coefficient, or ring. r for radius and distance; R for the gas constant, resistance, or a ring in abstract algebra.",
+    uses: [
+      { domain: "Geometry", meaning: "Radius", example: "A = πr²" },
+      { domain: "Statistics", meaning: "Correlation coefficient", example: "r ∈ [−1, 1]" },
+      { domain: "Physics", meaning: "Electrical resistance (uppercase)", example: "V = IR" },
+      { domain: "Chemistry", meaning: "Gas constant (uppercase)", example: "R = 8.314 J/(mol·K)" },
+      { domain: "Algebra", meaning: "Ring (uppercase)", example: "R is a commutative ring" },
+    ],
+    equations: [{
+      equation: "V = IR",
+      name: "Ohm's Law",
+      description: "Voltage equals current times resistance.",
+      symbols: [{ symbol: "V", meaning: "Voltage" }, { symbol: "I", meaning: "Current" }, { symbol: "R", meaning: "Resistance" }],
+    }],
+    codes: {
+      upper: makeCodeRef("R", { latex: "R", mathJax: "R", lean: "R", ascii: "R" }),
+      lower: makeCodeRef("r", { latex: "r", mathJax: "r", lean: "r", ascii: "r" }),
+    },
+    relatedSymbols: ["reals"],
+    history: [],
+  },
+  {
+    slug: "v-variable",
+    upper: "V",
+    lower: "v",
+    name: "V / v",
+    category: "Variables & Unknowns",
+    description: "Velocity, volume, voltage, or vector space. One of the most versatile letters across physics, engineering, and algebra.",
+    uses: [
+      { domain: "Physics", meaning: "Velocity (lowercase)", example: "v = ds/dt" },
+      { domain: "Physics", meaning: "Volume (uppercase)", example: "V = lwh" },
+      { domain: "Physics", meaning: "Voltage / potential (uppercase)", example: "V = IR" },
+      { domain: "Linear Algebra", meaning: "Vector space (uppercase)", example: "V is a vector space over ℝ" },
+    ],
+    equations: [{
+      equation: "v = v₀ + at",
+      name: "Kinematic Equation",
+      description: "Velocity as a function of initial velocity, acceleration, and time.",
+      symbols: [{ symbol: "v", meaning: "Final velocity" }, { symbol: "v₀", meaning: "Initial velocity" }, { symbol: "a", meaning: "Acceleration" }],
+    }],
+    codes: {
+      upper: makeCodeRef("V", { latex: "V", mathJax: "V", lean: "V", ascii: "V" }),
+      lower: makeCodeRef("v", { latex: "v", mathJax: "v", lean: "v", ascii: "v" }),
+    },
+    relatedSymbols: [],
+    history: [],
+  },
+  {
+    slug: "m-variable",
+    upper: "M",
+    lower: "m",
+    name: "M / m",
+    category: "Units & Dimensions",
+    description: "Mass, matrix, or slope. m for mass in F = ma, slope in y = mx + b. M for molar mass or a matrix.",
+    uses: [
+      { domain: "Physics", meaning: "Mass", example: "F = ma, E = mc²" },
+      { domain: "Algebra", meaning: "Slope", example: "y = mx + b" },
+      { domain: "Linear Algebra", meaning: "Matrix (uppercase)", example: "M ∈ ℝⁿˣⁿ" },
+      { domain: "Chemistry", meaning: "Molar mass (uppercase)", example: "M(H₂O) = 18.015 g/mol" },
+    ],
+    equations: [{
+      equation: "F = ma",
+      name: "Newton's Second Law",
+      description: "Force equals mass times acceleration.",
+      symbols: [{ symbol: "m", meaning: "Mass" }, { symbol: "a", meaning: "Acceleration" }, { symbol: "F", meaning: "Force" }],
+    }],
+    codes: {
+      upper: makeCodeRef("M", { latex: "M", mathJax: "M", lean: "M", ascii: "M" }),
+      lower: makeCodeRef("m", { latex: "m", mathJax: "m", lean: "m", ascii: "m" }),
+    },
+    relatedSymbols: [],
+    history: [],
+  },
+  {
+    slug: "h-variable",
+    upper: "H",
+    lower: "h",
+    name: "H / h",
+    category: "Constants & Numbers",
+    description: "Planck's constant, height, or Hamiltonian. h ≈ 6.626 × 10⁻³⁴ J·s is fundamental to quantum mechanics. ℏ = h/(2π) is the reduced Planck constant.",
+    uses: [
+      { domain: "Quantum Mechanics", meaning: "Planck's constant", example: "E = hf" },
+      { domain: "Quantum Mechanics", meaning: "Reduced Planck constant", example: "ℏ = h/(2π)" },
+      { domain: "Geometry", meaning: "Height", example: "A = ½bh" },
+      { domain: "Physics", meaning: "Hamiltonian (uppercase, calligraphic)", example: "H|ψ⟩ = E|ψ⟩" },
+    ],
+    equations: [{
+      equation: "E = hf",
+      name: "Planck-Einstein Relation",
+      description: "Energy of a photon equals Planck's constant times frequency.",
+      symbols: [{ symbol: "h", meaning: "Planck's constant" }, { symbol: "f", meaning: "Frequency" }, { symbol: "E", meaning: "Energy" }],
+    }],
+    codes: {
+      upper: makeCodeRef("H", { latex: "H", mathJax: "H", lean: "H", ascii: "H" }),
+      lower: makeCodeRef("h", { latex: "h", mathJax: "h", lean: "h", ascii: "h" }),
+    },
+    relatedSymbols: ["e-constant"],
+    history: [{ person: "Max Planck", year: 1900, context: "Introduced h to explain blackbody radiation, launching quantum theory." }],
+    variants: ["ℏ (h-bar, reduced Planck constant)"],
+  },
+  {
+    slug: "d-variable",
+    upper: "D",
+    lower: "d",
+    name: "D / d",
+    category: "Functions & Operators",
+    description: "Differential operator, distance, dimension, or derivative. d/dx is the derivative operator; D for dimension or discriminant.",
+    uses: [
+      { domain: "Calculus", meaning: "Differential", example: "dy/dx, df = f'(x)dx" },
+      { domain: "Geometry", meaning: "Distance / diameter", example: "d(P,Q) = |PQ|" },
+      { domain: "Algebra", meaning: "Discriminant (uppercase)", example: "D = b² − 4ac" },
+      { domain: "Topology", meaning: "Dimension", example: "dim(ℝⁿ) = n" },
+    ],
+    equations: [{
+      equation: "D = b² − 4ac",
+      name: "Discriminant",
+      description: "Determines the nature of roots of a quadratic equation.",
+      symbols: [{ symbol: "D", meaning: "Discriminant" }, { symbol: "a,b,c", meaning: "Quadratic coefficients" }],
+    }],
+    codes: {
+      upper: makeCodeRef("D", { latex: "D", mathJax: "D", lean: "D", ascii: "D" }),
+      lower: makeCodeRef("d", { latex: "d", mathJax: "d", lean: "d", ascii: "d" }),
+    },
+    relatedSymbols: ["partial-derivative"],
+    history: [{ person: "Gottfried Wilhelm Leibniz", year: 1675, context: "Introduced d for differentials in calculus notation." }],
+  },
+  {
+    slug: "l-variable",
+    upper: "L",
+    lower: "l",
+    name: "L / l",
+    category: "Functions & Operators",
+    description: "Length, Lagrangian, or angular momentum. L for Lagrangian in classical mechanics, length in geometry, or a linear operator.",
+    uses: [
+      { domain: "Physics", meaning: "Lagrangian (uppercase)", example: "L = T − V" },
+      { domain: "Physics", meaning: "Angular momentum (uppercase)", example: "L = r × p" },
+      { domain: "Geometry", meaning: "Length", example: "l = 2πr (circumference)" },
+      { domain: "Physics", meaning: "Inductance (uppercase)", example: "V = L(dI/dt)" },
+    ],
+    equations: [{
+      equation: "L = T − V",
+      name: "Lagrangian",
+      description: "Kinetic energy minus potential energy, foundational in analytical mechanics.",
+      symbols: [{ symbol: "L", meaning: "Lagrangian" }, { symbol: "T", meaning: "Kinetic energy" }, { symbol: "V", meaning: "Potential energy" }],
+    }],
+    codes: {
+      upper: makeCodeRef("L", { latex: "L", mathJax: "L", lean: "L", ascii: "L" }),
+      lower: makeCodeRef("l", { latex: "l", mathJax: "l", lean: "l", ascii: "l" }),
+    },
+    relatedSymbols: [],
+    history: [{ person: "Joseph-Louis Lagrange", year: 1788, context: "Formulated Lagrangian mechanics in Mécanique analytique." }],
+    confusionWarning: "Lowercase l is easily confused with 1 (one) and I (uppercase i) in many fonts. Some styles use ℓ (script l) to disambiguate.",
+    variants: ["ℓ (script l)"],
+  },
+  {
+    slug: "s-variable",
+    upper: "S",
+    lower: "s",
+    name: "S / s",
+    category: "Variables & Unknowns",
+    description: "Entropy, arc length, standard deviation (sample), or a set. S for entropy in thermodynamics; s for displacement or sample standard deviation.",
+    uses: [
+      { domain: "Thermodynamics", meaning: "Entropy (uppercase)", example: "ΔS ≥ 0 (second law)" },
+      { domain: "Physics", meaning: "Displacement / arc length", example: "s = ∫ v dt" },
+      { domain: "Statistics", meaning: "Sample standard deviation", example: "s = √(Σ(xᵢ−x̄)²/(n−1))" },
+      { domain: "Set Theory", meaning: "A set (uppercase)", example: "S = {1, 2, 3}" },
+    ],
+    equations: [{
+      equation: "dS ≥ δQ/T",
+      name: "Clausius Inequality",
+      description: "Entropy change is at least the heat transferred divided by temperature.",
+      symbols: [{ symbol: "S", meaning: "Entropy" }, { symbol: "Q", meaning: "Heat" }, { symbol: "T", meaning: "Temperature" }],
+    }],
+    codes: {
+      upper: makeCodeRef("S", { latex: "S", mathJax: "S", lean: "S", ascii: "S" }),
+      lower: makeCodeRef("s", { latex: "s", mathJax: "s", lean: "s", ascii: "s" }),
+    },
+    relatedSymbols: [],
+    history: [{ person: "Rudolf Clausius", year: 1865, context: "Coined the term 'entropy' from Greek τροπή (transformation)." }],
+  },
+  {
+    slug: "w-variable",
+    upper: "W",
+    lower: "w",
+    name: "W / w",
+    category: "Variables & Unknowns",
+    description: "Work, weight, or width. W for work done by a force in physics; also the Lambert W function in mathematics.",
+    uses: [
+      { domain: "Physics", meaning: "Work", example: "W = F · d = ∫ F · ds" },
+      { domain: "Physics", meaning: "Weight", example: "W = mg" },
+      { domain: "Mathematics", meaning: "Lambert W function", example: "W(x)e^(W(x)) = x" },
+    ],
+    equations: [{
+      equation: "W = ∫ F · ds",
+      name: "Work Done by Force",
+      description: "Work as the line integral of force along a path.",
+      symbols: [{ symbol: "W", meaning: "Work" }, { symbol: "F", meaning: "Force" }, { symbol: "s", meaning: "Displacement" }],
+    }],
+    codes: {
+      upper: makeCodeRef("W", { latex: "W", mathJax: "W", lean: "W", ascii: "W" }),
+      lower: makeCodeRef("w", { latex: "w", mathJax: "w", lean: "w", ascii: "w" }),
+    },
+    relatedSymbols: [],
+    history: [],
+  },
+  {
+    slug: "q-variable",
+    upper: "Q",
+    lower: "q",
+    name: "Q / q",
+    category: "Variables & Unknowns",
+    description: "Electric charge, heat, or generalized coordinate. q for charge in electromagnetism; Q for heat transfer in thermodynamics.",
+    uses: [
+      { domain: "Physics", meaning: "Electric charge", example: "F = kq₁q₂/r²" },
+      { domain: "Thermodynamics", meaning: "Heat transferred (uppercase)", example: "Q = mcΔT" },
+      { domain: "Mechanics", meaning: "Generalized coordinate", example: "Lagrange equations: d/dt(∂L/∂q̇) − ∂L/∂q = 0" },
+    ],
+    equations: [{
+      equation: "F = kq₁q₂/r²",
+      name: "Coulomb's Law",
+      description: "Electrostatic force between two point charges.",
+      symbols: [{ symbol: "q", meaning: "Electric charge" }, { symbol: "k", meaning: "Coulomb's constant" }, { symbol: "r", meaning: "Distance" }],
+    }],
+    codes: {
+      upper: makeCodeRef("Q", { latex: "Q", mathJax: "Q", lean: "Q", ascii: "Q" }),
+      lower: makeCodeRef("q", { latex: "q", mathJax: "q", lean: "q", ascii: "q" }),
+    },
+    relatedSymbols: ["rationals"],
+    history: [],
+  },
+];
+
+export function getLatinBySlug(slug: string): LatinLetter | undefined {
+  return latinLetters.find((l) => l.slug === slug);
+}
