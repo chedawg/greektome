@@ -314,10 +314,10 @@ const Index = () => {
         <div className="mx-auto max-w-5xl px-4 py-20">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-              Browse by Domain
+              {t("sections.domainsTitle")}
             </h2>
             <p className="text-muted-foreground">
-              Every branch of mathematics has its own symbolic language. Dive in.
+              {t("sections.domainsSubtitle")}
             </p>
           </div>
 
