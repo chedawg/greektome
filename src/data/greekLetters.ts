@@ -2292,18 +2292,23 @@ export const greekLetters: GreekLetter[] = [
       { char: "Ψ", name: "Trident/Poseidon", difference: "The shape inspired its association with the sea god's weapon" }
     ],
     timeline: [
-      { year: "~800 BCE", event: "Adopted into Greek alphabet (possibly a Greek innovation)" },
+      { year: "~800 BCE", event: "Adopted into Greek alphabet (possibly a Greek innovation — no clear Phoenician ancestor)" },
+      { year: "~500 BCE", event: "ψυχή (psyche) becomes central to Greek philosophy (soul/mind)", person: "Pythagoras, Plato" },
       { year: "1926", event: "ψ chosen for the wavefunction in quantum mechanics", person: "Erwin Schrödinger" },
+      { year: "1935", event: "EPR paradox questions the reality of ψ", person: "Einstein, Podolsky, Rosen" },
+      { year: "1957", event: "Many-worlds interpretation: ψ never collapses", person: "Hugh Everett III" },
       { year: "1974", event: "J/ψ meson discovered (November Revolution of physics)", person: "Richter & Ting (Nobel 1976)" }
     ],
     contextBridges: [
       { fromField: "Quantum Mechanics", toField: "Fluid Dynamics", insight: "ψ as wavefunction describes probability flow in QM; ψ as stream function describes fluid flow in hydrodynamics. Both encode 'how something flows' through space." },
-      { fromField: "Physics", toField: "Philosophy", insight: "The meaning of ψ sparked the deepest philosophical debate in physics: is the wavefunction 'real' (ontic) or just a tool for prediction (epistemic)? This question remains unresolved." }
+      { fromField: "Physics", toField: "Philosophy", insight: "The meaning of ψ sparked the deepest philosophical debate in physics: is the wavefunction 'real' (ontic) or just a tool for prediction (epistemic)? This question remains unresolved." },
+      { fromField: "Quantum Mechanics", toField: "Chemistry", insight: "ψ for atomic orbitals determines molecular bonding, reactivity, and spectroscopy — quantum mechanics IS chemistry at the fundamental level, and ψ is the bridge." }
     ],
     relatedSymbols: [
-      { char: "φ", slug: "phi", relationship: "⟨φ|ψ⟩ — quantum mechanical inner product" },
+      { char: "φ", slug: "phi", relationship: "⟨φ|ψ⟩ — quantum mechanical inner product (transition amplitude)" },
       { char: "Ĥ", slug: "eta", relationship: "Ĥψ = Eψ — Hamiltonian acts on wavefunction" },
-      { char: "Γ", slug: "gamma", relationship: "ψ(x) = Γ'(x)/Γ(x) — digamma from Gamma function" }
+      { char: "Γ", slug: "gamma", relationship: "ψ(x) = Γ'(x)/Γ(x) — digamma from Gamma function" },
+      { char: "χ", slug: "chi", relationship: "Both are late Greek letters with no clear Phoenician ancestors" }
     ],
     etymology: "The origin of psi is unclear — it may be a Greek invention rather than borrowed from Phoenician. The trident shape may have influenced its association with Poseidon.",
     culturalNote: "Ψ is the universal symbol for psychology (from ψυχή, 'psyche' = soul/mind). The American Psychological Association uses Ψ in its logo. In popular culture, the trident shape of Ψ appears in Poseidon's weapon, Aquaman's costume, and various fantasy settings.",
