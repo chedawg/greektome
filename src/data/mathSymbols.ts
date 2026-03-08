@@ -1125,7 +1125,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Alfred Greenhill", year: 1892, context: "Popularized ≈ for approximate equality." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "eˣ ≈ 1 + x + x²/2! + x³/3! (for small x)",
+        name: "Taylor Approximation of eˣ",
+        description: "For small x, the exponential function can be approximated by the first few terms of its Taylor series — a cornerstone of numerical methods.",
+        symbols: [
+          { symbol: "≈", meaning: "Approximately equal to" },
+          { symbol: "n!", meaning: "Factorial of n" },
+        ],
+      },
+    ],
     latexCode: "\\approx",
     htmlEntity: "&asymp;",
   },
