@@ -288,17 +288,17 @@ const Index = () => {
             viewport={{ once: true }}
             className="grid sm:grid-cols-2 gap-6"
           >
-            {domainShowcase.map((d) => (
-              <motion.div key={d.domain} variants={item}>
+            {domainShowcaseData.map((d) => (
+              <motion.div key={d.domainKey} variants={item}>
                 <Link
                   to={d.link}
                   className="group block rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/50 card-glow hover:card-glow-hover"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <span className="font-glyph text-3xl text-primary">{d.icon}</span>
-                    <h3 className="text-lg font-bold text-foreground">{d.domain}</h3>
+                    <h3 className="text-lg font-bold text-foreground">{t(d.domainKey)}</h3>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-4">{d.description}</p>
+                  <p className="text-sm text-muted-foreground mb-4">{t(d.descKey)}</p>
                   <div className="flex gap-3">
                     {d.symbols.map((s) => (
                       <span key={s} className="font-glyph text-2xl text-primary/50 group-hover:text-primary/80 transition-colors">
