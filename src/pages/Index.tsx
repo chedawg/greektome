@@ -150,7 +150,7 @@ const iconicEquations: IconicEquation[] = [
     symbols: [
       { char: "∫", meaning: "Integral", link: "/symbol/integral" },
       { char: "ξ", meaning: "Frequency variable", link: "/letter/xi" },
-      { char: "e", meaning: "Euler's number", link: "/latin/e" },
+      { char: "e", meaning: "Euler's number", link: "/latin/e-constant" },
       { char: "π", meaning: "Pi", link: "/letter/pi" },
     ],
     significance: "Decomposes any signal into pure frequencies — the backbone of MP3s, MRIs, WiFi, and modern signal processing.",
