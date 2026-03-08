@@ -350,7 +350,7 @@ const Index = () => {
                 <div className="rounded-xl border border-border bg-card/60 p-4 max-w-[220px]">
                   <div className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">{t("sections.exampleUse")}</div>
                   <div className="font-glyph text-sm text-foreground/90 leading-relaxed">
-                    {symbolOfDay.equations[0]}
+                    {symbolOfDay.equations[0].equation}
                   </div>
                 </div>
               </div>

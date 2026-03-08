@@ -42,6 +42,11 @@ const en = {
     catalogueTitle: "{count}+ Symbols. One Reference.",
     catalogueSubtitle: "Search, filter, and explore every mathematical operator, relation, and notation — with LaTeX codes, history, and equation breakdowns.",
     browseCatalogue: "Browse the full catalogue →",
+    symbolOfDay: "Today",
+    exploreFull: "Explore full entry",
+    exampleUse: "Example Use",
+    categoryStatsTitle: "Symbols by Category",
+    categoryStatsSubtitle: "A visual breakdown of how our symbol library is distributed across mathematical domains.",
   },
 
   // ═══════ DOMAIN CARDS ═══════
