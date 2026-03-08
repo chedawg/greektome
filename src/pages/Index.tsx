@@ -357,10 +357,10 @@ const Index = () => {
       <section className="mx-auto max-w-5xl px-4 py-20">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-            Essential Symbols
+            {t("sections.essentialTitle")}
           </h2>
           <p className="text-muted-foreground">
-            The most encountered operators and notations across STEM.
+            {t("sections.essentialSubtitle")}
           </p>
         </div>
 
