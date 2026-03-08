@@ -320,6 +320,18 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "t", meaning: "Integration variable" },
           { symbol: "n−1", meaning: "Exponent (shifts by 1 from factorial convention)" }
         ]
+      },
+      {
+        equation: "γ = Cₚ/Cᵥ → v_sound = √(γRT/M)",
+        description: "The heat capacity ratio determines the speed of sound in an ideal gas — connecting thermodynamics to acoustics.",
+        symbols: [
+          { symbol: "γ", meaning: "Heat capacity ratio (adiabatic index) — 1.4 for diatomic gases like air" },
+          { symbol: "Cₚ", meaning: "Heat capacity at constant pressure" },
+          { symbol: "Cᵥ", meaning: "Heat capacity at constant volume" },
+          { symbol: "R", meaning: "Universal gas constant (8.314 J/(mol·K))" },
+          { symbol: "M", meaning: "Molar mass of the gas (kg/mol)" },
+          { symbol: "T", meaning: "Absolute temperature (K)" }
+        ]
       }
     ],
     stemUsageTable: [
@@ -788,6 +800,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "P(D|θ)", meaning: "Likelihood: probability of data given parameters" },
           { symbol: "P(θ)", meaning: "Prior: initial belief about parameters" },
           { symbol: "P(D)", meaning: "Evidence: total probability of data (normalizer)" }
+        ]
+      },
+      {
+        equation: "Θ = ∂V/∂t (options time decay)",
+        description: "In options pricing, Theta measures how much an option's value decreases per day as expiration approaches — the 'time decay' Greek.",
+        symbols: [
+          { symbol: "Θ", meaning: "Theta — rate of time decay ($/day)" },
+          { symbol: "V", meaning: "Option value (premium)" },
+          { symbol: "t", meaning: "Time to expiration" },
+          { symbol: "∂V/∂t", meaning: "Partial derivative: how V changes as time passes, all else equal" }
         ]
       }
     ],
@@ -2047,6 +2069,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "φ", meaning: "Golden ratio (also written τ by some authors)" },
           { symbol: "√5", meaning: "Square root of 5 ≈ 2.236" }
         ]
+      },
+      {
+        equation: "EMF = −dΦ/dt",
+        description: "Faraday's law of electromagnetic induction — a changing magnetic flux through a loop induces an electromotive force.",
+        symbols: [
+          { symbol: "EMF", meaning: "Electromotive force (voltage induced in the loop)" },
+          { symbol: "Φ", meaning: "Magnetic flux = ∫B·dA (Weber, Wb)" },
+          { symbol: "dΦ/dt", meaning: "Rate of change of flux through the loop" },
+          { symbol: "−", meaning: "Lenz's law: induced EMF opposes the change (conservation of energy)" }
+        ]
       }
     ],
     stemUsageTable: [
@@ -2068,17 +2100,21 @@ export const greekLetters: GreekLetter[] = [
     timeline: [
       { year: "~300 BCE", event: "Golden ratio studied by Euclid ('extreme and mean ratio')", person: "Euclid" },
       { year: "1509", event: "Golden ratio called 'divine proportion'", person: "Luca Pacioli" },
+      { year: "1831", event: "Faraday discovers electromagnetic induction (leading to Φ for flux)", person: "Michael Faraday" },
       { year: "1905", event: "φ used as work function in photoelectric effect paper", person: "Albert Einstein (Nobel 1921)" },
-      { year: "1831", event: "Faraday discovers electromagnetic induction (leading to Φ for flux)", person: "Michael Faraday" }
+      { year: "1760", event: "Euler introduces the totient function φ(n)", person: "Leonhard Euler" },
+      { year: "1984", event: "Quasicrystals discovered — φ governs their aperiodic structure", person: "Dan Shechtman (Nobel 2011)" }
     ],
     contextBridges: [
       { fromField: "Mathematics", toField: "Biology", insight: "The golden ratio φ appears in phyllotaxis (leaf arrangement), sunflower spirals (Fibonacci numbers → φ), and nautilus shells — nature 'discovers' this ratio through evolutionary optimization." },
-      { fromField: "Electromagnetism", toField: "AC Engineering", insight: "Φ as magnetic flux through a coil → Faraday's law → φ as phase angle in AC circuits. The flux that generates EMF directly determines the phase relationship in alternating current." }
+      { fromField: "Electromagnetism", toField: "AC Engineering", insight: "Φ as magnetic flux through a coil → Faraday's law → φ as phase angle in AC circuits. The flux that generates EMF directly determines the phase relationship in alternating current." },
+      { fromField: "Number Theory", toField: "Cryptography", insight: "Euler's totient φ(n) counts integers coprime to n — it's the mathematical foundation of RSA encryption. When you use HTTPS, φ(n) is protecting your data." }
     ],
     relatedSymbols: [
       { char: "θ", slug: "theta", relationship: "Paired in spherical coordinates (θ polar, φ azimuthal)" },
       { char: "ψ", slug: "psi", relationship: "⟨φ|ψ⟩ — inner product in quantum mechanics" },
-      { char: "ν", slug: "nu", relationship: "Eₖ = hν − φ — frequency and work function in photoelectric effect" }
+      { char: "ν", slug: "nu", relationship: "Eₖ = hν − φ — frequency and work function in photoelectric effect" },
+      { char: "π", slug: "pi", relationship: "φ and π are both famous irrational constants — but unlike π, φ is algebraic, not transcendental" }
     ],
     etymology: "The origin of phi is debated. It may come from Phoenician or be a Greek innovation. The name 'phi' (φι) has no clear Semitic root, suggesting it may have been created by the Greeks themselves.",
     culturalNote: "The golden ratio φ is surrounded by myths: it's NOT in the Parthenon's proportions (debunked), NOT in Da Vinci's Vitruvian Man (he used different ratios), and NOT in the Great Pyramid (coincidence). However, it genuinely appears in Fibonacci spirals, quasicrystals (2011 Nobel), and phyllotaxis.",
@@ -2161,17 +2197,22 @@ export const greekLetters: GreekLetter[] = [
     ],
     timeline: [
       { year: "~800 BCE", event: "Adopted into Greek alphabet", person: "Greeks" },
-      { year: "1900", event: "Chi-squared test introduced", person: "Karl Pearson" },
-      { year: "1752", event: "Euler's formula V − E + F = 2 published", person: "Leonhard Euler" }
+      { year: "1752", event: "Euler's formula V − E + F = 2 published", person: "Leonhard Euler" },
+      { year: "1837", event: "Magnetic susceptibility concept formalized", person: "Siméon Denis Poisson" },
+      { year: "1900", event: "Chi-squared test introduced as first formal goodness-of-fit test", person: "Karl Pearson" },
+      { year: "1922", event: "Chi-squared distribution tables published for practical use", person: "R. A. Fisher" },
+      { year: "1960s", event: "χ used for nonlinear optical susceptibility (second harmonic generation)", person: "Bloembergen et al. (Nobel 1981)" }
     ],
     contextBridges: [
       { fromField: "Statistics", toField: "Physics", insight: "χ² measures the 'mismatch' between data and theory. Magnetic susceptibility χ measures a material's 'response' to a field. Both quantify how strongly something deviates from a reference state." },
-      { fromField: "Topology", toField: "Physics", insight: "The Euler characteristic χ classifies surfaces by 'topology' (sphere = 2, torus = 0). In physics, topological invariants like χ govern quantum Hall states and topological insulators." }
+      { fromField: "Topology", toField: "Physics", insight: "The Euler characteristic χ classifies surfaces by 'topology' (sphere = 2, torus = 0). In physics, topological invariants like χ govern quantum Hall states and topological insulators." },
+      { fromField: "Linear Optics", toField: "Nonlinear Optics", insight: "χ⁽¹⁾ gives refractive index (linear response), while χ⁽²⁾ and χ⁽³⁾ enable frequency doubling and self-focusing — extending 'response to stimulus' from proportional to nonlinear." }
     ],
     relatedSymbols: [
       { char: "ν", slug: "nu", relationship: "χ² distribution has ν degrees of freedom" },
-      { char: "ε", slug: "epsilon", relationship: "P = ε₀χE — susceptibility and permittivity" },
-      { char: "Γ", slug: "gamma", relationship: "χ² distribution is a special case of the Gamma distribution" }
+      { char: "ε", slug: "epsilon", relationship: "P = ε₀χE — susceptibility and permittivity; εᵣ = 1 + χ" },
+      { char: "Γ", slug: "gamma", relationship: "χ² distribution is a special case of the Gamma distribution" },
+      { char: "σ", slug: "sigma", relationship: "Both used in hypothesis testing — σ for normal, χ² for categorical data" }
     ],
     etymology: "Chi may derive from a Phoenician letter or be a Greek innovation. It represented the /kh/ sound (aspirated k), which is why it's pronounced 'kye,' not 'chee.'",
     culturalNote: "Chi-Rho (☧) — the monogram of Christ using the first two letters of ΧΡΙΣΤΟΣ (Christos) — is one of the most ancient Christian symbols. Emperor Constantine placed it on his soldiers' shields before the Battle of the Milvian Bridge (312 CE).",
@@ -2255,18 +2296,23 @@ export const greekLetters: GreekLetter[] = [
       { char: "Ψ", name: "Trident/Poseidon", difference: "The shape inspired its association with the sea god's weapon" }
     ],
     timeline: [
-      { year: "~800 BCE", event: "Adopted into Greek alphabet (possibly a Greek innovation)" },
+      { year: "~800 BCE", event: "Adopted into Greek alphabet (possibly a Greek innovation — no clear Phoenician ancestor)" },
+      { year: "~500 BCE", event: "ψυχή (psyche) becomes central to Greek philosophy (soul/mind)", person: "Pythagoras, Plato" },
       { year: "1926", event: "ψ chosen for the wavefunction in quantum mechanics", person: "Erwin Schrödinger" },
+      { year: "1935", event: "EPR paradox questions the reality of ψ", person: "Einstein, Podolsky, Rosen" },
+      { year: "1957", event: "Many-worlds interpretation: ψ never collapses", person: "Hugh Everett III" },
       { year: "1974", event: "J/ψ meson discovered (November Revolution of physics)", person: "Richter & Ting (Nobel 1976)" }
     ],
     contextBridges: [
       { fromField: "Quantum Mechanics", toField: "Fluid Dynamics", insight: "ψ as wavefunction describes probability flow in QM; ψ as stream function describes fluid flow in hydrodynamics. Both encode 'how something flows' through space." },
-      { fromField: "Physics", toField: "Philosophy", insight: "The meaning of ψ sparked the deepest philosophical debate in physics: is the wavefunction 'real' (ontic) or just a tool for prediction (epistemic)? This question remains unresolved." }
+      { fromField: "Physics", toField: "Philosophy", insight: "The meaning of ψ sparked the deepest philosophical debate in physics: is the wavefunction 'real' (ontic) or just a tool for prediction (epistemic)? This question remains unresolved." },
+      { fromField: "Quantum Mechanics", toField: "Chemistry", insight: "ψ for atomic orbitals determines molecular bonding, reactivity, and spectroscopy — quantum mechanics IS chemistry at the fundamental level, and ψ is the bridge." }
     ],
     relatedSymbols: [
-      { char: "φ", slug: "phi", relationship: "⟨φ|ψ⟩ — quantum mechanical inner product" },
+      { char: "φ", slug: "phi", relationship: "⟨φ|ψ⟩ — quantum mechanical inner product (transition amplitude)" },
       { char: "Ĥ", slug: "eta", relationship: "Ĥψ = Eψ — Hamiltonian acts on wavefunction" },
-      { char: "Γ", slug: "gamma", relationship: "ψ(x) = Γ'(x)/Γ(x) — digamma from Gamma function" }
+      { char: "Γ", slug: "gamma", relationship: "ψ(x) = Γ'(x)/Γ(x) — digamma from Gamma function" },
+      { char: "χ", slug: "chi", relationship: "Both are late Greek letters with no clear Phoenician ancestors" }
     ],
     etymology: "The origin of psi is unclear — it may be a Greek invention rather than borrowed from Phoenician. The trident shape may have influenced its association with Poseidon.",
     culturalNote: "Ψ is the universal symbol for psychology (from ψυχή, 'psyche' = soul/mind). The American Psychological Association uses Ψ in its logo. In popular culture, the trident shape of Ψ appears in Poseidon's weapon, Aquaman's costume, and various fantasy settings.",
