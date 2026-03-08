@@ -730,8 +730,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Math"],
     typicalUses: ["√2 ∉ ℚ — √2 is not rational", "0 ∉ ℕ (in some conventions)"],
     relatedSymbols: ["element-of"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1889, context: "Negation of ∈ followed from Peano's set membership notation, using a strike-through to indicate exclusion." },
+    ],
+    equations: [
+      {
+        equation: "√2 ∉ ℚ",
+        name: "Irrationality of √2",
+        description: "The square root of 2 is not a member of the rational numbers — proved by the ancient Greeks via contradiction.",
+        symbols: [{ symbol: "∉", meaning: "Is not an element of" }, { symbol: "ℚ", meaning: "Rational numbers" }],
+      },
+    ],
     latexCode: "\\notin",
     htmlEntity: "&notin;",
   },
@@ -745,7 +754,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["ℝ ∋ π — the reals contain pi", "Used when the set comes first in the expression"],
     relatedSymbols: ["element-of", "not-element-of"],
-    history: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1889, context: "Introduced as the reverse of ∈ when it was more natural to place the set before the element." },
+    ],
     equations: [],
     latexCode: "\\ni",
     htmlEntity: "&ni;",
