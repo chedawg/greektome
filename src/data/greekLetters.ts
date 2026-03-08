@@ -2216,6 +2216,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "∫", meaning: "Integral over all space" },
           { symbol: "1", meaning: "Certainty — particle exists somewhere" }
         ]
+      },
+      {
+        equation: "u = ∂ψ/∂y, v = −∂ψ/∂x",
+        description: "The stream function in 2D incompressible flow — velocity components are derived from ψ, automatically satisfying continuity (∇·v = 0).",
+        symbols: [
+          { symbol: "ψ", meaning: "Stream function (lines of constant ψ are streamlines)" },
+          { symbol: "u", meaning: "Horizontal velocity component" },
+          { symbol: "v", meaning: "Vertical velocity component" },
+          { symbol: "∂/∂x, ∂/∂y", meaning: "Partial derivatives with respect to spatial coordinates" }
+        ]
       }
     ],
     stemUsageTable: [
