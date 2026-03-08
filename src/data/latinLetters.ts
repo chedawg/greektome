@@ -532,7 +532,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("g", { latex: "g", mathJax: "g", lean: "g", ascii: "g" }),
     },
     relatedSymbols: ["f-function"],
-    history: [{ person: "Isaac Newton", year: 1687, context: "Established gravitational theory in Principia." }],
+    history: [
+      { person: "Isaac Newton", year: 1687, context: "Established gravitational theory in Principia, with G later named in his honor." },
+      { person: "Henry Cavendish", year: 1798, context: "First measured the gravitational constant G in his famous torsion balance experiment." },
+      { person: "Galileo Galilei", year: 1604, context: "Measured gravitational acceleration g ≈ 9.8 m/s² through inclined plane experiments." },
+      { person: "Évariste Galois", year: 1832, context: "Used G for 'groupe' in his foundational work on group theory, a convention still used in abstract algebra." },
+    ],
   },
   {
     slug: "p-variable",
