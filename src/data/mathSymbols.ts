@@ -2532,7 +2532,18 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "Edgar F. Codd", year: 1970, context: "Formalized relational algebra operations including joins." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "R ⋈ S = σ(R.A=S.A)(R × S)",
+        name: "Natural Join as Selection over Cross Product",
+        description: "The natural join of R and S selects tuples from their Cartesian product where shared attributes match.",
+        symbols: [
+          { symbol: "⋈", meaning: "Natural join" },
+          { symbol: "σ", meaning: "Selection operator" },
+          { symbol: "×", meaning: "Cartesian product" },
+        ],
+      },
+    ],
     latexCode: "\\bowtie",
   },
   {
