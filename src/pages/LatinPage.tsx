@@ -2,11 +2,13 @@ import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { latinLetters, latinCategories, getLatinCategoryColor, type LatinCategory } from "@/data/latinLetters";
+import { useI18n } from "@/i18n/I18nContext";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.02 } } };
 const item = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.3 } } };
 
 export default function LatinPage() {
+  const { t } = useI18n();
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<LatinCategory | null>(null);
 
@@ -24,24 +26,24 @@ export default function LatinPage() {
     <main className="min-h-screen bg-background">
       <div className="relative mx-auto max-w-6xl px-4 py-10">
         <div className="mb-4">
-          <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">← Home</Link>
+          <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("common.backToHome")}</Link>
         </div>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">
-            Latin Letters in STEM
+            {t("latinPage.title")}
           </h1>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            The 26 letters of the Latin alphabet carry dozens of meanings across mathematics, physics, chemistry, and engineering. Every letter is a Swiss Army knife.
+            {t("latinPage.subtitle")}
           </p>
         </motion.div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           {[
-            { num: latinLetters.length.toString(), label: "Letters" },
-            { num: latinCategories.length.toString(), label: "Categories" },
-            { num: latinLetters.reduce((n, l) => n + l.uses.length, 0).toString(), label: "Uses" },
-            { num: latinLetters.reduce((n, l) => n + l.equations.length, 0).toString(), label: "Equations" },
+            { num: latinLetters.length.toString(), label: t("latinPage.letters") },
+            { num: latinCategories.length.toString(), label: t("latinPage.categories") },
+            { num: latinLetters.reduce((n, l) => n + l.uses.length, 0).toString(), label: t("latinPage.uses") },
+            { num: latinLetters.reduce((n, l) => n + l.equations.length, 0).toString(), label: t("latinPage.equations") },
           ].map((s) => (
             <div key={s.label} className="rounded-xl border border-border bg-card p-4 text-center card-glow">
               <div className="text-2xl font-bold text-primary font-glyph">{s.num}</div>
@@ -54,7 +56,7 @@ export default function LatinPage() {
         <div className="sticky top-0 z-20 bg-background/80 backdrop-blur-md py-4 mb-6 border-b border-border">
           <input
             type="text"
-            placeholder="Search letters, domains, or meanings…"
+            placeholder={t("latinPage.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full rounded-lg border border-border bg-card px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 mb-3"
@@ -64,7 +66,7 @@ export default function LatinPage() {
               onClick={() => setActiveCategory(null)}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${!activeCategory ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-secondary/80"}`}
             >
-              All
+              {t("common.all")}
             </button>
             {latinCategories.map((cat) => (
               <button
@@ -79,7 +81,7 @@ export default function LatinPage() {
         </div>
 
         <p className="text-sm text-muted-foreground mb-4">
-          Showing {filtered.length} of {latinLetters.length} letters
+          {t("latinPage.showingOf", { filtered: filtered.length, total: latinLetters.length })}
         </p>
 
         <motion.div
@@ -122,9 +124,9 @@ export default function LatinPage() {
         {filtered.length === 0 && (
           <div className="text-center py-20">
             <div className="font-glyph text-5xl text-muted-foreground/30 mb-4">∅</div>
-            <p className="text-muted-foreground mb-4">No letters match your search</p>
+            <p className="text-muted-foreground mb-4">{t("latinPage.noMatch")}</p>
             <button onClick={() => { setSearch(""); setActiveCategory(null); }} className="text-sm text-primary hover:underline">
-              Reset filters
+              {t("latinPage.resetFilters")}
             </button>
           </div>
         )}

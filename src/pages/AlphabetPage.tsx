@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { greekLetters, getDomainColor } from "@/data/greekLetters";
 import { LetterCard } from "@/components/LetterCard";
 import { useState, useMemo } from "react";
+import { useI18n } from "@/i18n/I18nContext";
 
 const allDomains = [
   "physics", "math", "stats/ML", "mechanics", "EM",
@@ -18,17 +19,18 @@ const item = {
   show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.35 } },
 };
 
-const letterStats = [
-  { label: "Letters", value: "24" },
-  { label: "Domains", value: "9" },
-  { label: "Formulas", value: `${greekLetters.reduce((a, l) => a + l.formulaExamples.length, 0)}+` },
-  { label: "Uses", value: `${greekLetters.reduce((a, l) => a + l.typicalUses.length, 0)}+` },
-];
-
 export default function AlphabetPage() {
+  const { t } = useI18n();
   const [search, setSearch] = useState("");
   const [activeDomains, setActiveDomains] = useState<Set<string>>(new Set());
   const [viewMode, setViewMode] = useState<"grid" | "compact">("grid");
+
+  const letterStats = [
+    { label: t("alphabetPage.letters"), value: "24" },
+    { label: t("alphabetPage.domains"), value: "9" },
+    { label: t("alphabetPage.formulas"), value: `${greekLetters.reduce((a, l) => a + l.formulaExamples.length, 0)}+` },
+    { label: t("alphabetPage.uses"), value: `${greekLetters.reduce((a, l) => a + l.typicalUses.length, 0)}+` },
+  ];
 
   const toggleDomain = (d: string) => {
     setActiveDomains((prev) => {
@@ -86,16 +88,16 @@ export default function AlphabetPage() {
               to="/"
               className="text-sm text-muted-foreground hover:text-primary transition-colors mb-4 inline-flex items-center gap-1"
             >
-              ← Home
+              {t("common.backToHome")}
             </Link>
 
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
               <div>
                 <h1 className="text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                  Greek Alphabet
+                  {t("alphabetPage.title")}
                 </h1>
                 <p className="text-muted-foreground mt-2 text-lg">
-                  All 24 letters — search, filter, and explore
+                  {t("alphabetPage.subtitle")}
                 </p>
               </div>
 
@@ -131,7 +133,7 @@ export default function AlphabetPage() {
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">🔍</span>
               <input
                 type="text"
-                placeholder="Search letters, uses, domains..."
+                placeholder={t("alphabetPage.searchPlaceholder")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full rounded-lg border border-border bg-card pl-9 pr-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-all"
@@ -148,7 +150,7 @@ export default function AlphabetPage() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Grid
+                {t("common.grid")}
               </button>
               <button
                 onClick={() => setViewMode("compact")}
@@ -158,7 +160,7 @@ export default function AlphabetPage() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Compact
+                {t("common.compact")}
               </button>
             </div>
           </div>
@@ -186,7 +188,7 @@ export default function AlphabetPage() {
                 onClick={() => setActiveDomains(new Set())}
                 className="text-xs text-muted-foreground hover:text-primary transition-colors underline underline-offset-2"
               >
-                Clear filters
+                {t("alphabetPage.clearFilters")}
               </button>
             )}
           </div>
@@ -203,12 +205,12 @@ export default function AlphabetPage() {
             className="text-sm text-muted-foreground"
           >
             {filtered.length === greekLetters.length
-              ? "Showing all 24 letters"
-              : `${filtered.length} letter${filtered.length !== 1 ? "s" : ""} found`}
+              ? t("alphabetPage.showingAll")
+              : t("alphabetPage.lettersFound", { count: filtered.length })}
             {search && (
               <span>
                 {" "}
-                for "<span className="text-foreground font-medium">{search}</span>"
+                {t("alphabetPage.forQuery", { query: search })}
               </span>
             )}
           </motion.p>
@@ -278,9 +280,9 @@ export default function AlphabetPage() {
               className="text-center py-20"
             >
               <div className="font-glyph text-5xl text-muted-foreground/30 mb-4">∅</div>
-              <p className="text-muted-foreground text-lg font-medium">No letters found</p>
+              <p className="text-muted-foreground text-lg font-medium">{t("alphabetPage.noLettersFound")}</p>
               <p className="text-sm text-muted-foreground mt-1">
-                Try a different search or clear your filters.
+                {t("alphabetPage.noLettersHint")}
               </p>
               <button
                 onClick={() => {
@@ -289,7 +291,7 @@ export default function AlphabetPage() {
                 }}
                 className="mt-4 text-sm text-primary hover:text-primary/80 underline underline-offset-2 transition-colors"
               >
-                Reset everything
+                {t("alphabetPage.resetEverything")}
               </button>
             </motion.div>
           )}
@@ -305,7 +307,7 @@ export default function AlphabetPage() {
             viewport={{ once: true }}
           >
             <p className="text-muted-foreground mb-4">
-              Tap any card to dive deeper — pronunciation, formulas, and real STEM context.
+              {t("alphabetPage.footerHint")}
             </p>
             <div className="font-glyph text-xl text-primary/15 tracking-[0.3em] select-none">
               {greekLetters.map((l) => l.lowerChar).join(" ")}

@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { allMathSymbols, symbolCategories, type SymbolCategory, getCategoryColor } from "@/data/mathSymbols";
 import { SymbolCard } from "@/components/SymbolCard";
+import { useI18n } from "@/i18n/I18nContext";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.02 } } };
 const item = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.3 } } };
 
 export default function SymbolsPage() {
+  const { t } = useI18n();
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<SymbolCategory | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "compact">("grid");
@@ -45,27 +47,27 @@ export default function SymbolsPage() {
       <div className="relative mx-auto max-w-6xl px-4 py-10">
         {/* Header */}
         <div className="mb-4">
-          <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">← Home</Link>
+          <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">{t("common.backToHome")}</Link>
         </div>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
           <div className="font-glyph text-6xl md:text-7xl text-primary/20 mb-4 select-none" aria-hidden>
-            𝛼 → ∞
+            {t("symbolsPage.heroGlyph")}
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">
-            Math & Logic Symbols
+            {t("symbolsPage.title")}
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Every symbol you'll encounter in STEM — from <span className="font-glyph text-primary">𝛼</span> to <span className="font-glyph text-primary">∞</span> — with history, equations, and context.
+            {t("symbolsPage.subtitle")}
           </p>
         </motion.div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           {[
-            { num: allMathSymbols.length.toString(), label: "Symbols" },
-            { num: symbolCategories.length.toString(), label: "Categories" },
-            { num: totalEquations.toString(), label: "Equations" },
-            { num: totalHistory.toString(), label: "Historical Notes" },
+            { num: allMathSymbols.length.toString(), label: t("symbolsPage.symbols") },
+            { num: symbolCategories.length.toString(), label: t("symbolsPage.categories") },
+            { num: totalEquations.toString(), label: t("symbolsPage.equations") },
+            { num: totalHistory.toString(), label: t("symbolsPage.historicalNotes") },
           ].map((s) => (
             <div key={s.label} className="rounded-xl border border-border bg-card p-4 text-center card-glow">
               <div className="text-2xl font-bold text-primary font-glyph">{s.num}</div>
@@ -79,7 +81,7 @@ export default function SymbolsPage() {
           <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
             <input
               type="text"
-              placeholder="Search symbols, names, or domains…"
+              placeholder={t("symbolsPage.searchPlaceholder")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="flex-1 rounded-lg border border-border bg-card px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
@@ -89,13 +91,13 @@ export default function SymbolsPage() {
                 onClick={() => setViewMode("grid")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${viewMode === "grid" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}
               >
-                Grid
+                {t("common.grid")}
               </button>
               <button
                 onClick={() => setViewMode("compact")}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${viewMode === "compact" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}
               >
-                Compact
+                {t("common.compact")}
               </button>
             </div>
           </div>
@@ -106,7 +108,7 @@ export default function SymbolsPage() {
               onClick={() => setActiveCategory(null)}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${!activeCategory ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-secondary/80"}`}
             >
-              All
+              {t("common.all")}
             </button>
             {symbolCategories.map((cat) => (
               <button
@@ -122,7 +124,7 @@ export default function SymbolsPage() {
 
         {/* Results count */}
         <p className="text-sm text-muted-foreground mb-4">
-          Showing {filtered.length} of {allMathSymbols.length} symbols
+          {t("symbolsPage.showingOf", { filtered: filtered.length, total: allMathSymbols.length })}
         </p>
 
         {/* Grid view */}
@@ -171,9 +173,9 @@ export default function SymbolsPage() {
         {filtered.length === 0 && (
           <div className="text-center py-20">
             <div className="font-glyph text-5xl text-muted-foreground/30 mb-4">∅</div>
-            <p className="text-muted-foreground mb-4">No symbols match your search</p>
+            <p className="text-muted-foreground mb-4">{t("symbolsPage.noMatch")}</p>
             <button onClick={() => { setSearch(""); setActiveCategory(null); }} className="text-sm text-primary hover:underline">
-              Reset filters
+              {t("symbolsPage.resetFilters")}
             </button>
           </div>
         )}
@@ -186,32 +188,20 @@ export default function SymbolsPage() {
             α → ∞
           </div>
           <p className="text-muted-foreground mb-6 text-sm max-w-lg mx-auto">
-            348+ math symbols, 24 Greek letters, and the iconic equations that shaped human knowledge — with pronunciations, history, and real-world breakdowns.
+            {t("symbolsPage.footerTagline")}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link
-              to="/alphabet"
-              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
-            >
-              Greek Letters
+            <Link to="/alphabet" className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors">
+              {t("common.greekLetters")}
             </Link>
-            <Link
-              to="/timeline"
-              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
-            >
-              Timeline
+            <Link to="/timeline" className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors">
+              {t("common.timeline")}
             </Link>
-            <Link
-              to="/latin"
-              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
-            >
-              Latin Letters
+            <Link to="/latin" className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors">
+              {t("common.latinLetters")}
             </Link>
-            <Link
-              to="/quiz"
-              className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
-            >
-              Quiz
+            <Link to="/quiz" className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors">
+              {t("common.quiz")}
             </Link>
           </div>
         </div>
