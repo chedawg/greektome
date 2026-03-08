@@ -657,7 +657,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("m", { latex: "m", mathJax: "m", lean: "m", ascii: "m" }),
     },
     relatedSymbols: [],
-    history: [],
+    history: [
+      { person: "Isaac Newton", year: 1687, context: "Used m for 'massa' (Latin for mass) in his laws of motion: F = ma." },
+      { person: "René Descartes", year: 1637, context: "Used m for the slope of a line, possibly from French 'montée' (ascent), though the origin is debated." },
+      { person: "Arthur Cayley", year: 1858, context: "Formalized matrix notation using capital M, establishing the convention in linear algebra." },
+    ],
   },
   {
     slug: "h-variable",
