@@ -507,6 +507,15 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "ΔL", meaning: "Change in length" },
           { symbol: "L₀", meaning: "Original length" }
         ]
+      },
+      {
+        equation: "c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s",
+        description: "The speed of light derived from electromagnetic constants — Maxwell's triumph, showing light is an electromagnetic wave.",
+        symbols: [
+          { symbol: "c", meaning: "Speed of light in vacuum" },
+          { symbol: "μ₀", meaning: "Permeability of free space (magnetic constant)" },
+          { symbol: "ε₀", meaning: "Permittivity of free space ≈ 8.854 × 10⁻¹² F/m" }
+        ]
       }
     ],
     stemUsageTable: [
