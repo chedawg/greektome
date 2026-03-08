@@ -7,6 +7,7 @@ const en = {
     latinLetters: "Latin Letters",
     quiz: "Symbol Quiz",
     timeline: "Timeline",
+    keyboard: "Math Keyboard",
     allLetters: "All letters",
     backToHome: "← Home",
     viewAll: "View all",
@@ -134,6 +135,82 @@ const en = {
     latinLetters: "Latin Letters",
     noEvents: "No events match this filter.",
     footerCta: "Every symbol has a story. Explore the full library.",
+  },
+
+  // ═══════ SYMBOLS PAGE ═══════
+  symbolsPage: {
+    title: "Math & Logic Symbols",
+    subtitle: "Every symbol you'll encounter in STEM — from 𝛼 to ∞ — with history, equations, and context.",
+    heroGlyph: "𝛼 → ∞",
+    symbols: "Symbols",
+    categories: "Categories",
+    equations: "Equations",
+    historicalNotes: "Historical Notes",
+    searchPlaceholder: "Search symbols, names, or domains…",
+    showingOf: "Showing {filtered} of {total} symbols",
+    noMatch: "No symbols match your search",
+    resetFilters: "Reset filters",
+    footerTagline: "Every symbol you'll encounter in STEM — from 𝛼 to ∞ — with history, equations, and context.",
+  },
+
+  // ═══════ ALPHABET PAGE ═══════
+  alphabetPage: {
+    title: "Greek Alphabet",
+    subtitle: "All 24 letters — search, filter, and explore",
+    letters: "Letters",
+    domains: "Domains",
+    formulas: "Formulas",
+    uses: "Uses",
+    searchPlaceholder: "Search letters, uses, domains...",
+    clearFilters: "Clear filters",
+    showingAll: "Showing all 24 letters",
+    lettersFound: "{count} letter(s) found",
+    forQuery: "for \"{query}\"",
+    noLettersFound: "No letters found",
+    noLettersHint: "Try a different search or clear your filters.",
+    resetEverything: "Reset everything",
+    footerHint: "Tap any card to dive deeper — pronunciation, formulas, and real STEM context.",
+  },
+
+  // ═══════ LATIN PAGE ═══════
+  latinPage: {
+    title: "Latin Letters in STEM",
+    subtitle: "The 26 letters of the Latin alphabet carry dozens of meanings across mathematics, physics, chemistry, and engineering. Every letter is a Swiss Army knife.",
+    letters: "Letters",
+    categories: "Categories",
+    uses: "Uses",
+    equations: "Equations",
+    searchPlaceholder: "Search letters, domains, or meanings…",
+    showingOf: "Showing {filtered} of {total} letters",
+    noMatch: "No letters match your search",
+    resetFilters: "Reset filters",
+  },
+
+  // ═══════ KEYBOARD PAGE ═══════
+  keyboardPage: {
+    title: "Math Keyboard",
+    subtitle: "Click any symbol to add it to the buffer. Copy individual characters or the entire expression.",
+    copyAll: "Copy All",
+    clear: "Clear",
+    buffer: "Buffer",
+    quickInsert: "Quick insert:",
+    layouts: "Layouts",
+  },
+
+  // ═══════ COMMON UI ═══════
+  common: {
+    all: "All",
+    grid: "Grid",
+    compact: "Compact",
+    copy: "Copy",
+    copied: "Copied!",
+    resetFilters: "Reset filters",
+    backToHome: "← Home",
+    greekLetters: "Greek Letters",
+    timeline: "Timeline",
+    latinLetters: "Latin Letters",
+    quiz: "Quiz",
+    mathKeyboard: "Math Keyboard",
   },
 
   // ═══════ SEARCH ═══════
