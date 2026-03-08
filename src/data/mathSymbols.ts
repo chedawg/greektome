@@ -1773,7 +1773,17 @@ export const mathSymbols: MathSymbol[] = [
     history: [
       { person: "William Oughtred", year: 1631, context: "Popularized ± alongside other mathematical notation." },
     ],
-    equations: [],
+    equations: [
+      {
+        equation: "x = (−b ± √(b²−4ac)) / 2a",
+        name: "Quadratic Formula",
+        description: "The solutions to ax² + bx + c = 0 — arguably the most famous formula featuring ±.",
+        symbols: [
+          { symbol: "±", meaning: "Two solutions: one with +, one with −" },
+          { symbol: "b²−4ac", meaning: "Discriminant" },
+        ],
+      },
+    ],
     latexCode: "\\pm",
     htmlEntity: "&plusmn;",
   },
