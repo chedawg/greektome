@@ -211,7 +211,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("n", { latex: "n", mathJax: "n", lean: "n", ascii: "n" }),
     },
     relatedSymbols: ["natural-numbers", "summation"],
-    history: [{ person: "Leonhard Euler", year: 1748, context: "Used n extensively for counting and indexing in Introductio." }],
+    history: [
+      { person: "Leonhard Euler", year: 1748, context: "Used n extensively for counting and indexing in Introductio in analysin infinitorum." },
+      { person: "Blaise Pascal", year: 1654, context: "Used n in his work on the arithmetic triangle (Pascal's triangle) and binomial coefficients." },
+      { person: "Pierre de Fermat", year: 1637, context: "Stated his Last Theorem using n: 'no three positive integers satisfy aⁿ + bⁿ = cⁿ for any integer n > 2.'" },
+      { person: "Amedeo Avogadro", year: 1811, context: "N became associated with Avogadro's number (6.022 × 10²³), the number of particles in a mole." },
+    ],
   },
   {
     slug: "k-variable",
