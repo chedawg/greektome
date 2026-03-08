@@ -48,11 +48,14 @@ export default function SymbolsPage() {
           <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">← Home</Link>
         </div>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
+          <div className="font-glyph text-6xl md:text-7xl text-primary/20 mb-4 select-none" aria-hidden>
+            𝛼 → ∞
+          </div>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">
             Math & Logic Symbols
           </h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Every symbol you'll encounter in STEM — from ∂ to ⊗ — with history, equations, and context.
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Every symbol you'll encounter in STEM — from <span className="font-glyph text-primary">𝛼</span> to <span className="font-glyph text-primary">∞</span> — with history, equations, and context.
           </p>
         </motion.div>
 
