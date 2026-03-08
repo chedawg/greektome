@@ -304,7 +304,11 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("a", { latex: "a", mathJax: "a", lean: "a", ascii: "a" }),
     },
     relatedSymbols: ["b-variable", "c-variable"],
-    history: [{ person: "René Descartes", year: 1637, context: "Convention: a, b, c for known quantities." }],
+    history: [
+      { person: "René Descartes", year: 1637, context: "Convention: a, b, c for known quantities in La Géométrie." },
+      { person: "Archimedes", year: "~250 BC", context: "Used geometric lettering (including the first letters) to label known lengths and areas in his propositions." },
+      { person: "Leonhard Euler", year: 1748, context: "Standardized a as the first coefficient in polynomial and series notation." },
+    ],
   },
   {
     slug: "b-variable",
