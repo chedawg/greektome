@@ -123,6 +123,10 @@ const Index = () => {
     <div className="min-h-screen bg-background overflow-x-hidden">
       {/* ═══════ HERO ═══════ */}
       <div className="relative overflow-hidden">
+        {/* Language switcher - top right */}
+        <div className="absolute top-4 right-4 z-20">
+          <LanguageSwitcher />
+        </div>
         {/* Matrix rain background */}
         <MatrixRain />
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background pointer-events-none z-[1]" />
