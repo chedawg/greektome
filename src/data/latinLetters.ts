@@ -804,12 +804,20 @@ export const latinLetters: LatinLetter[] = [
       { domain: "Statistics", meaning: "Sample standard deviation", example: "s = √(Σ(xᵢ−x̄)²/(n−1))" },
       { domain: "Set Theory", meaning: "A set (uppercase)", example: "S = {1, 2, 3}" },
     ],
-    equations: [{
-      equation: "dS ≥ δQ/T",
-      name: "Clausius Inequality",
-      description: "Entropy change is at least the heat transferred divided by temperature.",
-      symbols: [{ symbol: "S", meaning: "Entropy" }, { symbol: "Q", meaning: "Heat" }, { symbol: "T", meaning: "Temperature" }],
-    }],
+    equations: [
+      {
+        equation: "dS ≥ δQ/T",
+        name: "Clausius Inequality",
+        description: "Entropy change is at least the heat transferred divided by temperature.",
+        symbols: [{ symbol: "S", meaning: "Entropy" }, { symbol: "Q", meaning: "Heat" }, { symbol: "T", meaning: "Temperature" }],
+      },
+      {
+        equation: "S = k_B ln Ω",
+        name: "Boltzmann Entropy Formula",
+        description: "Entropy as a function of the number of microstates, connecting thermodynamics to statistical mechanics.",
+        symbols: [{ symbol: "S", meaning: "Entropy" }, { symbol: "k_B", meaning: "Boltzmann constant" }, { symbol: "Ω", meaning: "Number of microstates" }],
+      },
+    ],
     codes: {
       upper: makeCodeRef("S", { latex: "S", mathJax: "S", lean: "S", ascii: "S" }),
       lower: makeCodeRef("s", { latex: "s", mathJax: "s", lean: "s", ascii: "s" }),
