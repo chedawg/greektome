@@ -39,6 +39,11 @@ const zh = {
     catalogueTitle: "{count}+ 符号，一站式参考。",
     catalogueSubtitle: "搜索、筛选和探索每一个数学运算符、关系和符号——包含LaTeX代码、历史和方程解析。",
     browseCatalogue: "浏览完整目录 →",
+    symbolOfDay: "今日",
+    exploreFull: "查看完整条目",
+    exampleUse: "使用示例",
+    categoryStatsTitle: "按类别分类的符号",
+    categoryStatsSubtitle: "我们符号库在各数学领域中分布的可视化展示。",
   },
   domains: {
     calculusAnalysis: "微积分与分析",

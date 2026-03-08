@@ -39,6 +39,11 @@ const fr = {
     catalogueTitle: "{count}+ Symboles. Une Référence.",
     catalogueSubtitle: "Recherchez, filtrez et explorez chaque opérateur, relation et notation — avec codes LaTeX, histoire et analyses d'équations.",
     browseCatalogue: "Parcourir le catalogue complet →",
+    symbolOfDay: "Aujourd'hui",
+    exploreFull: "Explorer l'entrée complète",
+    exampleUse: "Exemple d'utilisation",
+    categoryStatsTitle: "Symboles par catégorie",
+    categoryStatsSubtitle: "Une répartition visuelle de notre bibliothèque de symboles à travers les domaines mathématiques.",
   },
   domains: {
     calculusAnalysis: "Calcul et Analyse",

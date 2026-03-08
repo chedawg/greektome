@@ -39,6 +39,11 @@ const ja = {
     catalogueTitle: "{count}+の記号。一つのリファレンス。",
     catalogueSubtitle: "すべての数学演算子、関係、表記法を検索・探索 — LaTeXコード、歴史、方程式分析付き。",
     browseCatalogue: "完全カタログを閲覧 →",
+    symbolOfDay: "今日",
+    exploreFull: "完全な項目を探索",
+    exampleUse: "使用例",
+    categoryStatsTitle: "カテゴリ別記号",
+    categoryStatsSubtitle: "記号ライブラリが数学の各領域にどのように分布しているかを視覚的に表示します。",
   },
   domains: {
     calculusAnalysis: "微積分と解析",

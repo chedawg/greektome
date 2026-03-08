@@ -39,6 +39,11 @@ const it = {
     catalogueTitle: "{count}+ Simboli. Un Riferimento.",
     catalogueSubtitle: "Cerca, filtra ed esplora ogni operatore, relazione e notazione — con codici LaTeX, storia e analisi delle equazioni.",
     browseCatalogue: "Sfoglia il catalogo completo →",
+    symbolOfDay: "Oggi",
+    exploreFull: "Esplora voce completa",
+    exampleUse: "Esempio d'uso",
+    categoryStatsTitle: "Simboli per categoria",
+    categoryStatsSubtitle: "Una panoramica visiva di come la nostra libreria di simboli è distribuita tra i domini matematici.",
   },
   domains: {
     calculusAnalysis: "Calcolo e Analisi",
