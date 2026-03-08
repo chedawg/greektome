@@ -162,8 +162,8 @@ const iconicEquations: IconicEquation[] = [
     year: "1915",
     field: "General Relativity",
     symbols: [
-      { char: "R", meaning: "Ricci curvature", link: "/latin/r" },
-      { char: "g", meaning: "Metric tensor", link: "/latin/g" },
+      { char: "R", meaning: "Ricci curvature", link: "/latin/r-variable" },
+      { char: "g", meaning: "Metric tensor", link: "/latin/g-function" },
       { char: "Λ", meaning: "Cosmological constant", link: "/letter/lambda" },
       { char: "π", meaning: "Pi", link: "/letter/pi" },
     ],
