@@ -687,7 +687,27 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("h", { latex: "h", mathJax: "h", lean: "h", ascii: "h" }),
     },
     relatedSymbols: ["e-constant"],
-    history: [{ person: "Max Planck", year: 1900, context: "Introduced h to explain blackbody radiation, launching quantum theory." }],
+    history: [
+      { person: "Max Planck", year: 1900, context: "Introduced h (from German 'Hilfsgrößse', auxiliary quantity) to explain blackbody radiation, launching quantum theory." },
+      { person: "Albert Einstein", year: 1905, context: "Used E = hf to explain the photoelectric effect, proving light comes in discrete quanta and cementing h in physics." },
+      { person: "Niels Bohr", year: 1913, context: "Used h in his atomic model, quantizing angular momentum as multiples of ℏ = h/(2π)." },
+      { person: "Paul Dirac", year: 1930, context: "Introduced the reduced Planck constant ℏ ('h-bar') for convenience in quantum mechanics, now ubiquitous." },
+    ],
+    equations: [
+      {
+        equation: "E = hf",
+        name: "Planck-Einstein Relation",
+        description: "Energy of a photon equals Planck's constant times frequency.",
+        symbols: [{ symbol: "h", meaning: "Planck's constant" }, { symbol: "f", meaning: "Frequency" }, { symbol: "E", meaning: "Energy" }],
+      },
+      {
+        equation: "ΔxΔp ≥ ℏ/2",
+        name: "Heisenberg Uncertainty Principle",
+        description: "The product of uncertainties in position and momentum has a fundamental lower bound.",
+        symbols: [{ symbol: "ℏ", meaning: "Reduced Planck constant h/(2π)" }, { symbol: "Δx", meaning: "Position uncertainty" }, { symbol: "Δp", meaning: "Momentum uncertainty" }],
+      },
+    ],
+    confusionWarning: "Lowercase h can be confused with ℏ (h-bar). In physics contexts, h is the full Planck constant while ℏ = h/(2π) is the reduced form.",
     variants: ["ℏ (h-bar, reduced Planck constant)"],
   },
   {
