@@ -8,6 +8,8 @@ import AlphabetPage from "./pages/AlphabetPage";
 import LetterPage from "./pages/LetterPage";
 import SymbolsPage from "./pages/SymbolsPage";
 import SymbolPage from "./pages/SymbolPage";
+import LatinPage from "./pages/LatinPage";
+import LatinDetailPage from "./pages/LatinDetailPage";
 import NotFound from "./pages/NotFound";
 import QuizPage from "./pages/QuizPage";
 
@@ -25,6 +27,8 @@ const App = () => (
           <Route path="/letter/:slug" element={<LetterPage />} />
           <Route path="/symbols" element={<SymbolsPage />} />
           <Route path="/symbol/:slug" element={<SymbolPage />} />
+          <Route path="/latin" element={<LatinPage />} />
+          <Route path="/latin/:slug" element={<LatinDetailPage />} />
           <Route path="/quiz" element={<QuizPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -123,7 +123,7 @@ export default function UnifiedSearch() {
                     </div>
                   </div>
                   <span className="text-[10px] uppercase tracking-wider text-muted-foreground/60 shrink-0">
-                    {r.type === "symbol" ? "sym" : "α"}
+                    {r.type === "symbol" ? "sym" : r.type === "latin" ? "Aa" : "α"}
                   </span>
                 </Link>
               ))}
