@@ -40,9 +40,9 @@ const iconicEquations: IconicEquation[] = [
     year: "1905",
     field: "Special Relativity",
     symbols: [
-      { char: "E", meaning: "Energy", link: "/latin/e" },
-      { char: "m", meaning: "Mass", link: "/latin/m" },
-      { char: "c", meaning: "Speed of light", link: "/latin/c" },
+      { char: "E", meaning: "Energy", link: "/latin/e-constant" },
+      { char: "m", meaning: "Mass", link: "/latin/m-variable" },
+      { char: "c", meaning: "Speed of light", link: "/latin/c-variable" },
     ],
     significance: "Revealed that mass and energy are interchangeable — the theoretical foundation for nuclear energy and particle physics.",
   },
