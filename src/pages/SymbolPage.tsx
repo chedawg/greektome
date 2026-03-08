@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { getSymbolBySlug, allMathSymbols, getCategoryColor } from "@/data/mathSymbols";
 import { CodeReferencePanel } from "@/components/CodeReferencePanel";
+import { CopyButton, CopyPalette } from "@/components/CopyButton";
 
 export default function SymbolPage() {
   const { slug } = useParams<{ slug: string }>();
