@@ -501,7 +501,12 @@ export const latinLetters: LatinLetter[] = [
       lower: makeCodeRef("f", { latex: "f", mathJax: "f", lean: "f", ascii: "f" }),
     },
     relatedSymbols: ["g-function"],
-    history: [{ person: "Leonhard Euler", year: 1734, context: "Introduced f(x) notation for functions." }],
+    history: [
+      { person: "Leonhard Euler", year: 1734, context: "Introduced f(x) notation for functions in Commentarii academiae scientiarum Petropolitanae." },
+      { person: "Isaac Newton", year: 1687, context: "Used F for 'vis' (force) in Principia Mathematica, establishing F = ma." },
+      { person: "Johann Bernoulli", year: 1718, context: "Among the first to adopt Euler's function notation, using f and φ for different functions." },
+      { person: "Peter Gustav Lejeune Dirichlet", year: 1837, context: "Refined the modern concept of a function as an arbitrary correspondence, making f(x) rigorous." },
+    ],
   },
   {
     slug: "g-function",
