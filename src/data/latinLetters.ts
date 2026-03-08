@@ -689,12 +689,20 @@ export const latinLetters: LatinLetter[] = [
       { domain: "Geometry", meaning: "Height", example: "A = ½bh" },
       { domain: "Physics", meaning: "Hamiltonian (uppercase, calligraphic)", example: "H|ψ⟩ = E|ψ⟩" },
     ],
-    equations: [{
-      equation: "E = hf",
-      name: "Planck-Einstein Relation",
-      description: "Energy of a photon equals Planck's constant times frequency.",
-      symbols: [{ symbol: "h", meaning: "Planck's constant" }, { symbol: "f", meaning: "Frequency" }, { symbol: "E", meaning: "Energy" }],
-    }],
+    equations: [
+      {
+        equation: "E = hf",
+        name: "Planck-Einstein Relation",
+        description: "Energy of a photon equals Planck's constant times frequency.",
+        symbols: [{ symbol: "h", meaning: "Planck's constant" }, { symbol: "f", meaning: "Frequency" }, { symbol: "E", meaning: "Energy" }],
+      },
+      {
+        equation: "ΔxΔp ≥ ℏ/2",
+        name: "Heisenberg Uncertainty Principle",
+        description: "The product of uncertainties in position and momentum has a fundamental lower bound.",
+        symbols: [{ symbol: "ℏ", meaning: "Reduced Planck constant h/(2π)" }, { symbol: "Δx", meaning: "Position uncertainty" }, { symbol: "Δp", meaning: "Momentum uncertainty" }],
+      },
+    ],
     codes: {
       upper: makeCodeRef("H", { latex: "H", mathJax: "H", lean: "H", ascii: "H" }),
       lower: makeCodeRef("h", { latex: "h", mathJax: "h", lean: "h", ascii: "h" }),
