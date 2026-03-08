@@ -2069,6 +2069,16 @@ export const greekLetters: GreekLetter[] = [
           { symbol: "φ", meaning: "Golden ratio (also written τ by some authors)" },
           { symbol: "√5", meaning: "Square root of 5 ≈ 2.236" }
         ]
+      },
+      {
+        equation: "EMF = −dΦ/dt",
+        description: "Faraday's law of electromagnetic induction — a changing magnetic flux through a loop induces an electromotive force.",
+        symbols: [
+          { symbol: "EMF", meaning: "Electromotive force (voltage induced in the loop)" },
+          { symbol: "Φ", meaning: "Magnetic flux = ∫B·dA (Weber, Wb)" },
+          { symbol: "dΦ/dt", meaning: "Rate of change of flux through the loop" },
+          { symbol: "−", meaning: "Lenz's law: induced EMF opposes the change (conservation of energy)" }
+        ]
       }
     ],
     stemUsageTable: [
