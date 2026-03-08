@@ -53,8 +53,8 @@ const iconicEquations: IconicEquation[] = [
     year: "1748",
     field: "Complex Analysis",
     symbols: [
-      { char: "e", meaning: "Euler's number ≈ 2.718", link: "/latin/e" },
-      { char: "i", meaning: "Imaginary unit √(−1)", link: "/latin/i" },
+      { char: "e", meaning: "Euler's number ≈ 2.718", link: "/latin/e-constant" },
+      { char: "i", meaning: "Imaginary unit √(−1)", link: "/latin/i-imaginary" },
       { char: "π", meaning: "Pi ≈ 3.14159", link: "/letter/pi" },
     ],
     significance: "Called 'the most beautiful equation' — unites five fundamental constants (e, i, π, 1, 0) in a single elegant identity.",
