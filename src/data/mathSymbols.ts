@@ -1898,8 +1898,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Signal Processing", "Physics"],
     typicalUses: ["f ∗ g — convolution", "Complex conjugate: z∗", "Hodge star operator in differential geometry"],
     relatedSymbols: ["dot-operator", "composition"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Pierre-Simon Laplace", year: 1812, context: "Used convolution extensively in probability theory in Théorie analytique des probabilités." },
+    ],
+    equations: [
+      {
+        equation: "(f ∗ g)(t) = ∫ f(τ)g(t−τ) dτ",
+        name: "Convolution Integral",
+        description: "The convolution of two functions f and g — fundamental in signal processing, probability, and differential equations.",
+        symbols: [
+          { symbol: "∗", meaning: "Convolution operator" },
+          { symbol: "τ", meaning: "Integration variable (dummy)" },
+        ],
+      },
+    ],
     latexCode: "\\ast",
   },
   {
