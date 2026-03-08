@@ -81,14 +81,21 @@ const Index = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background pointer-events-none z-[1]" />
 
         <div className="mx-auto max-w-5xl px-4 py-24 md:py-32 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="font-glyph text-6xl md:text-7xl text-primary/30 mb-6 animate-glow-pulse select-none tracking-[0.15em]"
+          {/* Historical quote */}
+          <motion.blockquote
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2 }}
+            className="mb-8 max-w-2xl mx-auto"
           >
-            ∂ ∫ ∇ Σ ∞ √ ∀ ≡
-          </motion.div>
+            <p className="text-sm md:text-base italic text-muted-foreground leading-relaxed">
+              "By relieving the brain of all unnecessary work, a good notation sets it free to concentrate
+              on more advanced problems."
+            </p>
+            <cite className="text-xs text-primary/70 mt-2 block not-italic">
+              — Alfred North Whitehead, <span className="text-muted-foreground">An Introduction to Mathematics (1911)</span>
+            </cite>
+          </motion.blockquote>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
