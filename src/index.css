@@ -174,3 +174,20 @@
     text-shadow: 0 0 40px hsl(var(--card-glow) / 0.2);
   }
 }
+
+/* KaTeX theme overrides */
+.katex {
+  color: hsl(var(--primary)) !important;
+  font-size: inherit !important;
+}
+
+.katex .mord,
+.katex .mbin,
+.katex .mrel,
+.katex .mop,
+.katex .mpunct,
+.katex .mopen,
+.katex .mclose,
+.katex .minner {
+  color: hsl(var(--primary)) !important;
+}
