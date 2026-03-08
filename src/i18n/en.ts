@@ -228,6 +228,10 @@ const en = {
   footer: {
     tagline: "The complete reference for every symbol in mathematics and science.",
     brand: "STEM Symbols",
+    explore: "Explore",
+    tools: "Tools",
+    quickStats: "Quick Stats",
+    rights: "All rights reserved.",
   },
 
   // ═══════ LANGUAGE ═══════
