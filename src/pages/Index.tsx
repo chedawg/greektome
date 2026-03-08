@@ -5,8 +5,53 @@ import { mathSymbols, symbolCategories } from "@/data/mathSymbols";
 import { useState, useEffect, useCallback } from "react";
 import UnifiedSearch from "@/components/UnifiedSearch";
 import MatrixRain from "@/components/MatrixRain";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useI18n } from "@/i18n/I18nContext";
 
 // ═══════ DATA ═══════
+
+const historicalQuotes = [
+  {
+    text: "By relieving the brain of all unnecessary work, a good notation sets it free to concentrate on more advanced problems.",
+    author: "Alfred North Whitehead",
+    source: "An Introduction to Mathematics (1911)",
+  },
+  {
+    text: "The miracle of the appropriateness of the language of mathematics for the formulation of the laws of physics is a wonderful gift which we neither understand nor deserve.",
+    author: "Eugene Wigner",
+    source: "The Unreasonable Effectiveness of Mathematics (1960)",
+  },
+  {
+    text: "Mathematical notation no more IS mathematics than musical notation IS music.",
+    author: "Hal Abelson",
+    source: "Structure and Interpretation of Computer Programs (1985)",
+  },
+  {
+    text: "Symbolism is useful because it makes things difficult. What we wish to know is, what can be deduced from what.",
+    author: "Bertrand Russell",
+    source: "Introduction to Mathematical Philosophy (1919)",
+  },
+  {
+    text: "In mathematics the art of proposing a question must be held of higher value than solving it.",
+    author: "Georg Cantor",
+    source: "Doctoral thesis (1867)",
+  },
+  {
+    text: "The only way to learn mathematics is to do mathematics.",
+    author: "Paul Halmos",
+    source: "A Hilbert Space Problem Book (1982)",
+  },
+  {
+    text: "Mathematics is the language in which God has written the universe.",
+    author: "Galileo Galilei",
+    source: "Il Saggiatore (1623)",
+  },
+  {
+    text: "Algebra is the offer made by the devil to the mathematician. The devil says: I will give you this powerful machine, and it will answer any question you like. All you need to do is give me your soul.",
+    author: "Michael Atiyah",
+    source: "Fields Medal Lecture (2004)",
+  },
+];
 
 const heroGlyphs = ["∫", "∂", "∇", "Σ", "∞", "√", "π", "∀", "⊕", "≡"];
 
@@ -67,6 +112,8 @@ function useRotatingIndex(length: number, interval: number) {
 const Index = () => {
   const factIndex = useRotatingIndex(funFacts.length, 5000);
   const eqIndex = useRotatingIndex(iconicEquations.length, 4000);
+  const quoteIndex = useRotatingIndex(historicalQuotes.length, 10000);
+  const { t } = useI18n();
 
   const featuredGreek = greekLetters.filter((l) =>
     ["theta", "lambda", "sigma", "delta", "pi", "omega"].includes(l.slug)
@@ -76,26 +123,33 @@ const Index = () => {
     <div className="min-h-screen bg-background overflow-x-hidden">
       {/* ═══════ HERO ═══════ */}
       <div className="relative overflow-hidden">
+        {/* Language switcher - top right */}
+        <div className="absolute top-4 right-4 z-20">
+          <LanguageSwitcher />
+        </div>
         {/* Matrix rain background */}
         <MatrixRain />
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background pointer-events-none z-[1]" />
 
         <div className="mx-auto max-w-5xl px-4 py-24 md:py-32 text-center relative z-10">
-          {/* Historical quote */}
-          <motion.blockquote
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2 }}
-            className="mb-8 max-w-2xl mx-auto"
-          >
-            <p className="text-sm md:text-base italic text-muted-foreground leading-relaxed">
-              "By relieving the brain of all unnecessary work, a good notation sets it free to concentrate
-              on more advanced problems."
-            </p>
-            <cite className="text-xs text-primary/70 mt-2 block not-italic">
-              — Alfred North Whitehead, <span className="text-muted-foreground">An Introduction to Mathematics (1911)</span>
-            </cite>
-          </motion.blockquote>
+          {/* Rotating historical quote */}
+          <div className="mb-8 max-w-2xl mx-auto min-h-[80px] flex items-center justify-center">
+            <motion.blockquote
+              key={quoteIndex}
+              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+              transition={{ duration: 0.8 }}
+            >
+              <p className="text-sm md:text-base italic text-muted-foreground leading-relaxed">
+                "{historicalQuotes[quoteIndex].text}"
+              </p>
+              <cite className="text-xs text-primary/70 mt-2 block not-italic">
+                — {historicalQuotes[quoteIndex].author},{" "}
+                <span className="text-muted-foreground">{historicalQuotes[quoteIndex].source}</span>
+              </cite>
+            </motion.blockquote>
+          </div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -103,8 +157,8 @@ const Index = () => {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-5 tracking-tight leading-tight"
           >
-            Every Symbol in
-            <span className="block text-primary mt-1">Mathematics & Science</span>
+            {t("hero.title")}
+            <span className="block text-primary mt-1">{t("hero.titleHighlight")}</span>
           </motion.h1>
 
           <motion.p
@@ -113,8 +167,7 @@ const Index = () => {
             transition={{ delay: 0.35, duration: 0.5 }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            {mathSymbols.length}+ math symbols, 24 Greek letters, and the iconic equations that shaped human knowledge — 
-            with pronunciations, history, and real-world breakdowns.
+            {t("hero.subtitle", { count: mathSymbols.length })}
           </motion.p>
 
           {/* Unified Search */}
@@ -137,25 +190,25 @@ const Index = () => {
               to="/symbols"
               className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 active:scale-95"
             >
-              Explore Math Symbols →
+              {t("hero.exploreSymbols")}
             </Link>
             <Link
               to="/quiz"
               className="inline-flex items-center justify-center rounded-full border border-primary/50 bg-primary/5 px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-primary/10 hover:border-primary/70"
             >
-              🧠 Symbol Quiz →
+              {t("hero.symbolQuiz")}
             </Link>
             <Link
               to="/timeline"
               className="inline-flex items-center justify-center rounded-full border border-border px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
             >
-              📜 Timeline →
+              {t("hero.timeline")}
             </Link>
             <Link
               to="/alphabet"
               className="inline-flex items-center justify-center rounded-full border border-border px-8 py-3.5 text-base font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
             >
-              Greek Alphabet →
+              {t("hero.greekAlphabet")}
             </Link>
           </motion.div>
 
@@ -167,10 +220,10 @@ const Index = () => {
             className="mt-14 flex justify-center gap-8 md:gap-12"
           >
             {[
-              { num: `${mathSymbols.length}+`, label: "Math Symbols" },
-              { num: "24", label: "Greek Letters" },
-              { num: String(symbolCategories.length), label: "Categories" },
-              { num: "∞", label: "STEM Uses" },
+              { num: `${mathSymbols.length}+`, label: t("stats.mathSymbols") },
+              { num: "24", label: t("stats.greekLetters") },
+              { num: String(symbolCategories.length), label: t("stats.categories") },
+              { num: "∞", label: t("stats.stemUses") },
             ].map((s) => (
               <div key={s.label} className="text-center">
                 <div className="text-3xl md:text-4xl font-bold text-primary font-glyph">{s.num}</div>
@@ -207,10 +260,10 @@ const Index = () => {
       <section className="mx-auto max-w-5xl px-4 py-20">
         <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-            Equations That Changed the World
+            {t("sections.equationsTitle")}
           </h2>
           <p className="text-muted-foreground">
-            The most important formulas in human history — and the symbols that make them work.
+            {t("sections.equationsSubtitle")}
           </p>
         </div>
 
@@ -261,10 +314,10 @@ const Index = () => {
         <div className="mx-auto max-w-5xl px-4 py-20">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-              Browse by Domain
+              {t("sections.domainsTitle")}
             </h2>
             <p className="text-muted-foreground">
-              Every branch of mathematics has its own symbolic language. Dive in.
+              {t("sections.domainsSubtitle")}
             </p>
           </div>
 
@@ -304,10 +357,10 @@ const Index = () => {
       <section className="mx-auto max-w-5xl px-4 py-20">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-            Essential Symbols
+            {t("sections.essentialTitle")}
           </h2>
           <p className="text-muted-foreground">
-            The most encountered operators and notations across STEM.
+            {t("sections.essentialSubtitle")}
           </p>
         </div>
 
@@ -342,10 +395,10 @@ const Index = () => {
         <div className="mx-auto max-w-5xl px-4 py-20">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-              The Greek Alphabet
+              {t("sections.greekTitle")}
             </h2>
             <p className="text-muted-foreground">
-              24 letters that power every equation in physics, statistics, and engineering.
+              {t("sections.greekSubtitle")}
             </p>
           </div>
 
@@ -377,7 +430,7 @@ const Index = () => {
               to="/alphabet"
               className="inline-flex items-center rounded-full border border-border px-6 py-2.5 text-sm font-medium text-foreground transition-all hover:bg-secondary hover:border-primary/30"
             >
-              View all 24 letters →
+              {t("sections.viewAllLetters")}
             </Link>
           </div>
         </div>
@@ -395,16 +448,16 @@ const Index = () => {
               ∂ ∫ ∇ ∑ ∏ ∀ ∃ ∈ ∪ ∩ ⊂ ⊕ ≡ ≈ ∞ √
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-              {mathSymbols.length}+ Symbols. One Reference.
+              {t("sections.catalogueTitle", { count: mathSymbols.length })}
             </h2>
             <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
-              Search, filter, and explore every mathematical operator, relation, and notation — with LaTeX codes, history, and equation breakdowns.
+              {t("sections.catalogueSubtitle")}
             </p>
             <Link
               to="/symbols"
               className="inline-flex items-center rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 active:scale-95"
             >
-              Browse the full catalogue →
+              {t("sections.browseCatalogue")}
             </Link>
           </motion.div>
         </div>
@@ -415,10 +468,10 @@ const Index = () => {
         <div className="mx-auto max-w-5xl px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-glyph text-xl text-primary">∂∫∇</span>
-            <span className="text-sm font-medium text-foreground">STEM Symbols</span>
+            <span className="text-sm font-medium text-foreground">{t("footer.brand")}</span>
           </div>
           <p className="text-xs text-muted-foreground">
-            The complete reference for every symbol in mathematics and science.
+            {t("footer.tagline")}
           </p>
         </div>
       </footer>
