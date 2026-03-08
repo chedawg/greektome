@@ -2463,8 +2463,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Electrical Engineering"],
     typicalUses: ["AC current symbol", "Sine wave notation"],
     relatedSymbols: [],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Nikola Tesla", year: 1888, context: "Pioneered alternating current systems; the AC symbol became standard in electrical engineering." },
+    ],
+    equations: [
+      {
+        equation: "V(t) = V₀ sin(ωt + φ)",
+        name: "AC Voltage",
+        description: "Alternating current voltage varies sinusoidally with time, amplitude V₀, angular frequency ω, and phase φ.",
+        symbols: [
+          { symbol: "∾", meaning: "AC (alternating current)" },
+          { symbol: "ω", meaning: "Angular frequency" },
+          { symbol: "φ", meaning: "Phase offset" },
+        ],
+      },
+    ],
   },
   {
     char: "∿",
