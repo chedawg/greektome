@@ -2100,17 +2100,21 @@ export const greekLetters: GreekLetter[] = [
     timeline: [
       { year: "~300 BCE", event: "Golden ratio studied by Euclid ('extreme and mean ratio')", person: "Euclid" },
       { year: "1509", event: "Golden ratio called 'divine proportion'", person: "Luca Pacioli" },
+      { year: "1831", event: "Faraday discovers electromagnetic induction (leading to Φ for flux)", person: "Michael Faraday" },
       { year: "1905", event: "φ used as work function in photoelectric effect paper", person: "Albert Einstein (Nobel 1921)" },
-      { year: "1831", event: "Faraday discovers electromagnetic induction (leading to Φ for flux)", person: "Michael Faraday" }
+      { year: "1760", event: "Euler introduces the totient function φ(n)", person: "Leonhard Euler" },
+      { year: "1984", event: "Quasicrystals discovered — φ governs their aperiodic structure", person: "Dan Shechtman (Nobel 2011)" }
     ],
     contextBridges: [
       { fromField: "Mathematics", toField: "Biology", insight: "The golden ratio φ appears in phyllotaxis (leaf arrangement), sunflower spirals (Fibonacci numbers → φ), and nautilus shells — nature 'discovers' this ratio through evolutionary optimization." },
-      { fromField: "Electromagnetism", toField: "AC Engineering", insight: "Φ as magnetic flux through a coil → Faraday's law → φ as phase angle in AC circuits. The flux that generates EMF directly determines the phase relationship in alternating current." }
+      { fromField: "Electromagnetism", toField: "AC Engineering", insight: "Φ as magnetic flux through a coil → Faraday's law → φ as phase angle in AC circuits. The flux that generates EMF directly determines the phase relationship in alternating current." },
+      { fromField: "Number Theory", toField: "Cryptography", insight: "Euler's totient φ(n) counts integers coprime to n — it's the mathematical foundation of RSA encryption. When you use HTTPS, φ(n) is protecting your data." }
     ],
     relatedSymbols: [
       { char: "θ", slug: "theta", relationship: "Paired in spherical coordinates (θ polar, φ azimuthal)" },
       { char: "ψ", slug: "psi", relationship: "⟨φ|ψ⟩ — inner product in quantum mechanics" },
-      { char: "ν", slug: "nu", relationship: "Eₖ = hν − φ — frequency and work function in photoelectric effect" }
+      { char: "ν", slug: "nu", relationship: "Eₖ = hν − φ — frequency and work function in photoelectric effect" },
+      { char: "π", slug: "pi", relationship: "φ and π are both famous irrational constants — but unlike π, φ is algebraic, not transcendental" }
     ],
     etymology: "The origin of phi is debated. It may come from Phoenician or be a Greek innovation. The name 'phi' (φι) has no clear Semitic root, suggesting it may have been created by the Greeks themselves.",
     culturalNote: "The golden ratio φ is surrounded by myths: it's NOT in the Parthenon's proportions (debunked), NOT in Da Vinci's Vitruvian Man (he used different ratios), and NOT in the Great Pyramid (coincidence). However, it genuinely appears in Fibonacci spirals, quasicrystals (2011 Nobel), and phyllotaxis.",
