@@ -177,8 +177,8 @@ const iconicEquations: IconicEquation[] = [
     field: "Electromagnetism",
     symbols: [
       { char: "∇", meaning: "Curl operator", link: "/symbol/nabla" },
-      { char: "E", meaning: "Electric field", link: "/latin/e" },
-      { char: "B", meaning: "Magnetic field", link: "/latin/b" },
+      { char: "E", meaning: "Electric field", link: "/latin/e-constant" },
+      { char: "B", meaning: "Magnetic field", link: "/latin/b-variable" },
       { char: "∂", meaning: "Partial derivative", link: "/symbol/partial-derivative" },
     ],
     significance: "A changing magnetic field creates an electric field — the principle behind generators, transformers, and wireless charging.",
