@@ -453,8 +453,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["∜x = x^(1/4)", "Stefan-Boltzmann law rearrangements", "Signal processing"],
     relatedSymbols: ["square-root", "cube-root"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Josef Stefan", year: 1879, context: "The Stefan-Boltzmann law (T = ∜(P/σA)) requires fourth roots when solving for temperature from radiated power." },
+    ],
+    equations: [
+      {
+        equation: "T = ∜(P / σA)",
+        name: "Temperature from Radiated Power",
+        description: "Rearranging the Stefan-Boltzmann law to find temperature from total radiated power.",
+        symbols: [{ symbol: "∜", meaning: "Fourth root" }, { symbol: "P", meaning: "Radiated power" }, { symbol: "σ", meaning: "Stefan-Boltzmann constant" }, { symbol: "A", meaning: "Surface area" }],
+      },
+    ],
     latexCode: "\\sqrt[4]{}",
   },
   {
