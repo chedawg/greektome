@@ -829,20 +829,6 @@ export const latinLetters: LatinLetter[] = [
       { person: "Claude Shannon", year: 1948, context: "Adopted S (and H) for information entropy in A Mathematical Theory of Communication, bridging physics and information theory." },
       { person: "J. Willard Gibbs", year: 1876, context: "Extended thermodynamic entropy S into Gibbs free energy G = H − TS, central to chemistry and materials science." },
     ],
-    equations: [
-      {
-        equation: "dS ≥ δQ/T",
-        name: "Clausius Inequality",
-        description: "Entropy change is at least the heat transferred divided by temperature.",
-        symbols: [{ symbol: "S", meaning: "Entropy" }, { symbol: "Q", meaning: "Heat" }, { symbol: "T", meaning: "Temperature" }],
-      },
-      {
-        equation: "S = k_B ln Ω",
-        name: "Boltzmann Entropy Formula",
-        description: "Entropy as a function of the number of microstates, connecting thermodynamics to statistical mechanics.",
-        symbols: [{ symbol: "S", meaning: "Entropy" }, { symbol: "k_B", meaning: "Boltzmann constant" }, { symbol: "Ω", meaning: "Number of microstates" }],
-      },
-    ],
     confusionWarning: "Uppercase S is used for entropy, action, and sets. In statistics, lowercase s denotes sample standard deviation while σ (sigma) is the population value.",
   },
   {
