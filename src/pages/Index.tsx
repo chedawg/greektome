@@ -101,11 +101,11 @@ const Index = () => {
               transition={{ duration: 0.8 }}
             >
               <p className="text-sm md:text-base italic text-muted-foreground leading-relaxed">
-                "{historicalQuotes[quoteIndex].text}"
+                "{t(`quotes.q${quoteIndex + 1}`)}"
               </p>
               <cite className="text-xs text-primary/70 mt-2 block not-italic">
-                — {historicalQuotes[quoteIndex].author},{" "}
-                <span className="text-muted-foreground">{historicalQuotes[quoteIndex].source}</span>
+                — {t(`quotes.q${quoteIndex + 1}author`)},{" "}
+                <span className="text-muted-foreground">{t(`quotes.q${quoteIndex + 1}source`)}</span>
               </cite>
             </motion.blockquote>
           </div>
