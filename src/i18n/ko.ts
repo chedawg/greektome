@@ -198,7 +198,7 @@ const ko = {
   },
   footer: {
     tagline: "수학과 과학의 모든 기호에 대한 완벽한 참조.",
-    brand: "STEM Symbols",
+    brand: "Geek to Me",
     explore: "탐색",
     tools: "도구",
     quickStats: "빠른 통계",

@@ -198,7 +198,7 @@ const fr = {
   },
   footer: {
     tagline: "La référence complète de chaque symbole en mathématiques et en science.",
-    brand: "STEM Symbols",
+    brand: "Geek to Me",
     explore: "Explorer",
     tools: "Outils",
     quickStats: "Statistiques",

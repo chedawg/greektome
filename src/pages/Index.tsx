@@ -816,7 +816,7 @@ const Index = () => {
               © {new Date().getFullYear()} {t("footer.brand")}. {t("footer.rights")}
             </p>
             <p className="text-xs text-muted-foreground/60 font-glyph">
-              ∀ x ∈ STEM : ∃ symbol ∈ GreekToMe
+              ∀ x ∈ STEM : ∃ symbol ∈ GeekToMe
             </p>
           </div>
         </div>
