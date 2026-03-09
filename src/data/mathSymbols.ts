@@ -4421,8 +4421,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Group Theory"],
     typicalUses: ["H ⋊ N"],
     relatedSymbols: ["left-semidirect"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Hans Zassenhaus", year: 1937, context: "Right semidirect product systematized alongside its left counterpart in group theory." },
+    ],
+    equations: [
+      {
+        equation: "Dₙ ≅ ℤₙ ⋊ ℤ₂",
+        name: "Dihedral Group",
+        description: "The dihedral group of symmetries of a regular n-gon is the right semidirect product of rotations (ℤₙ) and a flip (ℤ₂).",
+        symbols: [
+          { symbol: "⋊", meaning: "Right semidirect product (right factor is normal)" },
+          { symbol: "ℤₙ", meaning: "Cyclic group of rotations" },
+          { symbol: "ℤ₂", meaning: "Flip (reflection) acting on rotations" },
+        ],
+      },
+    ],
     latexCode: "\\rtimes",
   },
   {
