@@ -3380,8 +3380,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory", "Math", "CS"],
     typicalUses: ["Partial order relations", "Majorization: x ≺ y", "Task scheduling"],
     relatedSymbols: ["succeeds", "precedes-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Richard Dedekind", year: 1872, context: "Formalized strict ordering on the real numbers using concepts analogous to ≺ in his construction of the reals via Dedekind cuts." },
+      { person: "Garrett Birkhoff", year: 1940, context: "Systematized partial orders and the ≺ notation in Lattice Theory, establishing the modern framework." },
+    ],
+    equations: [
+      {
+        equation: "(1,2) ≺ (1,3) in lexicographic order",
+        name: "Lexicographic Order",
+        description: "The precedes relation generalizes beyond numbers — lexicographic ordering on tuples is a canonical example of a partial (actually total) order using ≺.",
+        symbols: [
+          { symbol: "≺", meaning: "Strictly precedes in the partial order" },
+        ],
+      },
+    ],
     latexCode: "\\prec",
   },
   {
