@@ -4257,8 +4257,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "CS"],
     typicalUses: ["⋀ᵢ₌₁ⁿ pᵢ", "SAT formulation"],
     relatedSymbols: ["logical-and", "n-ary-or"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1889, context: "Introduced the wedge ∧ for logical conjunction in Arithmetices principia; its n-ary generalization ⋀ followed naturally." },
+      { person: "David Hilbert", year: 1928, context: "Used generalized quantifier notation in formalism that underpins SAT and proof theory." },
+    ],
+    equations: [
+      {
+        equation: "⋀ᵢ₌₁ⁿ pᵢ ≡ p₁ ∧ p₂ ∧ ⋯ ∧ pₙ",
+        name: "Generalized Conjunction",
+        description: "The n-ary AND is true if and only if every one of the n propositions is true.",
+        symbols: [
+          { symbol: "⋀", meaning: "Big AND / conjunction over all i" },
+          { symbol: "pᵢ", meaning: "Individual propositions" },
+        ],
+      },
+    ],
     latexCode: "\\bigwedge",
   },
   {
