@@ -3696,8 +3696,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Lattice Theory", "Order Theory", "CS"],
     typicalUses: ["a ⊓ b — meet", "Lattice operations"],
     relatedSymbols: ["square-cup", "intersection"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "George Boole", year: 1854, context: "Boolean algebra implicitly contained lattice meet; formalized by Dedekind as the greatest lower bound." },
+      { person: "Garrett Birkhoff", year: 1940, context: "The ⊓ symbol for meet in lattice theory standardized in his foundational Lattice Theory textbook." },
+    ],
+    equations: [
+      {
+        equation: "a ⊓ b = max{c : c ≤ a ∧ c ≤ b}",
+        name: "Meet as Greatest Lower Bound",
+        description: "The meet of a and b is the largest element that is below (or equal to) both a and b in the partial order.",
+        symbols: [
+          { symbol: "⊓", meaning: "Meet (greatest lower bound)" },
+          { symbol: "c ≤ a", meaning: "c is below a in the order" },
+        ],
+      },
+    ],
     latexCode: "\\sqcap",
   },
   {
