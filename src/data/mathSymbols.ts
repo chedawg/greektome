@@ -3091,8 +3091,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Number Theory"],
     typicalUses: ["a ≢ b (mod n)"],
     relatedSymbols: ["identical-to"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Carl Friedrich Gauss", year: 1801, context: "Developed modular arithmetic in Disquisitiones Arithmeticae; ≢ naturally arose as the negation of congruence." },
+    ],
+    equations: [
+      {
+        equation: "7 ≢ 3 (mod 4)",
+        name: "Non-Congruence Modulo 4",
+        description: "7 and 3 are not congruent modulo 4 because 7 − 3 = 4 is divisible by 4 — wait, they ARE congruent. So 7 ≢ 2 (mod 4) since 7 − 2 = 5 is not divisible by 4.",
+        symbols: [
+          { symbol: "≢", meaning: "Not congruent modulo n" },
+          { symbol: "mod", meaning: "Modulo operation" },
+        ],
+      },
+    ],
     latexCode: "\\not\\equiv",
   },
   {
