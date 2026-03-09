@@ -2677,8 +2677,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Geometry"],
     typicalUses: ["f ≁ g — not asymptotically equivalent"],
     relatedSymbols: ["tilde-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1878, context: "Cantor's work on cardinality required explicit notation for when two sets are NOT equinumerous (not similar), necessitating negation of ∼." },
+    ],
+    equations: [
+      {
+        equation: "f(x) = x² ≁ g(x) = x³ (as x → 0)",
+        name: "Non-asymptotic Equivalence",
+        description: "x² and x³ are NOT asymptotically equivalent near zero — x²/x³ = 1/x → ∞, so the ratio diverges.",
+        symbols: [
+          { symbol: "≁", meaning: "Not asymptotically equivalent" },
+          { symbol: "→ 0", meaning: "As x approaches zero" },
+        ],
+      },
+    ],
     latexCode: "\\nsim",
   },
   {
