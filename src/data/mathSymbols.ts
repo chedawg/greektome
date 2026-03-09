@@ -5644,8 +5644,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Calculus", "Physics"],
     typicalUses: ["∰ ρ dV — total mass/charge in a volume"],
     relatedSymbols: ["triple-integral", "surface-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Joseph-Louis Lagrange", year: 1788, context: "Volume integrals formalized in Mécanique analytique for computing mass, charge, and energy over three-dimensional regions." },
+    ],
+    equations: [
+      {
+        equation: "M = ∰_V ρ(x,y,z) dV",
+        name: "Total Mass from Density",
+        description: "The total mass of a body is the volume integral of its density function over the entire volume.",
+        symbols: [
+          { symbol: "∰", meaning: "Volume integral over closed region" },
+          { symbol: "ρ", meaning: "Mass density" },
+          { symbol: "dV", meaning: "Volume element" },
+        ],
+      },
+    ],
     latexCode: "\\oiiint",
   },
 
