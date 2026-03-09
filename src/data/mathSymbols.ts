@@ -4310,8 +4310,22 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Topology"],
     typicalUses: ["⋂ᵢ₌₁ⁿ Aᵢ", "Closed set definitions"],
     relatedSymbols: ["intersection", "n-ary-union"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1880, context: "Infinite intersections emerged naturally in Cantor's development of transfinite set theory." },
+      { person: "Émile Borel", year: 1898, context: "n-ary intersections of open sets appear in the definition of Borel sets and σ-algebras in measure theory." },
+    ],
+    equations: [
+      {
+        equation: "⋂ₙ₌₁^∞ (0, 1/n) = ∅",
+        name: "Shrinking Intervals Have Empty Intersection",
+        description: "The infinite intersection of the open intervals (0, 1/n) is empty — for any positive x, eventually 1/n < x, excluding it.",
+        symbols: [
+          { symbol: "⋂", meaning: "Intersection over all n" },
+          { symbol: "(0, 1/n)", meaning: "Open interval from 0 to 1/n" },
+          { symbol: "∅", meaning: "Empty set" },
+        ],
+      },
+    ],
     latexCode: "\\bigcap",
   },
   {
