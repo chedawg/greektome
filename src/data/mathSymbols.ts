@@ -6227,7 +6227,15 @@ export const mathSymbols: MathSymbol[] = [
     typicalUses: ["ℙ¹ — projective line", "ℙⁿ(ℝ) — real projective n-space", "Points at infinity"],
     relatedSymbols: ["reals", "complex-numbers"],
     history: [{ person: "Jean-Victor Poncelet", year: 1822, context: "Founded projective geometry as a systematic discipline." }],
-    equations: [],
+    equations: [{
+      equation: "ℙⁿ = (ℝⁿ⁺¹ \\ {0}) / ∼",
+      name: "Real Projective Space",
+      description: "Projective n-space is the quotient of punctured (n+1)-space by the equivalence x ∼ λx for λ ≠ 0.",
+      symbols: [
+        { symbol: "ℙⁿ", meaning: "Projective n-space" },
+        { symbol: "∼", meaning: "Equivalence relation (scalar multiples)" },
+      ],
+    }],
     latexCode: "\\mathbb{P}",
   },
 
