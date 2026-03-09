@@ -6311,7 +6311,15 @@ export const mathSymbols: MathSymbol[] = [
     typicalUses: ["ℷ(κ) = κ^{cf(κ)}"],
     relatedSymbols: ["aleph", "beth", "daleth"],
     history: [{ person: "Saharon Shelah", year: 1990, context: "Central to PCF (possible cofinalities) theory." }],
-    equations: [],
+    equations: [{
+      equation: "ℷ(κ) = κ^{cf(κ)}",
+      name: "Gimel Function",
+      description: "The gimel function maps a cardinal κ to κ raised to the power of its cofinality — a key quantity in PCF theory.",
+      symbols: [
+        { symbol: "ℷ", meaning: "Gimel function" },
+        { symbol: "cf(κ)", meaning: "Cofinality of κ" },
+      ],
+    }],
     latexCode: "\\gimel",
   },
   {
