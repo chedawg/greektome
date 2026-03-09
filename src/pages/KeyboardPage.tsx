@@ -255,7 +255,7 @@ export default function KeyboardPage() {
         <div className="mx-auto max-w-4xl px-4 py-10 text-center">
           <div className="font-glyph text-3xl text-primary/30 mb-3 select-none" aria-hidden>α → ∞</div>
           <p className="text-muted-foreground mb-6 text-sm max-w-lg mx-auto">
-            Type math beautifully. Every symbol from GreekToMe, ready for your documents.
+            Type math beautifully. Every symbol from GeekToMe, ready for your documents.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link to="/symbols" className="rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors">

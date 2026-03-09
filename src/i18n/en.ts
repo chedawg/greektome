@@ -227,7 +227,7 @@ const en = {
   // ═══════ FOOTER ═══════
   footer: {
     tagline: "The complete reference for every symbol in mathematics and science.",
-    brand: "STEM Symbols",
+    brand: "Geek to Me",
     explore: "Explore",
     tools: "Tools",
     quickStats: "Quick Stats",

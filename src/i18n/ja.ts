@@ -198,7 +198,7 @@ const ja = {
   },
   footer: {
     tagline: "数学と科学のすべての記号の完全なリファレンス。",
-    brand: "STEM Symbols",
+    brand: "Geek to Me",
     explore: "探索",
     tools: "ツール",
     quickStats: "統計",

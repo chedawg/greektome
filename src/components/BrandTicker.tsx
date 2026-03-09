@@ -95,7 +95,7 @@ export default function BrandTicker() {
         {/* Frame label */}
         <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-background border border-border rounded-full">
           <span className="text-[10px] md:text-xs font-mono uppercase tracking-widest text-muted-foreground">
-            GreekToMe
+            GeekToMe
           </span>
         </div>
 

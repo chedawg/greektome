@@ -198,7 +198,7 @@ const zh = {
   },
   footer: {
     tagline: "数学与科学中每一个符号的完整参考。",
-    brand: "STEM Symbols",
+    brand: "Geek to Me",
     explore: "探索",
     tools: "工具",
     quickStats: "快速统计",
