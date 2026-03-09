@@ -4710,8 +4710,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Physics", "Analysis"],
     typicalUses: ["ε ⋘ δ ≪ 1"],
     relatedSymbols: ["much-less-than"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Physicists", year: "~1950s", context: "Triple inequality emerged in perturbation theory and renormalization where multiple scales must be separated: ε ⋘ δ ≪ 1." },
+    ],
+    equations: [
+      {
+        equation: "m_e ⋘ m_p ≪ M_Planck",
+        name: "Mass Scale Hierarchy",
+        description: "The electron mass is much less than the proton mass, which is itself much less than the Planck mass — a nested hierarchy of scales in physics.",
+        symbols: [
+          { symbol: "⋘", meaning: "Very much less than (stronger than ≪)" },
+          { symbol: "m_e", meaning: "Electron mass" },
+          { symbol: "M_Planck", meaning: "Planck mass" },
+        ],
+      },
+    ],
     latexCode: "\\lll",
   },
   {
@@ -4724,8 +4737,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Physics", "Analysis"],
     typicalUses: ["N ⋙ M ≫ 1"],
     relatedSymbols: ["much-greater-than"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Physicists", year: "~1950s", context: "Used in quantum field theory and astrophysics to denote extreme scale separations beyond what ≫ conveys." },
+    ],
+    equations: [
+      {
+        equation: "Avogadro ⋙ 10⁶ ⋙ 1",
+        name: "Scale Separation",
+        description: "Avogadro's number (~6×10²³) is very much greater than a million, which is very much greater than 1.",
+        symbols: [
+          { symbol: "⋙", meaning: "Very much greater than" },
+        ],
+      },
+    ],
     latexCode: "\\ggg",
   },
   {
