@@ -2013,8 +2013,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Disproof of containment"],
     relatedSymbols: ["superset-of"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1890, context: "Negated set relations emerged naturally from Cantor's axiomatic set theory as proofs of non-containment became formalized." },
+    ],
+    equations: [
+      {
+        equation: "ℤ ⊅ ℕ",
+        name: "Integers Do Not Contain Naturals as Superset",
+        description: "The integers are not a subset of the naturals — negative numbers exist in ℤ but not in ℕ, so ℤ is a strict superset rather than a subset.",
+        symbols: [
+          { symbol: "⊅", meaning: "Is not a superset of" },
+          { symbol: "ℤ", meaning: "Integers" },
+          { symbol: "ℕ", meaning: "Natural numbers" },
+        ],
+      },
+    ],
     latexCode: "\\not\\supset",
   },
 
