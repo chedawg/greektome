@@ -3152,8 +3152,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Logic"],
     typicalUses: ["Strongest equivalence"],
     relatedSymbols: ["identical-to"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Logicians", year: "~1970s", context: "The four-bar identity ≣ emerged in higher-order logic to express the strictest form of identity — beyond ≡ (three bars) and = (two bars)." },
+    ],
+    equations: [
+      {
+        equation: "A ≣ B ⟹ A ≡ B ⟹ A = B",
+        name: "Hierarchy of Equality",
+        description: "Four-bar strict equivalence implies three-bar identity, which implies ordinary equality — each level adds strength.",
+        symbols: [
+          { symbol: "≣", meaning: "Strictest equivalence (four bars)" },
+          { symbol: "≡", meaning: "Identity / congruence (three bars)" },
+        ],
+      },
+    ],
   },
   {
     char: "≦",
