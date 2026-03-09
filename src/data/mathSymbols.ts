@@ -3065,8 +3065,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["f(x) ≝ x² — f is defined as x²"],
     relatedSymbols: ["definition-equals", "delta-equals"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Mathematical community", year: "~1960s", context: "The 'def' superscript on equals became a common alternative to ≔ and ≜ for marking definitional equalities in textbooks." },
+    ],
+    equations: [
+      {
+        equation: "f(x) ≝ x² + 2x + 1",
+        name: "Function Definition",
+        description: "The 'def' over equals signals that this is a definition — f is being introduced, not derived.",
+        symbols: [
+          { symbol: "≝", meaning: "Equal by definition" },
+        ],
+      },
+    ],
   },
   {
     char: "≞",
