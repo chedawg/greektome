@@ -4805,8 +4805,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Equal and parallel sides in quadrilaterals"],
     relatedSymbols: ["parallel"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Parallelism is the fifth postulate. The ⋕ symbol unifies the concepts of equal length and parallelism in synthetic geometry." },
+    ],
+    equations: [{
+      equation: "AB ⋕ CD ⟺ AB ∥ CD ∧ |AB| = |CD|",
+      name: "Equal and Parallel",
+      description: "Two segments are equal-and-parallel if they are both parallel and of the same length — characterizes parallelograms.",
+      symbols: [
+        { symbol: "⋕", meaning: "Equal and parallel to" },
+        { symbol: "∥", meaning: "Parallel to" },
+      ],
+    }],
   },
   {
     char: "⋖",
