@@ -3613,8 +3613,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "CS", "Combinatorics"],
     typicalUses: ["A ⊎ B — disjoint union", "Coproduct in category theory"],
     relatedSymbols: ["union", "coproduct"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1884, context: "Disjoint union appeared in Cantor's work on cardinal arithmetic, where sets must be separated before combining to count without overlap." },
+      { person: "Samuel Eilenberg", year: 1945, context: "Formalized as coproduct in category theory — the categorical dual of the product." },
+    ],
+    equations: [
+      {
+        equation: "A ⊎ B = {(0,a) : a∈A} ∪ {(1,b) : b∈B}",
+        name: "Tagged Disjoint Union",
+        description: "Each element is tagged with its source set (0 for A, 1 for B), ensuring elements from different sets never collide even if the sets overlap.",
+        symbols: [
+          { symbol: "⊎", meaning: "Disjoint union (tagged union)" },
+          { symbol: "0, 1", meaning: "Tags distinguishing the two copies" },
+        ],
+      },
+    ],
     latexCode: "\\uplus",
   },
   {
