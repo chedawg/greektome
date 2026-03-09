@@ -4061,8 +4061,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic"],
     typicalUses: ["M ⊭ φ"],
     relatedSymbols: ["double-turnstile"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Alfred Tarski", year: 1936, context: "The negation of semantic satisfaction was implicit in Tarski's model-theoretic semantics — essential for independence proofs." },
+    ],
+    equations: [
+      {
+        equation: "ℕ ⊭ ∀x∃y (y+y=x)",
+        name: "Naturals Don't Model Universal Parity",
+        description: "The natural numbers do not satisfy 'every number is even' — odd numbers exist, so the model fails to satisfy this formula.",
+        symbols: [
+          { symbol: "⊭", meaning: "Does not satisfy / model" },
+          { symbol: "ℕ", meaning: "Natural numbers" },
+        ],
+      },
+    ],
     latexCode: "\\nvDash",
   },
   {
@@ -4075,8 +4087,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Logic"],
     typicalUses: ["Negation of forcing"],
     relatedSymbols: ["forces"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Paul Cohen", year: 1963, context: "The negation of forcing conditions is essential in independence proofs — showing when a condition fails to determine a statement." },
+    ],
+    equations: [
+      {
+        equation: "p ⊮ CH ∧ p ⊮ ¬CH",
+        name: "Independence via Forcing",
+        description: "No forcing condition p decides the Continuum Hypothesis — it is independent of ZFC.",
+        symbols: [
+          { symbol: "⊮", meaning: "Does not force" },
+          { symbol: "CH", meaning: "Continuum Hypothesis" },
+        ],
+      },
+    ],
     latexCode: "\\nVdash",
   },
   {
