@@ -5839,8 +5839,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["∟ = 90°", "Marking perpendicular lines in diagrams"],
     relatedSymbols: ["perpendicular", "angle-with-arc"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Defined the right angle in Elements, Book I, Definition 10: 'When a straight line standing on another makes the adjacent angles equal, each is called a right angle.'" },
+    ],
+    equations: [{
+      equation: "∟ = π/2 rad = 90°",
+      name: "Right Angle Value",
+      description: "A right angle equals exactly 90 degrees or π/2 radians.",
+      symbols: [
+        { symbol: "∟", meaning: "Right angle (90°)" },
+      ],
+    }],
     latexCode: "\\rightangle",
   },
   {
