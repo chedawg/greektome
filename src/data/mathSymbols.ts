@@ -3590,8 +3590,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Disproving subset relationships"],
     relatedSymbols: ["subset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1890, context: "Negated subset relations became essential as set theory matured and counter-examples to containment needed formal expression." },
+    ],
+    equations: [
+      {
+        equation: "{1,2,3} ⊈ {2,3,4}",
+        name: "Non-Subset Example",
+        description: "The set {1,2,3} is not a subset of {2,3,4} because 1 is in the first but not the second.",
+        symbols: [
+          { symbol: "⊈", meaning: "Neither subset of nor equal to" },
+        ],
+      },
+    ],
     latexCode: "\\nsubseteq",
   },
   {
@@ -3604,8 +3615,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Disproving superset relationships"],
     relatedSymbols: ["superset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1890, context: "Mirror of ⊈ for the reverse direction — proving non-containment is symmetric." },
+    ],
+    equations: [
+      {
+        equation: "{2,3,4} ⊉ {1,2,3}",
+        name: "Non-Superset Example",
+        description: "The set {2,3,4} is not a superset of {1,2,3} because it lacks the element 1.",
+        symbols: [
+          { symbol: "⊉", meaning: "Neither superset of nor equal to" },
+        ],
+      },
+    ],
     latexCode: "\\nsupseteq",
   },
   {
