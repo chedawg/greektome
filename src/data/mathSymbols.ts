@@ -4284,8 +4284,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "CS"],
     typicalUses: ["⋁ᵢ₌₁ⁿ pᵢ", "DNF formulations"],
     relatedSymbols: ["logical-or", "n-ary-and"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Giuseppe Peano", year: 1889, context: "Introduced the vee ∨ for disjunction; the n-ary form ⋁ captures the essential OR across arbitrary indexed families." },
+    ],
+    equations: [
+      {
+        equation: "⋁ᵢ₌₁ⁿ pᵢ ≡ p₁ ∨ p₂ ∨ ⋯ ∨ pₙ",
+        name: "Generalized Disjunction",
+        description: "The n-ary OR is true if and only if at least one of the n propositions is true.",
+        symbols: [
+          { symbol: "⋁", meaning: "Big OR / disjunction over all i" },
+          { symbol: "pᵢ", meaning: "Individual propositions" },
+        ],
+      },
+    ],
     latexCode: "\\bigvee",
   },
   {
