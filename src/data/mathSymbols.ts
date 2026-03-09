@@ -3406,8 +3406,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory", "Math"],
     typicalUses: ["Reverse precedence"],
     relatedSymbols: ["precedes"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Garrett Birkhoff", year: 1940, context: "Defined in Lattice Theory as the dual of ≺, essential for describing directed partial orders and Hasse diagrams." },
+    ],
+    equations: [
+      {
+        equation: "b ≻ a ⟺ a ≺ b",
+        name: "Duality of Precedes and Succeeds",
+        description: "Succeeds is simply the converse relation — if a precedes b, then b succeeds a.",
+        symbols: [
+          { symbol: "≻", meaning: "Strictly succeeds in the partial order" },
+          { symbol: "≺", meaning: "Strictly precedes" },
+        ],
+      },
+    ],
     latexCode: "\\succ",
   },
   {
