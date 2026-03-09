@@ -3879,8 +3879,22 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Category Theory", "Logic"],
     typicalUses: ["F ⊣ G — adjunction", "Reverse entailment"],
     relatedSymbols: ["turnstile"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Daniel Kan", year: 1958, context: "Introduced adjoint functors — F ⊣ G means F is left adjoint to G — in his landmark paper on adjoint functors." },
+      { person: "Saunders Mac Lane", year: 1971, context: "Popularized ⊣ for adjunctions in Categories for the Working Mathematician, the definitive category theory textbook." },
+    ],
+    equations: [
+      {
+        equation: "Hom(F(A), B) ≅ Hom(A, G(B))",
+        name: "Adjunction (F ⊣ G)",
+        description: "F is left adjoint to G if there is a natural isomorphism between hom-sets — morphisms from F(A) to B correspond to morphisms from A to G(B).",
+        symbols: [
+          { symbol: "⊣", meaning: "Left adjoint to" },
+          { symbol: "Hom(−,−)", meaning: "Set of morphisms between objects" },
+          { symbol: "≅", meaning: "Natural isomorphism" },
+        ],
+      },
+    ],
     latexCode: "\\dashv",
   },
   {
