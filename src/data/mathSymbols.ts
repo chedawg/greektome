@@ -4034,8 +4034,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "Math"],
     typicalUses: ["Γ ⊬ φ — unprovable", "Independence results"],
     relatedSymbols: ["turnstile"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Kurt Gödel", year: 1931, context: "The incompleteness theorems demonstrated that any sufficiently powerful consistent system contains statements φ where Γ ⊬ φ and Γ ⊬ ¬φ." },
+    ],
+    equations: [
+      {
+        equation: "PA ⊬ Con(PA)",
+        name: "Gödel's Second Incompleteness Theorem",
+        description: "Peano Arithmetic cannot prove its own consistency — the consistency statement is unprovable within the system.",
+        symbols: [
+          { symbol: "⊬", meaning: "Does not prove" },
+          { symbol: "PA", meaning: "Peano Arithmetic" },
+          { symbol: "Con(PA)", meaning: "Consistency of PA" },
+        ],
+      },
+    ],
     latexCode: "\\nvdash",
   },
   {
