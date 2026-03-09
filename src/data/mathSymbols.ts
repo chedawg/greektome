@@ -3858,8 +3858,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Abstract Algebra"],
     typicalUses: ["Tropical addition", "Lattice operations"],
     relatedSymbols: ["squared-minus", "direct-sum"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Imre Simon", year: 1988, context: "Tropical semirings formalized where ⊞ denotes the min (or max) operation — 'tropical addition' — in optimization and algebraic geometry." },
+    ],
+    equations: [
+      {
+        equation: "a ⊞ b = min(a, b) in tropical semiring",
+        name: "Tropical Addition",
+        description: "In tropical mathematics, addition is replaced by min (or max), turning optimization problems into algebraic ones.",
+        symbols: [
+          { symbol: "⊞", meaning: "Tropical addition (min or max)" },
+        ],
+      },
+    ],
     latexCode: "\\boxplus",
   },
   {
