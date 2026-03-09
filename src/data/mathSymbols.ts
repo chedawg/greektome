@@ -2835,8 +2835,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Analysis"],
     typicalUses: ["f ≍ g — f is Θ(g)", "Asymptotic analysis"],
     relatedSymbols: ["asymptotically-equal", "tilde-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Edmund Landau", year: 1909, context: "Introduced precise asymptotic notation in Handbuch der Lehre von der Verteilung der Primzahlen; ≍ captures the Θ relationship." },
+    ],
+    equations: [
+      {
+        equation: "f(n) ≍ g(n) ⟺ ∃C₁,C₂ > 0 : C₁g(n) ≤ f(n) ≤ C₂g(n)",
+        name: "Big-Θ Equivalence",
+        description: "f ≍ g means f is bounded both above and below by constant multiples of g — the tightest asymptotic relationship.",
+        symbols: [
+          { symbol: "≍", meaning: "Asymptotically equivalent (Θ relationship)" },
+          { symbol: "C₁, C₂", meaning: "Positive constants" },
+          { symbol: "g(n)", meaning: "Comparison function" },
+        ],
+      },
+    ],
     latexCode: "\\asymp",
   },
   {
