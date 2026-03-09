@@ -5815,8 +5815,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry", "Trigonometry"],
     typicalUses: ["∡ABC = 60°", "Directed angle in geometry"],
     relatedSymbols: ["angle", "right-triangle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Tobias Mayer", year: 1752, context: "Directed and measured angles became essential in geodesy and astronomical observation, distinguishing from unsigned angles." },
+    ],
+    equations: [{
+      equation: "∡(u⃗, v⃗) = atan2(|u⃗ × v⃗|, u⃗ · v⃗)",
+      name: "Directed Angle via atan2",
+      description: "The measured angle between two vectors using the two-argument arctangent, preserving orientation.",
+      symbols: [
+        { symbol: "∡", meaning: "Measured/directed angle" },
+        { symbol: "atan2", meaning: "Two-argument arctangent" },
+      ],
+    }],
     latexCode: "\\measuredangle",
   },
   {
