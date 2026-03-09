@@ -4393,8 +4393,22 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Group Theory"],
     typicalUses: ["N ⋉ H", "Euclidean group ≅ ℝⁿ ⋉ O(n)"],
     relatedSymbols: ["right-semidirect"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Évariste Galois", year: 1832, context: "Group extensions and normal subgroups underlying semidirect products appeared in Galois's work on polynomial solvability." },
+      { person: "Hans Zassenhaus", year: 1937, context: "Systematized semidirect products in his influential textbook on group theory." },
+    ],
+    equations: [
+      {
+        equation: "Euc(n) ≅ ℝⁿ ⋉ O(n)",
+        name: "Euclidean Group",
+        description: "The Euclidean symmetry group of n-dimensional space is the semidirect product of translations (ℝⁿ) and rotations/reflections O(n).",
+        symbols: [
+          { symbol: "⋉", meaning: "Left semidirect product (left factor is normal)" },
+          { symbol: "ℝⁿ", meaning: "Translation subgroup" },
+          { symbol: "O(n)", meaning: "Orthogonal group of rotations and reflections" },
+        ],
+      },
+    ],
     latexCode: "\\ltimes",
   },
   {
