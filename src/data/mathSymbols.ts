@@ -2501,8 +2501,22 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Electrical Engineering", "Physics"],
     typicalUses: ["AC signal notation", "Oscillation symbol"],
     relatedSymbols: ["inverted-lazy-s"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Nikola Tesla", year: 1888, context: "AC electricity systems championed by Tesla adopted sinusoidal waveform symbols in electrical diagrams and schematics." },
+      { person: "IEC / IEEE", year: 1963, context: "Standardized the sine wave glyph in international electrical symbol standards for circuit diagrams." },
+    ],
+    equations: [
+      {
+        equation: "i(t) = I₀ sin(ωt)",
+        name: "Alternating Current",
+        description: "AC current oscillates sinusoidally with peak amplitude I₀ and angular frequency ω.",
+        symbols: [
+          { symbol: "∿", meaning: "Sine wave / alternating signal" },
+          { symbol: "I₀", meaning: "Peak current amplitude" },
+          { symbol: "ω", meaning: "Angular frequency (rad/s)" },
+        ],
+      },
+    ],
   },
   {
     char: "⋆",
