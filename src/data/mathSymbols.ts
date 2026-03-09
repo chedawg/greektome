@@ -3210,8 +3210,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Geometry"],
     typicalUses: ["Betweenness in ordered sets"],
     relatedSymbols: ["less-than-or-equal", "greater-than-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "David Hilbert", year: 1899, context: "Betweenness formalized as a primitive relation in Hilbert's axiomatization of Euclidean geometry in Grundlagen der Geometrie." },
+    ],
+    equations: [
+      {
+        equation: "a ≤ x ≤ b ⟺ x ≬ (a, b)",
+        name: "Betweenness Relation",
+        description: "x lies between a and b in an ordered set.",
+        symbols: [
+          { symbol: "≬", meaning: "Between" },
+        ],
+      },
+    ],
   },
   {
     char: "≭",
