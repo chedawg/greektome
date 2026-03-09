@@ -3723,8 +3723,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Lattice Theory", "Order Theory", "CS"],
     typicalUses: ["a ⊔ b — join", "Abstract interpretation"],
     relatedSymbols: ["square-cap", "union"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Richard Dedekind", year: 1900, context: "Formalized join (least upper bound) as the dual of meet in his work on lattice-theoretic structures." },
+      { person: "Garrett Birkhoff", year: 1940, context: "Established ⊔ as the standard symbol for join in Lattice Theory, dual to ⊓ for meet." },
+    ],
+    equations: [
+      {
+        equation: "a ⊔ b = min{c : c ≥ a ∧ c ≥ b}",
+        name: "Join as Least Upper Bound",
+        description: "The join of a and b is the smallest element that is above (or equal to) both a and b.",
+        symbols: [
+          { symbol: "⊔", meaning: "Join (least upper bound)" },
+          { symbol: "c ≥ a", meaning: "c is above a in the order" },
+        ],
+      },
+    ],
     latexCode: "\\sqcup",
   },
 
