@@ -2318,8 +2318,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["General binary operation", "Scalar product notation"],
     relatedSymbols: ["dot-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Gottfried Wilhelm Leibniz", year: 1698, context: "Used centered dot notation for multiplication in letters to Bernoulli, setting the precedent for dot-as-operator in mathematics." },
+    ],
+    equations: [
+      {
+        equation: "f ∙ g (composition or product)",
+        name: "Composition / Product Notation",
+        description: "The bullet operator abstracts over specific operations — depending on context it may be function composition, group product, or scalar product.",
+        symbols: [
+          { symbol: "∙", meaning: "Generic binary operator (context-dependent)" },
+          { symbol: "f, g", meaning: "Functions or group elements" },
+        ],
+      },
+    ],
     latexCode: "\\bullet",
   },
   {
