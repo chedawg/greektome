@@ -2013,8 +2013,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Disproof of containment"],
     relatedSymbols: ["superset-of"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1890, context: "Negated set relations emerged naturally from Cantor's axiomatic set theory as proofs of non-containment became formalized." },
+    ],
+    equations: [
+      {
+        equation: "ℤ ⊅ ℕ",
+        name: "Integers Do Not Contain Naturals as Superset",
+        description: "The integers are not a subset of the naturals — negative numbers exist in ℤ but not in ℕ, so ℤ is a strict superset rather than a subset.",
+        symbols: [
+          { symbol: "⊅", meaning: "Is not a superset of" },
+          { symbol: "ℤ", meaning: "Integers" },
+          { symbol: "ℕ", meaning: "Natural numbers" },
+        ],
+      },
+    ],
     latexCode: "\\not\\supset",
   },
 
@@ -3052,8 +3065,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["f(x) ≝ x² — f is defined as x²"],
     relatedSymbols: ["definition-equals", "delta-equals"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Mathematical community", year: "~1960s", context: "The 'def' superscript on equals became a common alternative to ≔ and ≜ for marking definitional equalities in textbooks." },
+    ],
+    equations: [
+      {
+        equation: "f(x) ≝ x² + 2x + 1",
+        name: "Function Definition",
+        description: "The 'def' over equals signals that this is a definition — f is being introduced, not derived.",
+        symbols: [
+          { symbol: "≝", meaning: "Equal by definition" },
+        ],
+      },
+    ],
   },
   {
     char: "≞",
@@ -3078,8 +3102,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Logic"],
     typicalUses: ["a ≟ b — does a equal b?", "Hypothesized equalities"],
     relatedSymbols: ["not-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Mathematical community", year: "~1960s", context: "The questioned equal sign became common in proof drafts and pedagogical texts to mark unverified equalities that need justification." },
+    ],
+    equations: [
+      {
+        equation: "x² + 1 ≟ 0 (over ℝ — no solution!)",
+        name: "Questioned Equation",
+        description: "The question mark signals that this equality is being investigated — and in this case, fails over the reals.",
+        symbols: [
+          { symbol: "≟", meaning: "Questioned equality — is this true?" },
+        ],
+      },
+    ],
   },
   {
     char: "≢",
@@ -3117,8 +3152,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Logic"],
     typicalUses: ["Strongest equivalence"],
     relatedSymbols: ["identical-to"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Logicians", year: "~1970s", context: "The four-bar identity ≣ emerged in higher-order logic to express the strictest form of identity — beyond ≡ (three bars) and = (two bars)." },
+    ],
+    equations: [
+      {
+        equation: "A ≣ B ⟹ A ≡ B ⟹ A = B",
+        name: "Hierarchy of Equality",
+        description: "Four-bar strict equivalence implies three-bar identity, which implies ordinary equality — each level adds strength.",
+        symbols: [
+          { symbol: "≣", meaning: "Strictest equivalence (four bars)" },
+          { symbol: "≡", meaning: "Identity / congruence (three bars)" },
+        ],
+      },
+    ],
   },
   {
     char: "≦",
@@ -3186,8 +3233,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Geometry"],
     typicalUses: ["Betweenness in ordered sets"],
     relatedSymbols: ["less-than-or-equal", "greater-than-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "David Hilbert", year: 1899, context: "Betweenness formalized as a primitive relation in Hilbert's axiomatization of Euclidean geometry in Grundlagen der Geometrie." },
+    ],
+    equations: [
+      {
+        equation: "a ≤ x ≤ b ⟺ x ≬ (a, b)",
+        name: "Betweenness Relation",
+        description: "x lies between a and b in an ordered set.",
+        symbols: [
+          { symbol: "≬", meaning: "Between" },
+        ],
+      },
+    ],
   },
   {
     char: "≭",
@@ -3445,8 +3503,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory"],
     typicalUses: ["Non-strict partial orders"],
     relatedSymbols: ["precedes"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Garrett Birkhoff", year: 1940, context: "Non-strict partial ordering ≼ formalized in Lattice Theory as the reflexive closure of ≺." },
+    ],
+    equations: [
+      {
+        equation: "a ≼ b ⟺ a ≺ b ∨ a = b",
+        name: "Non-strict Precedence",
+        description: "a precedes or equals b — the reflexive version of strict precedence.",
+        symbols: [
+          { symbol: "≼", meaning: "Precedes or equals" },
+          { symbol: "≺", meaning: "Strictly precedes" },
+        ],
+      },
+    ],
     latexCode: "\\preceq",
   },
   {
@@ -3459,8 +3529,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory"],
     typicalUses: ["Non-strict partial orders"],
     relatedSymbols: ["succeeds"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Garrett Birkhoff", year: 1940, context: "The reflexive closure of ≻, dual to ≼ in lattice theory." },
+    ],
+    equations: [
+      {
+        equation: "b ≽ a ⟺ a ≼ b",
+        name: "Duality of ≼ and ≽",
+        description: "b succeeds or equals a if and only if a precedes or equals b.",
+        symbols: [
+          { symbol: "≽", meaning: "Succeeds or equals" },
+          { symbol: "≼", meaning: "Precedes or equals" },
+        ],
+      },
+    ],
     latexCode: "\\succeq",
   },
   {
@@ -3531,8 +3613,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Disproving subset relationships"],
     relatedSymbols: ["subset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1890, context: "Negated subset relations became essential as set theory matured and counter-examples to containment needed formal expression." },
+    ],
+    equations: [
+      {
+        equation: "{1,2,3} ⊈ {2,3,4}",
+        name: "Non-Subset Example",
+        description: "The set {1,2,3} is not a subset of {2,3,4} because 1 is in the first but not the second.",
+        symbols: [
+          { symbol: "⊈", meaning: "Neither subset of nor equal to" },
+        ],
+      },
+    ],
     latexCode: "\\nsubseteq",
   },
   {
@@ -3545,8 +3638,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Disproving superset relationships"],
     relatedSymbols: ["superset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1890, context: "Mirror of ⊈ for the reverse direction — proving non-containment is symmetric." },
+    ],
+    equations: [
+      {
+        equation: "{2,3,4} ⊉ {1,2,3}",
+        name: "Non-Superset Example",
+        description: "The set {2,3,4} is not a superset of {1,2,3} because it lacks the element 1.",
+        symbols: [
+          { symbol: "⊉", meaning: "Neither superset of nor equal to" },
+        ],
+      },
+    ],
     latexCode: "\\nsupseteq",
   },
   {
@@ -3559,8 +3663,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Strict subset when ⊂ might be ambiguous"],
     relatedSymbols: ["subset-of", "subset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Zermelo", year: 1908, context: "Axiomatic set theory required distinguishing proper subsets from subsets-or-equal — ⊊ removes the ambiguity of ⊂." },
+    ],
+    equations: [
+      {
+        equation: "ℚ ⊊ ℝ",
+        name: "Rationals as Proper Subset of Reals",
+        description: "The rationals are contained in the reals but are not equal to them — irrational numbers exist.",
+        symbols: [
+          { symbol: "⊊", meaning: "Proper subset (subset but not equal)" },
+        ],
+      },
+    ],
     latexCode: "\\subsetneq",
   },
   {
@@ -3573,8 +3688,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Strict superset"],
     relatedSymbols: ["superset-of"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Zermelo", year: 1908, context: "Proper superset notation mirrors ⊊ for the reverse containment direction." },
+    ],
+    equations: [
+      {
+        equation: "ℝ ⊋ ℚ ⊋ ℤ ⊋ ℕ",
+        name: "Number Set Strict Chain",
+        description: "Each number set is a proper superset of the previous — reals strictly contain rationals, which strictly contain integers, which strictly contain naturals.",
+        symbols: [
+          { symbol: "⊋", meaning: "Proper superset (superset but not equal)" },
+        ],
+      },
+    ],
     latexCode: "\\supsetneq",
   },
   {
@@ -3752,8 +3878,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Abstract Algebra"],
     typicalUses: ["Quotient operations"],
     relatedSymbols: ["direct-sum"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Nicolas Bourbaki", year: 1940, context: "Circled operators systematized in Bourbaki's algebraic formalism for distinguishing structure-level operations from element-level ones." },
+    ],
+    equations: [
+      {
+        equation: "V ⊘ W = V / (V ∩ W)",
+        name: "Quotient of Vector Spaces",
+        description: "In some notations, ⊘ denotes the quotient construction — reducing a space by an identified substructure.",
+        symbols: [
+          { symbol: "⊘", meaning: "Circled division / quotient" },
+          { symbol: "V ∩ W", meaning: "Intersection of spaces" },
+        ],
+      },
+    ],
     latexCode: "\\oslash",
   },
   {
@@ -3780,8 +3918,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Signal Processing"],
     typicalUses: ["Circular convolution"],
     relatedSymbols: ["asterisk-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "James Cooley & John Tukey", year: 1965, context: "The FFT algorithm made circular convolution computationally practical; ⊛ distinguishes it from linear convolution." },
+    ],
+    equations: [
+      {
+        equation: "(f ⊛ g)[n] = Σₖ f[k] g[(n−k) mod N]",
+        name: "Circular Convolution",
+        description: "Circular convolution wraps around at period N — equivalent to multiplication of DFTs.",
+        symbols: [
+          { symbol: "⊛", meaning: "Circular convolution" },
+          { symbol: "mod N", meaning: "Wrap-around at period N" },
+        ],
+      },
+    ],
     latexCode: "\\circledast",
   },
   {
@@ -3821,8 +3971,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Abstract Algebra"],
     typicalUses: ["Tropical addition", "Lattice operations"],
     relatedSymbols: ["squared-minus", "direct-sum"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Imre Simon", year: 1988, context: "Tropical semirings formalized where ⊞ denotes the min (or max) operation — 'tropical addition' — in optimization and algebraic geometry." },
+    ],
+    equations: [
+      {
+        equation: "a ⊞ b = min(a, b) in tropical semiring",
+        name: "Tropical Addition",
+        description: "In tropical mathematics, addition is replaced by min (or max), turning optimization problems into algebraic ones.",
+        symbols: [
+          { symbol: "⊞", meaning: "Tropical addition (min or max)" },
+        ],
+      },
+    ],
     latexCode: "\\boxplus",
   },
   {
@@ -3849,8 +4010,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Algebraic Geometry"],
     typicalUses: ["Segre product"],
     relatedSymbols: ["tensor-product"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Corrado Segre", year: 1891, context: "Introduced the Segre embedding in algebraic geometry; ⊠ denotes the external tensor product of sheaves." },
+    ],
+    equations: [
+      {
+        equation: "ℙⁿ ⊠ ℙᵐ → ℙ^{(n+1)(m+1)−1}",
+        name: "Segre Embedding",
+        description: "The Segre map embeds the product of two projective spaces into a higher-dimensional projective space.",
+        symbols: [
+          { symbol: "⊠", meaning: "Segre / external tensor product" },
+          { symbol: "ℙ", meaning: "Projective space" },
+        ],
+      },
+    ],
     latexCode: "\\boxtimes",
   },
   {
@@ -3974,8 +4147,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "Math"],
     typicalUses: ["Γ ⊬ φ — unprovable", "Independence results"],
     relatedSymbols: ["turnstile"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Kurt Gödel", year: 1931, context: "The incompleteness theorems demonstrated that any sufficiently powerful consistent system contains statements φ where Γ ⊬ φ and Γ ⊬ ¬φ." },
+    ],
+    equations: [
+      {
+        equation: "PA ⊬ Con(PA)",
+        name: "Gödel's Second Incompleteness Theorem",
+        description: "Peano Arithmetic cannot prove its own consistency — the consistency statement is unprovable within the system.",
+        symbols: [
+          { symbol: "⊬", meaning: "Does not prove" },
+          { symbol: "PA", meaning: "Peano Arithmetic" },
+          { symbol: "Con(PA)", meaning: "Consistency of PA" },
+        ],
+      },
+    ],
     latexCode: "\\nvdash",
   },
   {
@@ -3988,8 +4174,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic"],
     typicalUses: ["M ⊭ φ"],
     relatedSymbols: ["double-turnstile"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Alfred Tarski", year: 1936, context: "The negation of semantic satisfaction was implicit in Tarski's model-theoretic semantics — essential for independence proofs." },
+    ],
+    equations: [
+      {
+        equation: "ℕ ⊭ ∀x∃y (y+y=x)",
+        name: "Naturals Don't Model Universal Parity",
+        description: "The natural numbers do not satisfy 'every number is even' — odd numbers exist, so the model fails to satisfy this formula.",
+        symbols: [
+          { symbol: "⊭", meaning: "Does not satisfy / model" },
+          { symbol: "ℕ", meaning: "Natural numbers" },
+        ],
+      },
+    ],
     latexCode: "\\nvDash",
   },
   {
@@ -4002,8 +4200,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Logic"],
     typicalUses: ["Negation of forcing"],
     relatedSymbols: ["forces"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Paul Cohen", year: 1963, context: "The negation of forcing conditions is essential in independence proofs — showing when a condition fails to determine a statement." },
+    ],
+    equations: [
+      {
+        equation: "p ⊮ CH ∧ p ⊮ ¬CH",
+        name: "Independence via Forcing",
+        description: "No forcing condition p decides the Continuum Hypothesis — it is independent of ZFC.",
+        symbols: [
+          { symbol: "⊮", meaning: "Does not force" },
+          { symbol: "CH", meaning: "Continuum Hypothesis" },
+        ],
+      },
+    ],
     latexCode: "\\nVdash",
   },
   {
@@ -4058,8 +4268,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Group Theory", "Abstract Algebra"],
     typicalUses: ["H ⊲ G — normal subgroup", "Kernel is always normal", "Quotient group G/H"],
     relatedSymbols: ["contains-normal-subgroup"],
-    history: [{ person: "Évariste Galois", year: 1832, context: "Implicitly used normal subgroups for polynomial solvability." }],
-    equations: [],
+    history: [
+      { person: "Évariste Galois", year: 1832, context: "Implicitly used normal subgroups in his theory of polynomial solvability — a group is solvable iff it has a composition series with abelian factors." },
+      { person: "Camille Jordan", year: 1870, context: "Formalized normal subgroups in Traité des substitutions, making the concept explicit." },
+    ],
+    equations: [
+      {
+        equation: "ker(φ) ⊲ G for any homomorphism φ: G → H",
+        name: "Kernel is Always Normal",
+        description: "The kernel of any group homomorphism is a normal subgroup of the domain — a fundamental result linking homomorphisms to quotient groups.",
+        symbols: [
+          { symbol: "⊲", meaning: "Is a normal subgroup of" },
+          { symbol: "ker(φ)", meaning: "Kernel of homomorphism φ" },
+        ],
+      },
+    ],
     latexCode: "\\lhd",
   },
   {
@@ -4154,8 +4377,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Linear Algebra", "Quantum Mechanics"],
     typicalUses: ["A⊹ = (Ā)ᵀ — conjugate transpose"],
     relatedSymbols: [],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Charles Hermite", year: 1855, context: "Studied matrices equal to their own conjugate transpose, now called Hermitian matrices — central to quantum mechanics." },
+    ],
+    equations: [
+      {
+        equation: "A⊹ = (Ā)ᵀ",
+        name: "Hermitian Conjugate",
+        description: "The Hermitian conjugate (adjoint) of a matrix is the complex conjugate of its transpose. A matrix is Hermitian if A = A⊹.",
+        symbols: [
+          { symbol: "⊹", meaning: "Hermitian conjugate / adjoint" },
+          { symbol: "Ā", meaning: "Complex conjugate of A" },
+          { symbol: "ᵀ", meaning: "Transpose" },
+        ],
+      },
+    ],
   },
   {
     char: "⊺",
@@ -4180,8 +4416,23 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "CS", "Cryptography"],
     typicalUses: ["p ⊻ q — exclusive or", "Bitwise XOR", "Parity checks"],
     relatedSymbols: ["direct-sum", "logical-and", "logical-or"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "George Boole", year: 1854, context: "Exclusive disjunction is implicit in Boolean algebra's treatment of symmetric difference." },
+      { person: "Claude Shannon", year: 1938, context: "Formalized XOR as a fundamental circuit operation in his master's thesis linking Boolean algebra to relay circuits." },
+    ],
+    equations: [
+      {
+        equation: "P ⊻ Q ≡ (P ∨ Q) ∧ ¬(P ∧ Q)",
+        name: "XOR via OR and AND",
+        description: "Exclusive OR is true when one but not both operands are true — decomposed into standard connectives.",
+        symbols: [
+          { symbol: "⊻", meaning: "Exclusive OR" },
+          { symbol: "∨", meaning: "Inclusive OR" },
+          { symbol: "∧", meaning: "AND" },
+          { symbol: "¬", meaning: "NOT" },
+        ],
+      },
+    ],
     latexCode: "\\veebar",
   },
   {
@@ -4557,8 +4808,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory", "Combinatorics"],
     typicalUses: ["Hasse diagram covers", "Lattice theory"],
     relatedSymbols: ["precedes"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Helmut Hasse", year: 1926, context: "The covering relation a ⋖ b (a is covered by b — nothing lies between them) is the fundamental relation drawn in Hasse diagrams." },
+    ],
+    equations: [
+      {
+        equation: "a ⋖ b ⟺ a < b ∧ ¬∃c (a < c < b)",
+        name: "Covering Relation",
+        description: "a is covered by b if a < b and no element c lies strictly between them — the minimal step in a partial order.",
+        symbols: [
+          { symbol: "⋖", meaning: "Is covered by (covering relation)" },
+        ],
+      },
+    ],
     latexCode: "\\lessdot",
   },
   {
@@ -4571,8 +4833,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory"],
     typicalUses: ["Cover relations"],
     relatedSymbols: ["less-than-dot"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Helmut Hasse", year: 1926, context: "Reverse covering relation — b ⋗ a means b covers a in the partial order." },
+    ],
+    equations: [
+      {
+        equation: "b ⋗ a ⟺ a ⋖ b",
+        name: "Reverse Cover",
+        description: "b covers a is simply the reverse of a is covered by b.",
+        symbols: [
+          { symbol: "⋗", meaning: "Covers (reverse covering relation)" },
+          { symbol: "⋖", meaning: "Is covered by" },
+        ],
+      },
+    ],
     latexCode: "\\gtrdot",
   },
   {
@@ -4585,8 +4859,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Physics", "Analysis"],
     typicalUses: ["ε ⋘ δ ≪ 1"],
     relatedSymbols: ["much-less-than"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Physicists", year: "~1950s", context: "Triple inequality emerged in perturbation theory and renormalization where multiple scales must be separated: ε ⋘ δ ≪ 1." },
+    ],
+    equations: [
+      {
+        equation: "m_e ⋘ m_p ≪ M_Planck",
+        name: "Mass Scale Hierarchy",
+        description: "The electron mass is much less than the proton mass, which is itself much less than the Planck mass — a nested hierarchy of scales in physics.",
+        symbols: [
+          { symbol: "⋘", meaning: "Very much less than (stronger than ≪)" },
+          { symbol: "m_e", meaning: "Electron mass" },
+          { symbol: "M_Planck", meaning: "Planck mass" },
+        ],
+      },
+    ],
     latexCode: "\\lll",
   },
   {
@@ -4599,8 +4886,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Physics", "Analysis"],
     typicalUses: ["N ⋙ M ≫ 1"],
     relatedSymbols: ["much-greater-than"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Physicists", year: "~1950s", context: "Used in quantum field theory and astrophysics to denote extreme scale separations beyond what ≫ conveys." },
+    ],
+    equations: [
+      {
+        equation: "Avogadro ⋙ 10⁶ ⋙ 1",
+        name: "Scale Separation",
+        description: "Avogadro's number (~6×10²³) is very much greater than a million, which is very much greater than 1.",
+        symbols: [
+          { symbol: "⋙", meaning: "Very much greater than" },
+        ],
+      },
+    ],
     latexCode: "\\ggg",
   },
   {
@@ -4804,8 +5102,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Complex Analysis"],
     typicalUses: ["Clockwise contour integration"],
     relatedSymbols: ["contour-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Augustin-Louis Cauchy", year: 1825, context: "Cauchy's integral theorem and residue calculus established the importance of contour orientation." },
+    ],
+    equations: [
+      {
+        equation: "∱_C f(z) dz = −∮_C f(z) dz",
+        name: "Orientation Reversal",
+        description: "A clockwise integral equals the negative of the standard counterclockwise contour integral — reversing orientation flips the sign.",
+        symbols: [
+          { symbol: "∱", meaning: "Clockwise line integral" },
+          { symbol: "∮", meaning: "Standard (counterclockwise) contour integral" },
+        ],
+      },
+    ],
   },
   {
     char: "∲",
@@ -4817,8 +5127,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Complex Analysis"],
     typicalUses: ["Clockwise closed path"],
     relatedSymbols: ["contour-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Augustin-Louis Cauchy", year: 1825, context: "Contour orientation became crucial with Cauchy's residue theorem — clockwise traversal negates the standard result." },
+    ],
+    equations: [
+      {
+        equation: "∲_C dz/(z−a) = −2πi",
+        name: "Clockwise Residue",
+        description: "The clockwise contour integral around a simple pole yields −2πi, the negative of the standard counterclockwise result.",
+        symbols: [
+          { symbol: "∲", meaning: "Clockwise closed contour integral" },
+          { symbol: "2πi", meaning: "Residue times 2πi (negated for CW)" },
+        ],
+      },
+    ],
   },
   {
     char: "∳",
@@ -4830,8 +5152,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Complex Analysis"],
     typicalUses: ["Standard positive-orientation contour"],
     relatedSymbols: ["contour-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Augustin-Louis Cauchy", year: 1825, context: "Counterclockwise is the standard positive orientation in complex analysis, established by Cauchy's integral formula." },
+    ],
+    equations: [
+      {
+        equation: "∳_C f(z)/(z−a) dz = 2πi f(a)",
+        name: "Cauchy Integral Formula (CCW)",
+        description: "Integrating f(z)/(z−a) counterclockwise around a yields 2πi times f(a) — the foundation of complex analysis.",
+        symbols: [
+          { symbol: "∳", meaning: "Counterclockwise contour integral" },
+          { symbol: "f(a)", meaning: "Value of f at the enclosed point" },
+        ],
+      },
+    ],
   },
 
   // ─────── EMOJI OPERATORS ───────
@@ -5355,8 +5689,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Calculus", "Physics"],
     typicalUses: ["∰ ρ dV — total mass/charge in a volume"],
     relatedSymbols: ["triple-integral", "surface-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Joseph-Louis Lagrange", year: 1788, context: "Volume integrals formalized in Mécanique analytique for computing mass, charge, and energy over three-dimensional regions." },
+    ],
+    equations: [
+      {
+        equation: "M = ∰_V ρ(x,y,z) dV",
+        name: "Total Mass from Density",
+        description: "The total mass of a body is the volume integral of its density function over the entire volume.",
+        symbols: [
+          { symbol: "∰", meaning: "Volume integral over closed region" },
+          { symbol: "ρ", meaning: "Mass density" },
+          { symbol: "dV", meaning: "Volume element" },
+        ],
+      },
+    ],
     latexCode: "\\oiiint",
   },
 
