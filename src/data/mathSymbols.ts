@@ -3091,8 +3091,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Logic"],
     typicalUses: ["a ≟ b — does a equal b?", "Hypothesized equalities"],
     relatedSymbols: ["not-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Mathematical community", year: "~1960s", context: "The questioned equal sign became common in proof drafts and pedagogical texts to mark unverified equalities that need justification." },
+    ],
+    equations: [
+      {
+        equation: "x² + 1 ≟ 0 (over ℝ — no solution!)",
+        name: "Questioned Equation",
+        description: "The question mark signals that this equality is being investigated — and in this case, fails over the reals.",
+        symbols: [
+          { symbol: "≟", meaning: "Questioned equality — is this true?" },
+        ],
+      },
+    ],
   },
   {
     char: "≢",
