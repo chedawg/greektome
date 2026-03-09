@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { getSymbolBySlug, allMathSymbols, getCategoryColor } from "@/data/mathSymbols";
 import { CodeReferencePanel } from "@/components/CodeReferencePanel";
 import { CopyButton, CopyPalette } from "@/components/CopyButton";
-import { RelatedSymbolsGraph } from "@/components/RelatedSymbolsGraph";
+
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useClipboardTray } from "@/components/ClipboardTray";
@@ -198,10 +198,6 @@ export default function SymbolPage() {
           </motion.section>
         )}
 
-        {/* Related Symbols Graph */}
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.4 }}>
-          <RelatedSymbolsGraph symbol={symbol} />
-        </motion.div>
 
         {/* Related Symbols List */}
         {relatedSymbols.length > 0 && (
