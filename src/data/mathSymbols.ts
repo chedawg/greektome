@@ -5103,8 +5103,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["Geometric mean relationships"],
     relatedSymbols: ["proportion"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Book V of Elements defines geometric proportion: four magnitudes are in proportion when the ratio of the first to the second equals the ratio of the third to the fourth." },
+    ],
+    equations: [{
+      equation: "a ∺ b = c ∺ d ⟺ a/b = c/d",
+      name: "Geometric Proportion",
+      description: "Four quantities are in geometric proportion when the ratio of the first pair equals the ratio of the second pair.",
+      symbols: [
+        { symbol: "∺", meaning: "Geometric proportion" },
+      ],
+    }],
   },
   {
     char: "∻",
