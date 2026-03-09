@@ -7067,8 +7067,13 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Topology", "Analysis", "Algebraic Topology"],
     typicalUses: ["X ≃ Y — homotopy equivalence", "f(x) ≃ g(x) as x → ∞", "Weak equivalence of categories"],
     relatedSymbols: ["approximately-equal", "congruent-to", "isomorphism"],
-    history: [],
-    equations: [],
+    history: [{ person: "Georg Cantor", year: 1893, context: "See main aleph entry. This is a duplicate reference for the Constants category." }],
+    equations: [{
+      equation: "ℵ₀ < ℵ₁ < ℵ₂ < ⋯",
+      name: "Aleph Sequence",
+      description: "The aleph numbers form a strictly increasing sequence of infinite cardinalities.",
+      symbols: [{ symbol: "ℵ", meaning: "Aleph — transfinite cardinal" }],
+    }],
     latexCode: "\\simeq",
   },
   {
