@@ -2890,8 +2890,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Calculus", "Analysis"],
     typicalUses: ["f(x) ≐ L as x → a"],
     relatedSymbols: ["approximately-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Augustin-Louis Cauchy", year: 1821, context: "Cauchy's rigorous treatment of limits in Cours d'analyse required notation for quantities approaching a limiting value." },
+    ],
+    equations: [
+      {
+        equation: "sin(x)/x ≐ 1 as x → 0",
+        name: "Sinc Function Limit",
+        description: "The ratio sin(x)/x approaches the limit 1 as x tends to zero — a fundamental result in analysis.",
+        symbols: [
+          { symbol: "≐", meaning: "Approaches the limit" },
+          { symbol: "sin(x)/x", meaning: "Sinc function (unnormalized)" },
+        ],
+      },
+    ],
     latexCode: "\\doteq",
   },
   {
