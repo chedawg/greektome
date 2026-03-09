@@ -3268,8 +3268,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Analysis", "Math"],
     typicalUses: ["f ≲ g — f = O(g)", "Asymptotic upper bounds"],
     relatedSymbols: ["greater-than-equivalent", "much-less-than"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Edmund Landau", year: 1909, context: "Big-O notation introduced in Handbuch der Primzahlenverteilung; ≲ gives it a relational symbol for comparison chains." },
+    ],
+    equations: [
+      {
+        equation: "n log n ≲ n² (as n → ∞)",
+        name: "Asymptotic Dominance",
+        description: "n log n grows no faster than n² — confirmed since (n log n)/n² = (log n)/n → 0.",
+        symbols: [
+          { symbol: "≲", meaning: "Is O(·) — grows at most as fast as" },
+          { symbol: "n log n", meaning: "Quasi-linear growth" },
+          { symbol: "n²", meaning: "Quadratic growth" },
+        ],
+      },
+    ],
     latexCode: "\\lesssim",
   },
   {
