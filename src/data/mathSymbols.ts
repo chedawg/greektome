@@ -6332,8 +6332,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Foundations"],
     typicalUses: ["ℸ(κ) in cardinal arithmetic"],
     relatedSymbols: ["aleph", "beth", "gimel"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1897, context: "Part of the Hebrew-letter cardinal hierarchy. The daleth function is the rarest, used primarily in advanced cardinal arithmetic." },
+    ],
+    equations: [{
+      equation: "ℸ(κ) = |{cf(α) : α < κ}|",
+      name: "Daleth Function",
+      description: "ℸ(κ) counts the number of distinct cofinalities of ordinals below κ.",
+      symbols: [
+        { symbol: "ℸ", meaning: "Daleth function" },
+        { symbol: "cf", meaning: "Cofinality" },
+      ],
+    }],
     latexCode: "\\daleth",
   },
 
