@@ -4699,8 +4699,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math", "Chemistry"],
     typicalUses: ["3 ∶ 4", "Stoichiometry", "Aspect ratios"],
     relatedSymbols: ["proportion"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Book V of Elements developed the theory of ratios and proportions, forming the foundation for all ratio notation." },
+      { person: "William Oughtred", year: 1631, context: "Oughtred's Clavis Mathematicae introduced systematic ratio notation using the colon." },
+    ],
+    equations: [
+      {
+        equation: "a ∶ b = a/b",
+        name: "Ratio as Division",
+        description: "The ratio a to b is equivalent to the quotient a/b — providing a way to express relative sizes without fractions.",
+        symbols: [
+          { symbol: "∶", meaning: "Ratio of a to b" },
+        ],
+      },
+    ],
   },
   {
     char: "∷",
