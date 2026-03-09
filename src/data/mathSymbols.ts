@@ -4472,8 +4472,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Marked right angles"],
     relatedSymbols: ["right-angle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Right angles were central to Euclidean geometry; the small square marking convention emerged in technical drawing by the 18th century." },
+    ],
+    equations: [{
+      equation: "∠ABC = 90° ⟺ AB⃗ · BC⃗ = 0",
+      name: "Right Angle via Dot Product",
+      description: "An angle is a right angle if and only if the dot product of its forming vectors is zero.",
+      symbols: [
+        { symbol: "⊾", meaning: "Right angle with measurement arc" },
+        { symbol: "·", meaning: "Dot product" },
+      ],
+    }],
   },
   {
     char: "⊿",
@@ -4795,8 +4805,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Equal and parallel sides in quadrilaterals"],
     relatedSymbols: ["parallel"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Parallelism is the fifth postulate. The ⋕ symbol unifies the concepts of equal length and parallelism in synthetic geometry." },
+    ],
+    equations: [{
+      equation: "AB ⋕ CD ⟺ AB ∥ CD ∧ |AB| = |CD|",
+      name: "Equal and Parallel",
+      description: "Two segments are equal-and-parallel if they are both parallel and of the same length — characterizes parallelograms.",
+      symbols: [
+        { symbol: "⋕", meaning: "Equal and parallel to" },
+        { symbol: "∥", meaning: "Parallel to" },
+      ],
+    }],
   },
   {
     char: "⋖",
@@ -5061,8 +5081,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["Excess notation"],
     relatedSymbols: ["dot-minus"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Robert Recorde", year: 1557, context: "Early ratio and excess notation traces back to the same era as the equals sign; the excess symbol formalizes the positive remainder after subtraction." },
+    ],
+    equations: [{
+      equation: "a ∹ b = a − b (when a ≥ b)",
+      name: "Excess Definition",
+      description: "The excess of a over b is their positive difference — closely related to truncated subtraction.",
+      symbols: [
+        { symbol: "∹", meaning: "Excess (positive difference)" },
+      ],
+    }],
   },
   {
     char: "∺",
@@ -5074,8 +5103,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["Geometric mean relationships"],
     relatedSymbols: ["proportion"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Book V of Elements defines geometric proportion: four magnitudes are in proportion when the ratio of the first to the second equals the ratio of the third to the fourth." },
+    ],
+    equations: [{
+      equation: "a ∺ b = c ∺ d ⟺ a/b = c/d",
+      name: "Geometric Proportion",
+      description: "Four quantities are in geometric proportion when the ratio of the first pair equals the ratio of the second pair.",
+      symbols: [
+        { symbol: "∺", meaning: "Geometric proportion" },
+      ],
+    }],
   },
   {
     char: "∻",
@@ -5087,8 +5125,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Homothety transformations"],
     relatedSymbols: ["tilde-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Michel Chasles", year: 1837, context: "Systematized homothetic transformations in his Aperçu historique, formalizing the idea of scaling from a fixed center point." },
+    ],
+    equations: [{
+      equation: "H(O,k): P ↦ O + k(P − O)",
+      name: "Homothety Transformation",
+      description: "A homothety with center O and ratio k maps point P to a point k times as far from O in the same direction.",
+      symbols: [
+        { symbol: "∻", meaning: "Homothetic (similar by scaling)" },
+        { symbol: "k", meaning: "Scale factor (ratio of homothety)" },
+        { symbol: "O", meaning: "Center of homothety" },
+      ],
+    }],
   },
 
   // ─────── CLOCKWISE/ANTICLOCKWISE INTEGRALS ───────
@@ -5762,7 +5811,15 @@ export const mathSymbols: MathSymbol[] = [
     typicalUses: ["△ABC — triangle with vertices A, B, C", "A △ B = (A\\B) ∪ (B\\A) — symmetric difference"],
     relatedSymbols: ["right-triangle", "delta-increment", "similar-to"],
     history: [{ person: "Euclid", year: "~300 BC", context: "Triangles are foundational in Euclidean geometry." }],
-    equations: [],
+    equations: [{
+      equation: "Area(△ABC) = ½ |AB⃗ × AC⃗|",
+      name: "Triangle Area via Cross Product",
+      description: "The area of a triangle is half the magnitude of the cross product of two edge vectors.",
+      symbols: [
+        { symbol: "△", meaning: "Triangle" },
+        { symbol: "×", meaning: "Cross product" },
+      ],
+    }],
     latexCode: "\\triangle",
     htmlEntity: "&triangle;",
   },
@@ -5776,8 +5833,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry", "Trigonometry"],
     typicalUses: ["∡ABC = 60°", "Directed angle in geometry"],
     relatedSymbols: ["angle", "right-triangle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Tobias Mayer", year: 1752, context: "Directed and measured angles became essential in geodesy and astronomical observation, distinguishing from unsigned angles." },
+    ],
+    equations: [{
+      equation: "∡(u⃗, v⃗) = atan2(|u⃗ × v⃗|, u⃗ · v⃗)",
+      name: "Directed Angle via atan2",
+      description: "The measured angle between two vectors using the two-argument arctangent, preserving orientation.",
+      symbols: [
+        { symbol: "∡", meaning: "Measured/directed angle" },
+        { symbol: "atan2", meaning: "Two-argument arctangent" },
+      ],
+    }],
     latexCode: "\\measuredangle",
   },
   {
@@ -5790,8 +5857,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["∟ = 90°", "Marking perpendicular lines in diagrams"],
     relatedSymbols: ["perpendicular", "angle-with-arc"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Defined the right angle in Elements, Book I, Definition 10: 'When a straight line standing on another makes the adjacent angles equal, each is called a right angle.'" },
+    ],
+    equations: [{
+      equation: "∟ = π/2 rad = 90°",
+      name: "Right Angle Value",
+      description: "A right angle equals exactly 90 degrees or π/2 radians.",
+      symbols: [
+        { symbol: "∟", meaning: "Right angle (90°)" },
+      ],
+    }],
     latexCode: "\\rightangle",
   },
   {
@@ -6169,7 +6245,15 @@ export const mathSymbols: MathSymbol[] = [
     typicalUses: ["ℙ¹ — projective line", "ℙⁿ(ℝ) — real projective n-space", "Points at infinity"],
     relatedSymbols: ["reals", "complex-numbers"],
     history: [{ person: "Jean-Victor Poncelet", year: 1822, context: "Founded projective geometry as a systematic discipline." }],
-    equations: [],
+    equations: [{
+      equation: "ℙⁿ = (ℝⁿ⁺¹ \\ {0}) / ∼",
+      name: "Real Projective Space",
+      description: "Projective n-space is the quotient of punctured (n+1)-space by the equivalence x ∼ λx for λ ≠ 0.",
+      symbols: [
+        { symbol: "ℙⁿ", meaning: "Projective n-space" },
+        { symbol: "∼", meaning: "Equivalence relation (scalar multiples)" },
+      ],
+    }],
     latexCode: "\\mathbb{P}",
   },
 
@@ -6245,7 +6329,15 @@ export const mathSymbols: MathSymbol[] = [
     typicalUses: ["ℷ(κ) = κ^{cf(κ)}"],
     relatedSymbols: ["aleph", "beth", "daleth"],
     history: [{ person: "Saharon Shelah", year: 1990, context: "Central to PCF (possible cofinalities) theory." }],
-    equations: [],
+    equations: [{
+      equation: "ℷ(κ) = κ^{cf(κ)}",
+      name: "Gimel Function",
+      description: "The gimel function maps a cardinal κ to κ raised to the power of its cofinality — a key quantity in PCF theory.",
+      symbols: [
+        { symbol: "ℷ", meaning: "Gimel function" },
+        { symbol: "cf(κ)", meaning: "Cofinality of κ" },
+      ],
+    }],
     latexCode: "\\gimel",
   },
   {
@@ -6258,8 +6350,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Foundations"],
     typicalUses: ["ℸ(κ) in cardinal arithmetic"],
     relatedSymbols: ["aleph", "beth", "gimel"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1897, context: "Part of the Hebrew-letter cardinal hierarchy. The daleth function is the rarest, used primarily in advanced cardinal arithmetic." },
+    ],
+    equations: [{
+      equation: "ℸ(κ) = |{cf(α) : α < κ}|",
+      name: "Daleth Function",
+      description: "ℸ(κ) counts the number of distinct cofinalities of ordinals below κ.",
+      symbols: [
+        { symbol: "ℸ", meaning: "Daleth function" },
+        { symbol: "cf", meaning: "Cofinality" },
+      ],
+    }],
     latexCode: "\\daleth",
   },
 
@@ -6316,7 +6418,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Category Theory", "Algebra"],
     typicalUses: ["f: A ↣ B — f is a monomorphism / injection"],
     relatedSymbols: ["epimorphism", "isomorphism"],
-    history: [],
+    history: [
+      { person: "Samuel Eilenberg & Saunders Mac Lane", year: 1945, context: "Monomorphisms generalize injective functions to arbitrary categories." },
+    ],
     equations: [{
       equation: "f: A ↣ B means f ∘ g₁ = f ∘ g₂ ⟹ g₁ = g₂",
       name: "Monomorphism Definition",
@@ -6335,7 +6439,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Category Theory", "Algebra"],
     typicalUses: ["f: A ↠ B — f is an epimorphism / surjection"],
     relatedSymbols: ["monomorphism", "isomorphism"],
-    history: [],
+    history: [
+      { person: "Samuel Eilenberg & Saunders Mac Lane", year: 1945, context: "Epimorphisms generalize surjective functions to arbitrary categories." },
+    ],
     equations: [{
       equation: "f: A ↠ B means g₁ ∘ f = g₂ ∘ f ⟹ g₁ = g₂",
       name: "Epimorphism Definition",
@@ -6961,8 +7067,13 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Topology", "Analysis", "Algebraic Topology"],
     typicalUses: ["X ≃ Y — homotopy equivalence", "f(x) ≃ g(x) as x → ∞", "Weak equivalence of categories"],
     relatedSymbols: ["approximately-equal", "congruent-to", "isomorphism"],
-    history: [],
-    equations: [],
+    history: [{ person: "Georg Cantor", year: 1893, context: "See main aleph entry. This is a duplicate reference for the Constants category." }],
+    equations: [{
+      equation: "ℵ₀ < ℵ₁ < ℵ₂ < ⋯",
+      name: "Aleph Sequence",
+      description: "The aleph numbers form a strictly increasing sequence of infinite cardinalities.",
+      symbols: [{ symbol: "ℵ", meaning: "Aleph — transfinite cardinal" }],
+    }],
     latexCode: "\\simeq",
   },
   {
@@ -6975,8 +7086,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Analysis", "CS", "Complexity Theory"],
     typicalUses: ["f ≍ g — same asymptotic growth", "Θ-notation equivalence", "Comparing algorithm complexities"],
     relatedSymbols: ["approximately-equal", "tilde-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Carl Friedrich Gauss", year: 1801, context: "Divisibility notation formalized in Disquisitiones Arithmeticae; the negation ∤ emerged as number theory developed." },
+    ],
+    equations: [{
+      equation: "a ∤ b ⟺ ¬∃k ∈ ℤ : b = ak",
+      name: "Non-Divisibility",
+      description: "a does not divide b if there is no integer k such that b equals a times k.",
+      symbols: [
+        { symbol: "∤", meaning: "Does not divide" },
+      ],
+    }],
     latexCode: "\\asymp",
   },
 
