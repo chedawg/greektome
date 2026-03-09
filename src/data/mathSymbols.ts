@@ -7081,8 +7081,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Analysis", "CS", "Complexity Theory"],
     typicalUses: ["f ≍ g — same asymptotic growth", "Θ-notation equivalence", "Comparing algorithm complexities"],
     relatedSymbols: ["approximately-equal", "tilde-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Carl Friedrich Gauss", year: 1801, context: "Divisibility notation formalized in Disquisitiones Arithmeticae; the negation ∤ emerged as number theory developed." },
+    ],
+    equations: [{
+      equation: "a ∤ b ⟺ ¬∃k ∈ ℤ : b = ak",
+      name: "Non-Divisibility",
+      description: "a does not divide b if there is no integer k such that b equals a times k.",
+      symbols: [
+        { symbol: "∤", meaning: "Does not divide" },
+      ],
+    }],
     latexCode: "\\asymp",
   },
 
