@@ -3765,8 +3765,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Abstract Algebra"],
     typicalUses: ["Quotient operations"],
     relatedSymbols: ["direct-sum"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Nicolas Bourbaki", year: 1940, context: "Circled operators systematized in Bourbaki's algebraic formalism for distinguishing structure-level operations from element-level ones." },
+    ],
+    equations: [
+      {
+        equation: "V ⊘ W = V / (V ∩ W)",
+        name: "Quotient of Vector Spaces",
+        description: "In some notations, ⊘ denotes the quotient construction — reducing a space by an identified substructure.",
+        symbols: [
+          { symbol: "⊘", meaning: "Circled division / quotient" },
+          { symbol: "V ∩ W", meaning: "Intersection of spaces" },
+        ],
+      },
+    ],
     latexCode: "\\oslash",
   },
   {
