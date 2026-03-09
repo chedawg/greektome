@@ -3897,8 +3897,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Algebraic Geometry"],
     typicalUses: ["Segre product"],
     relatedSymbols: ["tensor-product"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Corrado Segre", year: 1891, context: "Introduced the Segre embedding in algebraic geometry; ⊠ denotes the external tensor product of sheaves." },
+    ],
+    equations: [
+      {
+        equation: "ℙⁿ ⊠ ℙᵐ → ℙ^{(n+1)(m+1)−1}",
+        name: "Segre Embedding",
+        description: "The Segre map embeds the product of two projective spaces into a higher-dimensional projective space.",
+        symbols: [
+          { symbol: "⊠", meaning: "Segre / external tensor product" },
+          { symbol: "ℙ", meaning: "Projective space" },
+        ],
+      },
+    ],
     latexCode: "\\boxtimes",
   },
   {
