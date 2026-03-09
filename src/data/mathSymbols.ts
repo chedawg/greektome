@@ -5134,8 +5134,22 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Topology", "Differential Geometry"],
     typicalUses: ["Transversal intersection: A ⋔ B"],
     relatedSymbols: ["perpendicular"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "René Thom", year: 1954, context: "Transversality is central to Thom's cobordism theory and catastrophe theory — two manifolds intersect transversally when their tangent spaces span the ambient space." },
+      { person: "John Milnor", year: 1965, context: "Transversality used extensively in Milnor's proof of the h-cobordism theorem and exotic sphere classification." },
+    ],
+    equations: [
+      {
+        equation: "A ⋔ B at p ⟺ TₚA + TₚB = TₚM",
+        name: "Transversal Intersection",
+        description: "Two submanifolds A and B of M intersect transversally at point p if their tangent spaces together span the full tangent space of the ambient manifold M.",
+        symbols: [
+          { symbol: "⋔", meaning: "Transversal intersection" },
+          { symbol: "TₚA", meaning: "Tangent space of A at p" },
+          { symbol: "TₚM", meaning: "Tangent space of ambient manifold at p" },
+        ],
+      },
+    ],
     latexCode: "\\pitchfork",
   },
   // ═══════════════════════════════════════════════════════════════
