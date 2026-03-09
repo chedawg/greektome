@@ -4251,8 +4251,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Linear Algebra", "Quantum Mechanics"],
     typicalUses: ["A⊹ = (Ā)ᵀ — conjugate transpose"],
     relatedSymbols: [],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Charles Hermite", year: 1855, context: "Studied matrices equal to their own conjugate transpose, now called Hermitian matrices — central to quantum mechanics." },
+    ],
+    equations: [
+      {
+        equation: "A⊹ = (Ā)ᵀ",
+        name: "Hermitian Conjugate",
+        description: "The Hermitian conjugate (adjoint) of a matrix is the complex conjugate of its transpose. A matrix is Hermitian if A = A⊹.",
+        symbols: [
+          { symbol: "⊹", meaning: "Hermitian conjugate / adjoint" },
+          { symbol: "Ā", meaning: "Complex conjugate of A" },
+          { symbol: "ᵀ", meaning: "Transpose" },
+        ],
+      },
+    ],
   },
   {
     char: "⊺",
