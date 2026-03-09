@@ -4338,8 +4338,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory", "Topology", "Measure Theory"],
     typicalUses: ["⋃ᵢ₌₁ⁿ Aᵢ", "σ-algebra closure"],
     relatedSymbols: ["union", "n-ary-intersection"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Georg Cantor", year: 1880, context: "Infinite unions essential to Cantor's set theory and definition of countably infinite collections." },
+      { person: "Henri Lebesgue", year: 1902, context: "Countable unions of measurable sets appear in the definition of σ-algebras underlying Lebesgue measure theory." },
+    ],
+    equations: [
+      {
+        equation: "[0,1] = ⋃ₙ₌₁^∞ [1/(n+1), 1/n]",
+        name: "Covering by Countable Union",
+        description: "The unit interval can be covered by a countable union of subintervals — illustrating σ-compactness and measure-theoretic completeness.",
+        symbols: [
+          { symbol: "⋃", meaning: "Union over all n" },
+          { symbol: "[1/(n+1), 1/n]", meaning: "Closed subintervals tiling (0,1]" },
+        ],
+      },
+    ],
     latexCode: "\\bigcup",
   },
   {
