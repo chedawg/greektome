@@ -6439,7 +6439,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Category Theory", "Algebra"],
     typicalUses: ["f: A ↠ B — f is an epimorphism / surjection"],
     relatedSymbols: ["monomorphism", "isomorphism"],
-    history: [],
+    history: [
+      { person: "Samuel Eilenberg & Saunders Mac Lane", year: 1945, context: "Epimorphisms generalize surjective functions to arbitrary categories." },
+    ],
     equations: [{
       equation: "f: A ↠ B means g₁ ∘ f = g₂ ∘ f ⟹ g₁ = g₂",
       name: "Epimorphism Definition",
