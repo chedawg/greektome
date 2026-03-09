@@ -4223,8 +4223,21 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Group Theory", "Abstract Algebra"],
     typicalUses: ["H ⊲ G — normal subgroup", "Kernel is always normal", "Quotient group G/H"],
     relatedSymbols: ["contains-normal-subgroup"],
-    history: [{ person: "Évariste Galois", year: 1832, context: "Implicitly used normal subgroups for polynomial solvability." }],
-    equations: [],
+    history: [
+      { person: "Évariste Galois", year: 1832, context: "Implicitly used normal subgroups in his theory of polynomial solvability — a group is solvable iff it has a composition series with abelian factors." },
+      { person: "Camille Jordan", year: 1870, context: "Formalized normal subgroups in Traité des substitutions, making the concept explicit." },
+    ],
+    equations: [
+      {
+        equation: "ker(φ) ⊲ G for any homomorphism φ: G → H",
+        name: "Kernel is Always Normal",
+        description: "The kernel of any group homomorphism is a normal subgroup of the domain — a fundamental result linking homomorphisms to quotient groups.",
+        symbols: [
+          { symbol: "⊲", meaning: "Is a normal subgroup of" },
+          { symbol: "ker(φ)", meaning: "Kernel of homomorphism φ" },
+        ],
+      },
+    ],
     latexCode: "\\lhd",
   },
   {
