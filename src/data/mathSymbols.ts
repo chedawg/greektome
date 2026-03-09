@@ -4472,8 +4472,18 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Marked right angles"],
     relatedSymbols: ["right-angle"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Euclid", year: "~300 BC", context: "Right angles were central to Euclidean geometry; the small square marking convention emerged in technical drawing by the 18th century." },
+    ],
+    equations: [{
+      equation: "∠ABC = 90° ⟺ AB⃗ · BC⃗ = 0",
+      name: "Right Angle via Dot Product",
+      description: "An angle is a right angle if and only if the dot product of its forming vectors is zero.",
+      symbols: [
+        { symbol: "⊾", meaning: "Right angle with measurement arc" },
+        { symbol: "·", meaning: "Dot product" },
+      ],
+    }],
   },
   {
     char: "⊿",
