@@ -3458,8 +3458,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory"],
     typicalUses: ["Non-strict partial orders"],
     relatedSymbols: ["precedes"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Garrett Birkhoff", year: 1940, context: "Non-strict partial ordering ≼ formalized in Lattice Theory as the reflexive closure of ≺." },
+    ],
+    equations: [
+      {
+        equation: "a ≼ b ⟺ a ≺ b ∨ a = b",
+        name: "Non-strict Precedence",
+        description: "a precedes or equals b — the reflexive version of strict precedence.",
+        symbols: [
+          { symbol: "≼", meaning: "Precedes or equals" },
+          { symbol: "≺", meaning: "Strictly precedes" },
+        ],
+      },
+    ],
     latexCode: "\\preceq",
   },
   {
@@ -3472,8 +3484,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory"],
     typicalUses: ["Non-strict partial orders"],
     relatedSymbols: ["succeeds"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Garrett Birkhoff", year: 1940, context: "The reflexive closure of ≻, dual to ≼ in lattice theory." },
+    ],
+    equations: [
+      {
+        equation: "b ≽ a ⟺ a ≼ b",
+        name: "Duality of ≼ and ≽",
+        description: "b succeeds or equals a if and only if a precedes or equals b.",
+        symbols: [
+          { symbol: "≽", meaning: "Succeeds or equals" },
+          { symbol: "≼", meaning: "Precedes or equals" },
+        ],
+      },
+    ],
     latexCode: "\\succeq",
   },
   {
