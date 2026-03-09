@@ -6418,7 +6418,9 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Category Theory", "Algebra"],
     typicalUses: ["f: A ↣ B — f is a monomorphism / injection"],
     relatedSymbols: ["epimorphism", "isomorphism"],
-    history: [],
+    history: [
+      { person: "Samuel Eilenberg & Saunders Mac Lane", year: 1945, context: "Monomorphisms generalize injective functions to arbitrary categories." },
+    ],
     equations: [{
       equation: "f: A ↣ B means f ∘ g₁ = f ∘ g₂ ⟹ g₁ = g₂",
       name: "Monomorphism Definition",
