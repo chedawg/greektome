@@ -4193,8 +4193,23 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Logic", "CS", "Cryptography"],
     typicalUses: ["p ⊻ q — exclusive or", "Bitwise XOR", "Parity checks"],
     relatedSymbols: ["direct-sum", "logical-and", "logical-or"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "George Boole", year: 1854, context: "Exclusive disjunction is implicit in Boolean algebra's treatment of symmetric difference." },
+      { person: "Claude Shannon", year: 1938, context: "Formalized XOR as a fundamental circuit operation in his master's thesis linking Boolean algebra to relay circuits." },
+    ],
+    equations: [
+      {
+        equation: "P ⊻ Q ≡ (P ∨ Q) ∧ ¬(P ∧ Q)",
+        name: "XOR via OR and AND",
+        description: "Exclusive OR is true when one but not both operands are true — decomposed into standard connectives.",
+        symbols: [
+          { symbol: "⊻", meaning: "Exclusive OR" },
+          { symbol: "∨", meaning: "Inclusive OR" },
+          { symbol: "∧", meaning: "AND" },
+          { symbol: "¬", meaning: "NOT" },
+        ],
+      },
+    ],
     latexCode: "\\veebar",
   },
   {
