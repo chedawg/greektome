@@ -4832,8 +4832,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Complex Analysis"],
     typicalUses: ["Clockwise contour integration"],
     relatedSymbols: ["contour-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Augustin-Louis Cauchy", year: 1825, context: "Cauchy's integral theorem and residue calculus established the importance of contour orientation." },
+    ],
+    equations: [
+      {
+        equation: "∱_C f(z) dz = −∮_C f(z) dz",
+        name: "Orientation Reversal",
+        description: "A clockwise integral equals the negative of the standard counterclockwise contour integral — reversing orientation flips the sign.",
+        symbols: [
+          { symbol: "∱", meaning: "Clockwise line integral" },
+          { symbol: "∮", meaning: "Standard (counterclockwise) contour integral" },
+        ],
+      },
+    ],
   },
   {
     char: "∲",
@@ -4845,8 +4857,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Complex Analysis"],
     typicalUses: ["Clockwise closed path"],
     relatedSymbols: ["contour-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Augustin-Louis Cauchy", year: 1825, context: "Contour orientation became crucial with Cauchy's residue theorem — clockwise traversal negates the standard result." },
+    ],
+    equations: [
+      {
+        equation: "∲_C dz/(z−a) = −2πi",
+        name: "Clockwise Residue",
+        description: "The clockwise contour integral around a simple pole yields −2πi, the negative of the standard counterclockwise result.",
+        symbols: [
+          { symbol: "∲", meaning: "Clockwise closed contour integral" },
+          { symbol: "2πi", meaning: "Residue times 2πi (negated for CW)" },
+        ],
+      },
+    ],
   },
   {
     char: "∳",
@@ -4858,8 +4882,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Complex Analysis"],
     typicalUses: ["Standard positive-orientation contour"],
     relatedSymbols: ["contour-integral"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Augustin-Louis Cauchy", year: 1825, context: "Counterclockwise is the standard positive orientation in complex analysis, established by Cauchy's integral formula." },
+    ],
+    equations: [
+      {
+        equation: "∳_C f(z)/(z−a) dz = 2πi f(a)",
+        name: "Cauchy Integral Formula (CCW)",
+        description: "Integrating f(z)/(z−a) counterclockwise around a yields 2πi times f(a) — the foundation of complex analysis.",
+        symbols: [
+          { symbol: "∳", meaning: "Counterclockwise contour integral" },
+          { symbol: "f(a)", meaning: "Value of f at the enclosed point" },
+        ],
+      },
+    ],
   },
 
   // ─────── EMOJI OPERATORS ───────
