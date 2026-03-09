@@ -5793,7 +5793,15 @@ export const mathSymbols: MathSymbol[] = [
     typicalUses: ["△ABC — triangle with vertices A, B, C", "A △ B = (A\\B) ∪ (B\\A) — symmetric difference"],
     relatedSymbols: ["right-triangle", "delta-increment", "similar-to"],
     history: [{ person: "Euclid", year: "~300 BC", context: "Triangles are foundational in Euclidean geometry." }],
-    equations: [],
+    equations: [{
+      equation: "Area(△ABC) = ½ |AB⃗ × AC⃗|",
+      name: "Triangle Area via Cross Product",
+      description: "The area of a triangle is half the magnitude of the cross product of two edge vectors.",
+      symbols: [
+        { symbol: "△", meaning: "Triangle" },
+        { symbol: "×", meaning: "Cross product" },
+      ],
+    }],
     latexCode: "\\triangle",
     htmlEntity: "&triangle;",
   },
