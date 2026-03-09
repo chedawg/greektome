@@ -4725,8 +4725,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["CS", "Math"],
     typicalUses: ["a ∸ b = max(a−b, 0)", "Natural number subtraction"],
     relatedSymbols: ["minus-sign"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Raphael Robinson", year: 1950, context: "Truncated subtraction (monus) formalized in Primitive Recursive Arithmetic and computability theory where natural number subtraction must stay non-negative." },
+    ],
+    equations: [
+      {
+        equation: "a ∸ b = max(a − b, 0)",
+        name: "Truncated Subtraction (Monus)",
+        description: "Unlike standard subtraction, monus never goes negative — useful in natural number arithmetic and resource-bounded computation.",
+        symbols: [
+          { symbol: "∸", meaning: "Truncated subtraction (monus)" },
+          { symbol: "max(a−b, 0)", meaning: "Floor at zero" },
+        ],
+      },
+    ],
     latexCode: "\\dotminus",
   },
   {
