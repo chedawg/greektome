@@ -4682,8 +4682,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory", "Combinatorics"],
     typicalUses: ["Hasse diagram covers", "Lattice theory"],
     relatedSymbols: ["precedes"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Helmut Hasse", year: 1926, context: "The covering relation a ⋖ b (a is covered by b — nothing lies between them) is the fundamental relation drawn in Hasse diagrams." },
+    ],
+    equations: [
+      {
+        equation: "a ⋖ b ⟺ a < b ∧ ¬∃c (a < c < b)",
+        name: "Covering Relation",
+        description: "a is covered by b if a < b and no element c lies strictly between them — the minimal step in a partial order.",
+        symbols: [
+          { symbol: "⋖", meaning: "Is covered by (covering relation)" },
+        ],
+      },
+    ],
     latexCode: "\\lessdot",
   },
   {
@@ -4696,8 +4707,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Order Theory"],
     typicalUses: ["Cover relations"],
     relatedSymbols: ["less-than-dot"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Helmut Hasse", year: 1926, context: "Reverse covering relation — b ⋗ a means b covers a in the partial order." },
+    ],
+    equations: [
+      {
+        equation: "b ⋗ a ⟺ a ⋖ b",
+        name: "Reverse Cover",
+        description: "b covers a is simply the reverse of a is covered by b.",
+        symbols: [
+          { symbol: "⋗", meaning: "Covers (reverse covering relation)" },
+          { symbol: "⋖", meaning: "Is covered by" },
+        ],
+      },
+    ],
     latexCode: "\\gtrdot",
   },
   {
