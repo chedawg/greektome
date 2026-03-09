@@ -3596,8 +3596,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Strict subset when ⊂ might be ambiguous"],
     relatedSymbols: ["subset-of", "subset-or-equal"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Zermelo", year: 1908, context: "Axiomatic set theory required distinguishing proper subsets from subsets-or-equal — ⊊ removes the ambiguity of ⊂." },
+    ],
+    equations: [
+      {
+        equation: "ℚ ⊊ ℝ",
+        name: "Rationals as Proper Subset of Reals",
+        description: "The rationals are contained in the reals but are not equal to them — irrational numbers exist.",
+        symbols: [
+          { symbol: "⊊", meaning: "Proper subset (subset but not equal)" },
+        ],
+      },
+    ],
     latexCode: "\\subsetneq",
   },
   {
@@ -3610,8 +3621,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Set Theory"],
     typicalUses: ["Strict superset"],
     relatedSymbols: ["superset-of"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Ernst Zermelo", year: 1908, context: "Proper superset notation mirrors ⊊ for the reverse containment direction." },
+    ],
+    equations: [
+      {
+        equation: "ℝ ⊋ ℚ ⊋ ℤ ⊋ ℕ",
+        name: "Number Set Strict Chain",
+        description: "Each number set is a proper superset of the previous — reals strictly contain rationals, which strictly contain integers, which strictly contain naturals.",
+        symbols: [
+          { symbol: "⊋", meaning: "Proper superset (superset but not equal)" },
+        ],
+      },
+    ],
     latexCode: "\\supsetneq",
   },
   {
