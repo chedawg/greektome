@@ -5107,8 +5107,19 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Geometry"],
     typicalUses: ["Homothety transformations"],
     relatedSymbols: ["tilde-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Michel Chasles", year: 1837, context: "Systematized homothetic transformations in his Aperçu historique, formalizing the idea of scaling from a fixed center point." },
+    ],
+    equations: [{
+      equation: "H(O,k): P ↦ O + k(P − O)",
+      name: "Homothety Transformation",
+      description: "A homothety with center O and ratio k maps point P to a point k times as far from O in the same direction.",
+      symbols: [
+        { symbol: "∻", meaning: "Homothetic (similar by scaling)" },
+        { symbol: "k", meaning: "Scale factor (ratio of homothety)" },
+        { symbol: "O", meaning: "Center of homothety" },
+      ],
+    }],
   },
 
   // ─────── CLOCKWISE/ANTICLOCKWISE INTEGRALS ───────
