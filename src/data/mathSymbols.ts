@@ -3805,8 +3805,20 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Signal Processing"],
     typicalUses: ["Circular convolution"],
     relatedSymbols: ["asterisk-operator"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "James Cooley & John Tukey", year: 1965, context: "The FFT algorithm made circular convolution computationally practical; ⊛ distinguishes it from linear convolution." },
+    ],
+    equations: [
+      {
+        equation: "(f ⊛ g)[n] = Σₖ f[k] g[(n−k) mod N]",
+        name: "Circular Convolution",
+        description: "Circular convolution wraps around at period N — equivalent to multiplication of DFTs.",
+        symbols: [
+          { symbol: "⊛", meaning: "Circular convolution" },
+          { symbol: "mod N", meaning: "Wrap-around at period N" },
+        ],
+      },
+    ],
     latexCode: "\\circledast",
   },
   {
