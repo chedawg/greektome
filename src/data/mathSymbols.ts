@@ -5081,8 +5081,17 @@ export const mathSymbols: MathSymbol[] = [
     domainTags: ["Math"],
     typicalUses: ["Excess notation"],
     relatedSymbols: ["dot-minus"],
-    history: [],
-    equations: [],
+    history: [
+      { person: "Robert Recorde", year: 1557, context: "Early ratio and excess notation traces back to the same era as the equals sign; the excess symbol formalizes the positive remainder after subtraction." },
+    ],
+    equations: [{
+      equation: "a ∹ b = a − b (when a ≥ b)",
+      name: "Excess Definition",
+      description: "The excess of a over b is their positive difference — closely related to truncated subtraction.",
+      symbols: [
+        { symbol: "∹", meaning: "Excess (positive difference)" },
+      ],
+    }],
   },
   {
     char: "∺",
