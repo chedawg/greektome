@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { getSymbolBySlug, allMathSymbols, getCategoryColor } from "@/data/mathSymbols";
 import { CodeReferencePanel } from "@/components/CodeReferencePanel";
 import { CopyButton, CopyPalette } from "@/components/CopyButton";
-import { RelatedSymbolsGraph } from "@/components/RelatedSymbolsGraph";
+
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useClipboardTray } from "@/components/ClipboardTray";
