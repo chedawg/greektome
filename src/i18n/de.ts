@@ -207,6 +207,22 @@ const de = {
   language: {
     switchLabel: "Sprache",
   },
+  lean: {
+    workspace: "Lean-4-Arbeitsbereich",
+    formalized: "Formalisiert",
+    starter: "Startvorlage",
+    "not-tracked": "Nicht erfasst",
+    copyCode: "Lean kopieren",
+    formalizedNote: "Eine direkte, versionierte Mathlib-Quelle ist verlinkt. Dieses kurze Beispiel nutzt das dortige Theorem; die Quelle bleibt maßgeblich.",
+    starterNote: "Nur eine illustrative Lean-4/Mathlib-Vorlage — hier nicht maschinell geprüft. Skalare Platzhalter vereinfachen das physikalische Modell bewusst.",
+    notTrackedNote: "Für diese Gleichung ist noch keine direkte Lean-Quelle erfasst.",
+    viewSource: "Lean-Quelle ansehen",
+    ecosystemTitle: "Weiter im Formalisierungsökosystem",
+    resource_mathlib: "Die von Menschen gepflegte Bibliothek formalisierter Mathematik.",
+    resource_formalConjectures: "Formale Aussagen offener Vermutungen auf Grundlage von Mathlib.",
+    resource_palomar: "Ein versioniertes Register maschinell geprüfter Lean-Formalisierungen.",
+    resource_tauCeti: "KI-verfasste Lean-Mathematik mit menschlich gesteuerten Roadmaps und Prüfung.",
+  },
   quotes: {
     q1: "Indem sie das Gehirn von aller unnötigen Arbeit befreit, macht eine gute Notation es frei, sich auf fortgeschrittenere Probleme zu konzentrieren.",
     q1author: "Alfred North Whitehead",

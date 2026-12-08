@@ -207,6 +207,22 @@ const fr = {
   language: {
     switchLabel: "Langue",
   },
+  lean: {
+    workspace: "Espace de travail Lean 4",
+    formalized: "Formalisation vérifiée",
+    starter: "Point de départ",
+    "not-tracked": "Non suivi",
+    copyCode: "Copier Lean",
+    formalizedNote: "Une source Mathlib directe et figée est liée. Ce court exemple appelle le théorème amont ; la source liée fait autorité.",
+    starterNote: "Gabarit illustratif Lean 4 / Mathlib, sans vérification automatique ici. Les variables scalaires simplifient volontairement le modèle physique.",
+    notTrackedNote: "Aucune source Lean amont directe n’est encore suivie pour cette équation.",
+    viewSource: "Voir la source Lean",
+    ecosystemTitle: "Poursuivre dans l’écosystème de formalisation",
+    resource_mathlib: "La bibliothèque de mathématiques formalisées maintenue par des humains.",
+    resource_formalConjectures: "Des énoncés formels de conjectures ouvertes, fondés sur Mathlib.",
+    resource_palomar: "Un registre versionné de formalisations Lean vérifiées par machine.",
+    resource_tauCeti: "Des mathématiques Lean écrites par IA, avec feuilles de route et relecture humaines.",
+  },
   quotes: {
     q1: "En libérant le cerveau de tout travail inutile, une bonne notation le rend libre de se concentrer sur des problèmes plus avancés.",
     q1author: "Alfred North Whitehead",

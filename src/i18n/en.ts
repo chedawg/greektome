@@ -239,6 +239,24 @@ const en = {
     switchLabel: "Language",
   },
 
+  // ═══════ LEAN FORMALIZATION ═══════
+  lean: {
+    workspace: "Lean 4 workspace",
+    formalized: "Formalized",
+    starter: "Starter",
+    "not-tracked": "Not tracked",
+    copyCode: "Copy Lean",
+    formalizedNote: "A direct, pinned Mathlib source is linked. This short example calls the upstream theorem; the linked source remains the authority.",
+    starterNote: "Illustrative Lean 4 / Mathlib scaffold only — not machine-checked here. Scalar placeholders intentionally simplify the physical model.",
+    notTrackedNote: "No direct upstream Lean source is tracked for this equation yet.",
+    viewSource: "View Lean source",
+    ecosystemTitle: "Continue in the formalization ecosystem",
+    resource_mathlib: "The human-curated library of formalized mathematics.",
+    resource_formalConjectures: "Formal statements of open conjectures, built on Mathlib.",
+    resource_palomar: "A versioned registry of machine-checked Lean formalizations.",
+    resource_tauCeti: "AI-authored Lean mathematics with human-directed roadmaps and review.",
+  },
+
   // ═══════ QUOTES ═══════
   quotes: {
     q1: "By relieving the brain of all unnecessary work, a good notation sets it free to concentrate on more advanced problems.",

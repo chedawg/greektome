@@ -207,6 +207,22 @@ const zh = {
   language: {
     switchLabel: "语言",
   },
+  lean: {
+    workspace: "Lean 4 工作区",
+    formalized: "已形式化",
+    starter: "起始模板",
+    "not-tracked": "尚未追踪",
+    copyCode: "复制 Lean",
+    formalizedNote: "已链接固定版本的 Mathlib 直接来源。此简短示例调用上游定理；请以链接源码为准。",
+    starterNote: "仅为 Lean 4 / Mathlib 示意模板，本站未进行机器检查。标量占位符有意简化了物理模型。",
+    notTrackedNote: "尚未追踪到此方程的直接上游 Lean 源码。",
+    viewSource: "查看 Lean 源码",
+    ecosystemTitle: "继续探索形式化生态",
+    resource_mathlib: "由人工策划和维护的形式化数学库。",
+    resource_formalConjectures: "基于 Mathlib 的开放猜想形式化命题。",
+    resource_palomar: "记录机器检查过的 Lean 形式化成果的版本化注册库。",
+    resource_tauCeti: "由 AI 编写、人类制定路线图并审查的 Lean 数学。",
+  },
   quotes: {
     q1: "通过将大脑从所有不必要的工作中解放出来，好的符号使其能够自由地专注于更高级的问题。",
     q1author: "阿尔弗雷德·诺思·怀特海",

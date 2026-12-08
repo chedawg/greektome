@@ -207,6 +207,22 @@ const it = {
   language: {
     switchLabel: "Lingua",
   },
+  lean: {
+    workspace: "Area di lavoro Lean 4",
+    formalized: "Formalizzata",
+    starter: "Modello iniziale",
+    "not-tracked": "Non monitorata",
+    copyCode: "Copia Lean",
+    formalizedNote: "È collegata una fonte Mathlib diretta e fissata. Questo breve esempio richiama il teorema originale; la fonte collegata resta il riferimento autorevole.",
+    starterNote: "Schema illustrativo Lean 4 / Mathlib, non verificato automaticamente qui. I segnaposto scalari semplificano intenzionalmente il modello fisico.",
+    notTrackedNote: "Non è ancora monitorata una fonte Lean diretta per questa equazione.",
+    viewSource: "Vedi sorgente Lean",
+    ecosystemTitle: "Continua nell’ecosistema della formalizzazione",
+    resource_mathlib: "La biblioteca di matematica formalizzata curata da persone.",
+    resource_formalConjectures: "Enunciati formali di congetture aperte, basati su Mathlib.",
+    resource_palomar: "Un registro versionato di formalizzazioni Lean verificate automaticamente.",
+    resource_tauCeti: "Matematica Lean scritta dall’IA con roadmap e revisione umane.",
+  },
   quotes: {
     q1: "Sollevando il cervello da ogni lavoro superfluo, una buona notazione lo libera per concentrarsi su problemi più avanzati.",
     q1author: "Alfred North Whitehead",

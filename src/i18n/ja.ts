@@ -207,6 +207,22 @@ const ja = {
   language: {
     switchLabel: "言語",
   },
+  lean: {
+    workspace: "Lean 4 ワークスペース",
+    formalized: "形式化済み",
+    starter: "スターター",
+    "not-tracked": "未追跡",
+    copyCode: "Lean をコピー",
+    formalizedNote: "固定版の Mathlib ソースへ直接リンクしています。この短い例は上流の定理を使用し、リンク先のソースが権威ある参照です。",
+    starterNote: "Lean 4 / Mathlib の例示用雛形であり、ここでは機械検証されていません。スカラーのプレースホルダーで物理モデルを意図的に単純化しています。",
+    notTrackedNote: "この方程式の直接的な上流 Lean ソースはまだ追跡されていません。",
+    viewSource: "Lean ソースを見る",
+    ecosystemTitle: "形式化エコシステムをさらに探索",
+    resource_mathlib: "人間がキュレーションする形式化数学ライブラリ。",
+    resource_formalConjectures: "Mathlib を基盤に未解決予想を形式化したプロジェクト。",
+    resource_palomar: "機械検証済みの Lean 形式化を版ごとに記録するレジストリ。",
+    resource_tauCeti: "人間がロードマップとレビューを担う AI 執筆の Lean 数学。",
+  },
   quotes: {
     q1: "不要な作業から脳を解放することで、優れた表記法はより高度な問題に集中する自由を与えます。",
     q1author: "アルフレッド・ノース・ホワイトヘッド",

@@ -2,6 +2,10 @@ import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import KaTeX from "@/components/KaTeX";
+import { Braces } from "lucide-react";
+import { LeanEquationPanel } from "@/components/LeanEquationPanel";
+import { type LeanEquation } from "@/data/leanEquations";
+import { useI18n } from "@/i18n/I18nContext";
 
 export interface EquationSymbol {
   char: string;
@@ -105,23 +109,28 @@ function FlapSymbolCell({ symbol, index }: { symbol: EquationSymbol; index: numb
 
 interface EquationTickerCarouselProps {
   equations: IconicEquation[];
+  leanEquations: Record<string, LeanEquation>;
   interval?: number;
 }
 
-export default function EquationTickerCarousel({ equations, interval = 6000 }: EquationTickerCarouselProps) {
+export default function EquationTickerCarousel({ equations, leanEquations, interval = 6000 }: EquationTickerCarouselProps) {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [leanOpen, setLeanOpen] = useState(false);
+  const { t } = useI18n();
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || leanOpen) return;
     const t = setInterval(() => setIndex((p) => (p + 1) % equations.length), interval);
     return () => clearInterval(t);
-  }, [equations.length, interval, isPaused]);
+  }, [equations.length, interval, isPaused, leanOpen]);
 
   const eq = equations[index];
+  const lean = leanEquations[eq.name];
 
   const goTo = useCallback((i: number) => {
     setIndex(i);
+    setLeanOpen(false);
     setIsPaused(true);
     setTimeout(() => setIsPaused(false), 8000);
   }, []);
@@ -272,6 +281,40 @@ export default function EquationTickerCarousel({ equations, interval = 6000 }: E
           >
             {eq.significance}
           </motion.p>
+        </AnimatePresence>
+
+        {/* Lean status + expandable formalization workspace */}
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setLeanOpen((open) => !open)}
+            aria-expanded={leanOpen}
+            aria-controls="equation-lean-panel"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-secondary/50 px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-secondary"
+          >
+            <Braces className="h-4 w-4 text-primary" aria-hidden />
+            Lean 4
+            <span
+              className={`rounded-full border px-2 py-0.5 text-[9px] uppercase tracking-wider ${
+                lean.status === "formalized"
+                  ? "border-primary/30 bg-primary/10 text-primary"
+                  : "border-border bg-background/60 text-muted-foreground"
+              }`}
+            >
+              {t(`lean.${lean.status}`)}
+            </span>
+          </button>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {leanOpen && (
+            <LeanEquationPanel
+              key={eq.name}
+              id="equation-lean-panel"
+              equationName={eq.name}
+              lean={lean}
+            />
+          )}
         </AnimatePresence>
       </div>
 

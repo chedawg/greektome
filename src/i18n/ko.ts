@@ -207,6 +207,22 @@ const ko = {
   language: {
     switchLabel: "언어",
   },
+  lean: {
+    workspace: "Lean 4 작업 공간",
+    formalized: "형식화됨",
+    starter: "시작 템플릿",
+    "not-tracked": "추적 안 함",
+    copyCode: "Lean 복사",
+    formalizedNote: "고정된 Mathlib 원본 소스를 직접 연결했습니다. 이 짧은 예시는 원본 정리를 사용하며, 연결된 소스가 기준입니다.",
+    starterNote: "Lean 4 / Mathlib 예시 템플릿이며 여기서 기계 검증을 거치지 않았습니다. 스칼라 자리 표시자는 물리 모델을 의도적으로 단순화합니다.",
+    notTrackedNote: "이 방정식의 직접적인 상위 Lean 소스는 아직 추적하지 않습니다.",
+    viewSource: "Lean 소스 보기",
+    ecosystemTitle: "형식화 생태계에서 계속 탐색하기",
+    resource_mathlib: "사람이 큐레이션하는 형식화 수학 라이브러리입니다.",
+    resource_formalConjectures: "Mathlib을 바탕으로 미해결 추측을 형식화한 프로젝트입니다.",
+    resource_palomar: "기계 검증을 거친 Lean 형식화 결과를 버전별로 등록하는 레지스트리입니다.",
+    resource_tauCeti: "사람이 로드맵과 검토를 맡고 AI가 작성하는 Lean 수학입니다.",
+  },
   quotes: {
     q1: "불필요한 작업에서 두뇌를 해방시킴으로써, 좋은 표기법은 더 고급 문제에 집중할 수 있게 해줍니다.",
     q1author: "알프레드 노스 화이트헤드",

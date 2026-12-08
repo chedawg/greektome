@@ -10,6 +10,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useFavorites } from "@/hooks/useFavorites";
 import EquationTickerCarousel, { type IconicEquation } from "@/components/EquationTickerCarousel";
+import { leanEquations } from "@/data/leanEquations";
 import { useI18n } from "@/i18n/I18nContext";
 import "katex/dist/katex.min.css";
 
@@ -581,7 +582,7 @@ const Index = () => {
           </p>
         </div>
 
-        <EquationTickerCarousel equations={iconicEquations} interval={7000} />
+        <EquationTickerCarousel equations={iconicEquations} leanEquations={leanEquations} interval={7000} />
       </section>
 
       {/* ═══════ DOMAIN CARDS ═══════ */}
